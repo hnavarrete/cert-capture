@@ -11,7 +11,7 @@
  "gancho": "¿Quién aprueba la auditoría interna?",
  "pasos": [
   {
-   "texto": "Abra «Mi grupo» y toque «Auditorías internas».",
+   "texto": "Abre «Mi grupo» y toca «Auditorías internas».",
    "corto": "«Mi grupo» → «Auditorías internas».",
    "acciones": [
     {
@@ -27,8 +27,8 @@
    "ms": 2800
   },
   {
-   "texto": "En la auditoría «Por decidir», toque «Ver informe y decidir».",
-   "corto": "Toque «Ver informe y decidir».",
+   "texto": "En la auditoría «Por decidir», toca «Ver informe y decidir».",
+   "corto": "Toca «Ver informe y decidir».",
    "acciones": [
     {
      "clic_css": ".qms-socio:has-text(\"Productora demo C\") button:has-text(\"Ver informe\")"
@@ -47,7 +47,7 @@
    "ms": 3400
   },
   {
-   "texto": "Ve el cálculo del cumplimiento y cada incumplimiento con su plazo.",
+   "texto": "Ves el cálculo del cumplimiento y cada incumplimiento con su plazo.",
    "corto": "El cálculo y los plazos.",
    "acciones": [
     {
@@ -78,12 +78,12 @@
    "ms": 3000
   },
   {
-   "texto": "Elija «Conforme» o «No conforme» y escriba su nombre: queda en el informe.",
-   "corto": "Decida y escriba su nombre.",
+   "texto": "Elige «Conforme» o «No conforme» y escribe tu nombre: queda en el informe.",
+   "corto": "Decide y escribe tu nombre.",
    "acciones": [
     {
      "llenar": [
-      "Su nombre",
+      "Tu nombre",
       "Responsable de calidad"
      ]
     }
@@ -91,7 +91,7 @@
    "ms": 3400
   },
   {
-   "texto": "Toque «Guardar la decisión»: la fecha queda en el registro del socio.",
+   "texto": "Toca «Guardar la decisión»: la fecha queda en el registro del socio.",
    "corto": "La fecha queda en el registro.",
    "acciones": [
     {

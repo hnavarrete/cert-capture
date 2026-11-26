@@ -42,7 +42,7 @@
  ],
  "pasos": [
   {
-   "texto": "Abra la sección que pide la foto.",
+   "texto": "Abre la sección que pide la foto.",
    "acciones": [
     {
      "clic": "Cobertura del suelo y uso de fertilizantes"
@@ -51,7 +51,7 @@
    "ms": 2400
   },
   {
-   "texto": "Toque «Tomar / cargar»: en el teléfono se abre la cámara.",
+   "texto": "Toca «Tomar / cargar»: en el teléfono se abre la cámara.",
    "acciones": [
     {
      "js": "(() => { document.body.style.paddingBottom = '420px'; const t = \"Tomar / cargar: Foto de la cobertura\"; const e = [...document.querySelectorAll('body *')].find(x => x.offsetParent && [...x.childNodes].some(n => n.nodeType === 3 && n.textContent.includes(t))); if (e) e.scrollIntoView({ block: 'center' }); })()"
@@ -90,7 +90,7 @@
    "ms": 3200
   },
   {
-   "texto": "Puede agregar otra foto, o quitar una con la ×.",
+   "texto": "Puedes agregar otra foto, o quitar una con la ×.",
    "acciones": [
     {
      "js": "(() => { document.body.style.paddingBottom = '420px'; const t = \"Agregar otra foto\"; const e = [...document.querySelectorAll('body *')].find(x => x.offsetParent && [...x.childNodes].some(n => n.nodeType === 3 && n.textContent.includes(t))); if (e) e.scrollIntoView({ block: 'center' }); })()"
@@ -105,7 +105,7 @@
    "ms": 2800
   },
   {
-   "texto": "Guarde: la foto queda en el dispositivo y se sube con su respuesta.",
+   "texto": "Guarda: la foto queda en el dispositivo y se sube con tu respuesta.",
    "acciones": [
     {
      "clic": "Guardar (offline)"

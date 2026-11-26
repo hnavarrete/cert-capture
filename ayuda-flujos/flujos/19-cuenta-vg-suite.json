@@ -9,13 +9,13 @@
  "probar": "https://cert.visiongeografica.com/",
  "pasos": [
   {
-   "texto": "En VG Suite, abra «Certificaciones» desde el menú."
+   "texto": "En VG Suite, abre «Certificaciones» desde el menú."
   },
   {
    "texto": "La sesión es la misma de VG Suite: no hace falta volver a entrar, y por eso no aparece el botón «Salir»."
   },
   {
-   "texto": "Si ve «Sesión no disponible», toque «Reintentar» o vuelva a abrir Certificaciones desde el menú de VG Suite."
+   "texto": "Si ves «Sesión no disponible», toca «Reintentar» o vuelve a abrir Certificaciones desde el menú de VG Suite."
   }
  ],
  "nota": "Este flujo ocurre dentro de la app de teléfono VG Suite: el video está en preparación.",

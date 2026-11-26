@@ -39,7 +39,7 @@
    "ms": 3200
   },
   {
-   "texto": "Ábralo y responda una vez.",
+   "texto": "Ábrelo y responde una vez.",
    "acciones": [
     {
      "clic_css": "button:has-text(\"Trabajadores y trabajo decente\")"
@@ -75,7 +75,7 @@
    "ms": 2400
   },
   {
-   "texto": "Ahora elija otra norma, por ejemplo Rainforest Alliance.",
+   "texto": "Ahora elige otra norma, por ejemplo Rainforest Alliance.",
    "acciones": [
     {
      "clic": "Rainforest Alliance"
@@ -100,7 +100,7 @@
    "ms": 3600
   }
  ],
- "cierre": "Capture una vez, úselo en varias normas",
+ "cierre": "Captura una vez, úsalo en varias normas",
  "musica_estilo": "eudr",
  "limpiar": true,
  "cierre_sub": "cert.visiongeografica.com/ayuda",

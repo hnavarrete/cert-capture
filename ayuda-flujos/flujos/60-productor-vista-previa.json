@@ -48,8 +48,8 @@
  ],
  "pasos": [
   {
-   "texto": "Debajo del formulario, toque «Vista previa para el certificador».",
-   "corto": "Toque «Vista previa para el certificador».",
+   "texto": "Debajo del formulario, toca «Vista previa para el certificador».",
+   "corto": "Toca «Vista previa para el certificador».",
    "acciones": [
     {
      "js": "(() => { document.body.style.paddingBottom = '420px'; const t = \"Vista previa para el certificador\"; const e = [...document.querySelectorAll('body *')].find(x => x.offsetParent && [...x.childNodes].some(n => n.nodeType === 3 && n.textContent.includes(t))); if (e) e.scrollIntoView({ block: 'center' }); })()"
@@ -67,7 +67,7 @@
    "ms": 2800
   },
   {
-   "texto": "Ve el informe con sus respuestas, tal como lo leería el auditor.",
+   "texto": "Ves el informe con tus respuestas, tal como lo leería el auditor.",
    "foco": "centro",
    "ms": 3400
   },
@@ -78,7 +78,7 @@
    "ms": 3400
   },
   {
-   "texto": "Toque «Cerrar» para volver al formulario.",
+   "texto": "Toca «Cerrar» para volver al formulario.",
    "acciones": [
     {
      "clic": "Cerrar"
@@ -87,7 +87,7 @@
    "ms": 2400
   }
  ],
- "cierre": "Revise antes de la auditoría",
+ "cierre": "Revisa antes de la auditoría",
  "musica_estilo": "eudr",
  "limpiar": true,
  "cierre_sub": "cert.visiongeografica.com/ayuda",

@@ -30,7 +30,7 @@
  ],
  "pasos": [
   {
-   "texto": "En la hoja de ruta, busque el tramo que va a llenar.",
+   "texto": "En la hoja de ruta, busca el tramo que vas a llenar.",
    "acciones": [
     {
      "js": "(() => { document.body.style.paddingBottom = '420px'; const t = \"Cadena de suministro\"; const e = [...document.querySelectorAll('body *')].find(x => x.offsetParent && [...x.childNodes].some(n => n.nodeType === 3 && n.textContent.includes(t))); if (e) e.scrollIntoView({ block: 'center' }); })()"
@@ -45,8 +45,8 @@
    "ms": 2600
   },
   {
-   "texto": "Tóquelo. Arriba ve el avance; cada sección cuenta sus respuestas.",
-   "corto": "Tóquelo: arriba, el avance; cada sección cuenta sus respuestas.",
+   "texto": "Tócalo. Arriba ves el avance; cada sección cuenta sus respuestas.",
+   "corto": "Tócalo: arriba, el avance; cada sección cuenta sus respuestas.",
    "acciones": [
     {
      "clic_css": "button:has-text(\"Cadena de suministro\")"
@@ -67,7 +67,7 @@
    "ms": 3400
   },
   {
-   "texto": "Responda las preguntas de la sección abierta.",
+   "texto": "Responde las preguntas de la sección abierta.",
    "acciones": [
     {
      "js": "(() => { document.body.style.paddingBottom = '420px'; const t = \"Commodity EUDR\"; const e = [...document.querySelectorAll('body *')].find(x => x.offsetParent && [...x.childNodes].some(n => n.nodeType === 3 && n.textContent.includes(t))); if (e) e.scrollIntoView({ block: 'center' }); })()"
@@ -94,7 +94,7 @@
    "ms": 2600
   },
   {
-   "texto": "Toque el título de otra sección para abrirla.",
+   "texto": "Toca el título de otra sección para abrirla.",
    "acciones": [
     {
      "clic": "1. Productor (origen)"
@@ -103,8 +103,8 @@
    "ms": 2600
   },
   {
-   "texto": "Al terminar, toque «Guardar (offline)». Se guarda aunque no haya señal.",
-   "corto": "Toque «Guardar (offline)»: se guarda aunque no haya señal.",
+   "texto": "Al terminar, toca «Guardar (offline)». Se guarda aunque no haya señal.",
+   "corto": "Toca «Guardar (offline)»: se guarda aunque no haya señal.",
    "acciones": [
     {
      "clic": "Guardar (offline)"
@@ -113,7 +113,7 @@
    "ms": 3000
   },
   {
-   "texto": "Para volver a la hoja de ruta, toque otra vez la norma.",
+   "texto": "Para volver a la hoja de ruta, toca otra vez la norma.",
    "acciones": [
     {
      "clic": "EU Deforestation Regulation"

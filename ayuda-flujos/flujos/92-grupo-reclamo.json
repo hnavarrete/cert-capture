@@ -8,10 +8,10 @@
  "musica_estilo": "eudr",
  "titulo": "Registrar, investigar y cerrar un reclamo",
  "resumen": "Cada reclamo contra el grupo o un socio se registra, se investiga y se cierra con su conclusión. Los de inocuidad, trabajadores o ambiente exigen avisar al certificador.",
- "gancho": "¿Le llegó un reclamo de un cliente?",
+ "gancho": "¿Te llegó un reclamo de un cliente?",
  "pasos": [
   {
-   "texto": "Abra «Mi grupo» y toque la pestaña «Reclamos y retiro».",
+   "texto": "Abre «Mi grupo» y toca la pestaña «Reclamos y retiro».",
    "corto": "«Mi grupo» → «Reclamos y retiro».",
    "acciones": [
     {
@@ -27,7 +27,7 @@
    "ms": 3000
   },
   {
-   "texto": "Toque «Registrar reclamo»: la fecha, de quién viene, el tema y contra quién.",
+   "texto": "Toca «Registrar reclamo»: la fecha, de quién viene, el tema y contra quién.",
    "corto": "Fecha, origen, tema y contra quién.",
    "acciones": [
     {
@@ -68,7 +68,7 @@
    "ms": 3600
   },
   {
-   "texto": "En «Investigación», anote qué se revisó y qué se encontró.",
+   "texto": "En «Investigación», anota qué se revisó y qué se encontró.",
    "corto": "Qué se revisó y qué se encontró.",
    "acciones": [
     {
@@ -90,7 +90,7 @@
    "ms": 3600
   },
   {
-   "texto": "Anote el día del aviso al certificador.",
+   "texto": "Anota el día del aviso al certificador.",
    "acciones": [
     {
      "clic_css": ".qms-socio:has-text(\"Residuo sobre el límite\") button:has-text(\"Anotar el aviso\")"
@@ -108,8 +108,8 @@
    "ms": 3000
   },
   {
-   "texto": "Toque «Cerrar», escriba la conclusión y su nombre.",
-   "corto": "La conclusión y su nombre.",
+   "texto": "Toca «Cerrar», escribe la conclusión y tu nombre.",
+   "corto": "La conclusión y tu nombre.",
    "acciones": [
     {
      "clic_css": ".qms-socio:has-text(\"Residuo sobre el límite\") button:has-text(\"Cerrar\")"
@@ -125,7 +125,7 @@
     },
     {
      "llenar": [
-      "Su nombre",
+      "Tu nombre",
       "Calidad del grupo"
      ]
     },

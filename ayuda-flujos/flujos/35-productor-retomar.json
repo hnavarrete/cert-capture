@@ -6,7 +6,7 @@
  "url": "http://localhost:4173/?demo=1",
  "probar": "https://cert.visiongeografica.com/?demo=1",
  "titulo": "Salir y retomar donde quedó",
- "resumen": "Lo guardado vuelve a aparecer al abrir el formulario, con sus evidencias. Puede cargar por partes, en varios días.",
+ "resumen": "Lo guardado vuelve a aparecer al abrir el formulario, con sus evidencias. Puedes cargar por partes, en varios días.",
  "gancho": "¿Lo llena por partes?",
  "preparar": [
   {
@@ -42,7 +42,7 @@
  ],
  "pasos": [
   {
-   "texto": "Responda lo que tenga a mano y adjunte su evidencia.",
+   "texto": "Responde lo que tengas a mano y adjunta tu evidencia.",
    "acciones": [
     {
      "elegir": [
@@ -63,8 +63,8 @@
    "ms": 3000
   },
   {
-   "texto": "Toque «Guardar (offline)»: queda guardado en el dispositivo.",
-   "corto": "Toque «Guardar (offline)»: queda en el dispositivo.",
+   "texto": "Toca «Guardar (offline)»: queda guardado en el dispositivo.",
+   "corto": "Toca «Guardar (offline)»: queda en el dispositivo.",
    "acciones": [
     {
      "clic": "Guardar (offline)"
@@ -76,8 +76,8 @@
    "ms": 3000
   },
   {
-   "texto": "Puede salir de la app. Otro día, vuelva a abrir el mismo formulario.",
-   "corto": "Salga cuando quiera y vuelva a abrir el formulario.",
+   "texto": "Puedes salir de la app. Otro día, vuelve a abrir el mismo formulario.",
+   "corto": "Sal cuando quieras y vuelve a abrir el formulario.",
    "acciones": [
     {
      "ir": "http://localhost:4173/?demo=1"
@@ -108,8 +108,8 @@
    "ms": 3000
   },
   {
-   "texto": "Arriba le avisa que está retomando lo guardado, con la fecha.",
-   "corto": "Arriba le avisa que retoma lo guardado.",
+   "texto": "Arriba te avisa que estás retomando lo guardado, con la fecha.",
+   "corto": "Arriba te avisa que retomas lo guardado.",
    "acciones": [
     {
      "js": "(() => { document.body.style.paddingBottom = '420px'; const t = \"Retomando lo guardado\"; const e = [...document.querySelectorAll('body *')].find(x => x.offsetParent && [...x.childNodes].some(n => n.nodeType === 3 && n.textContent.includes(t))); if (e) e.scrollIntoView({ block: 'center' }); })()"
@@ -124,7 +124,7 @@
    "ms": 3200
   },
   {
-   "texto": "Sus respuestas y sus evidencias siguen ahí, marcadas como guardadas.",
+   "texto": "Tus respuestas y tus evidencias siguen ahí, marcadas como guardadas.",
    "corto": "Respuestas y evidencias siguen ahí, guardadas.",
    "acciones": [
     {
@@ -157,7 +157,7 @@
   }
  ],
  "cierre": "Retome donde quedó",
- "nota": "En el mismo equipo se retoma siempre, aun sin señal. Con su cuenta y su finca elegida, también desde otro teléfono o computadora: al abrir el formulario, la app trae lo que ya está respaldado en el servidor, con sus evidencias. Lo que quedó solo en el otro equipo, sin respaldar, no se puede traer: revise antes la barra de respaldo.",
+ "nota": "En el mismo equipo se retoma siempre, aun sin señal. Con tu cuenta y tu finca elegida, también desde otro teléfono o computadora: al abrir el formulario, la app trae lo que ya está respaldado en el servidor, con sus evidencias. Lo que quedó solo en el otro equipo, sin respaldar, no se puede traer: revisa antes la barra de respaldo.",
  "musica_estilo": "eudr",
  "limpiar": true,
  "cierre_sub": "cert.visiongeografica.com/ayuda"

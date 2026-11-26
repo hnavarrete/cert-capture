@@ -11,7 +11,7 @@
  "gancho": "¿Qué respondió cada finca?",
  "pasos": [
   {
-   "texto": "Abra «Mi grupo» y toque la pestaña «Evidencias IFA».",
+   "texto": "Abre «Mi grupo» y toca la pestaña «Evidencias IFA».",
    "corto": "«Mi grupo» → «Evidencias IFA».",
    "acciones": [
     {
@@ -37,7 +37,7 @@
    "ms": 3800
   },
   {
-   "texto": "Toque «Ver punto por punto».",
+   "texto": "Toca «Ver punto por punto».",
    "acciones": [
     {
      "clic_css": ".qms-socio:has-text(\"Finca demo 3\") button:has-text(\"Ver punto por punto\")"
@@ -62,8 +62,8 @@
    "ms": 3200
   },
   {
-   "texto": "Con «Con documento», abra cada evidencia que se subió.",
-   "corto": "Abra cada documento subido.",
+   "texto": "Con «Con documento», abre cada evidencia que se subió.",
+   "corto": "Abre cada documento subido.",
    "acciones": [
     {
      "clic_css": ".ev-detalle .chips button:has-text(\"Con documento\")"

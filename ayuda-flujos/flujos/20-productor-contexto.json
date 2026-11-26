@@ -11,7 +11,7 @@
  "preparar": [],
  "pasos": [
   {
-   "texto": "En «Contexto del levantamiento», escriba la finca.",
+   "texto": "En «Contexto del levantamiento», escribe la finca.",
    "acciones": [
     {
      "llenar_ph": [
@@ -23,7 +23,7 @@
    "ms": 1800
   },
   {
-   "texto": "Escriba el código del productor.",
+   "texto": "Escribe el código del productor.",
    "acciones": [
     {
      "llenar_ph": [
@@ -47,7 +47,7 @@
    "ms": 2200
   },
   {
-   "texto": "Todo lo que capture desde ahora queda asociado a ese contexto.",
+   "texto": "Todo lo que captures desde ahora queda asociado a ese contexto.",
    "acciones": [
     {
      "ver": "El polígono se conecta"

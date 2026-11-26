@@ -11,7 +11,7 @@
  "gancho": "¿Qué pasa si un socio incumple?",
  "pasos": [
   {
-   "texto": "Abra «Mi grupo».",
+   "texto": "Abre «Mi grupo».",
    "acciones": [
     {
      "clic": "Mi grupo"
@@ -20,8 +20,8 @@
    "ms": 2400
   },
   {
-   "texto": "En el socio, toque «Suspender» o «Excluir».",
-   "corto": "Toque «Suspender» o «Excluir».",
+   "texto": "En el socio, toca «Suspender» o «Excluir».",
+   "corto": "Toca «Suspender» o «Excluir».",
    "acciones": [
     {
      "clic_css": ".qms-socio:has-text(\"Productora demo C\") button:has-text(\"Excluir\")"
@@ -30,7 +30,7 @@
    "ms": 2800
   },
   {
-   "texto": "Escriba el motivo. Sin motivo no se puede confirmar.",
+   "texto": "Escribe el motivo. Sin motivo no se puede confirmar.",
    "corto": "El motivo es obligatorio.",
    "acciones": [
     {
@@ -43,7 +43,7 @@
    "ms": 3200
   },
   {
-   "texto": "Toque «Confirmar».",
+   "texto": "Toca «Confirmar».",
    "acciones": [
     {
      "clic": "Confirmar"

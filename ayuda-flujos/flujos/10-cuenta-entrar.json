@@ -1,7 +1,7 @@
 {
  "id": "cuenta-entrar",
  "actor": "cuenta",
- "actor_txt": "Su cuenta",
+ "actor_txt": "Tu cuenta",
  "orden": 10,
  "titulo": "Entrar a Certificaciones",
  "resumen": "Con Google, con correo y contraseña, o con un enlace que llega al correo.",
@@ -11,12 +11,12 @@
  "preparar": [],
  "pasos": [
   {
-   "texto": "Abra cert.visiongeografica.com en el teléfono o en la computadora.",
+   "texto": "Abre cert.visiongeografica.com en el teléfono o en la computadora.",
    "foco": "arriba",
    "ms": 2800
   },
   {
-   "texto": "Entre con su cuenta de Google en un toque.",
+   "texto": "Entra con tu cuenta de Google en un toque.",
    "acciones": [
     {
      "ver": "Continuar con Google"
@@ -25,7 +25,7 @@
    "ms": 2800
   },
   {
-   "texto": "O escriba su correo y contraseña y toque «Entrar».",
+   "texto": "O escribe tu correo y contraseña y toca «Entrar».",
    "acciones": [
     {
      "ver": "Correo electrónico"
@@ -34,7 +34,7 @@
    "ms": 3000
   },
   {
-   "texto": "Sin contraseña: pida un enlace de acceso y ábralo desde su correo.",
+   "texto": "Sin contraseña: pide un enlace de acceso y ábrelo desde tu correo.",
    "acciones": [
     {
      "ver": "Enviar enlace de acceso al correo"
@@ -53,7 +53,7 @@
   }
  ],
  "cierre": "Bienvenido a VG Certificaciones",
- "nota": "Si su cuenta tiene segundo factor, después de la contraseña se pide el código de 6 dígitos (vea «Entrar con segundo factor»).",
+ "nota": "Si tu cuenta tiene segundo factor, después de la contraseña se pide el código de 6 dígitos (mira «Entrar con segundo factor»).",
  "musica_estilo": "eudr",
  "limpiar": true,
  "cierre_sub": "cert.visiongeografica.com/ayuda"

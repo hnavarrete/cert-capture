@@ -30,7 +30,7 @@
  ],
  "pasos": [
   {
-   "texto": "En «Certificación», toque la norma que va a preparar.",
+   "texto": "En «Certificación», toca la norma que vas a preparar.",
    "acciones": [
     {
      "js": "(() => { document.body.style.paddingBottom = '420px'; const t = \"EU Deforestation Regulation\"; const e = [...document.querySelectorAll('body *')].find(x => x.offsetParent && [...x.childNodes].some(n => n.nodeType === 3 && n.textContent.includes(t))); if (e) e.scrollIntoView({ block: 'center' }); })()"
@@ -90,7 +90,7 @@
    "ms": 3200
   }
  ],
- "cierre": "Su hoja de ruta, a la vista",
+ "cierre": "Tu hoja de ruta, a la vista",
  "musica_estilo": "eudr",
  "limpiar": true,
  "cierre_sub": "cert.visiongeografica.com/ayuda",

@@ -89,7 +89,7 @@
    "ms": 3000
   },
   {
-   "texto": "Toque «Mi bóveda» para ver qué está respaldado y qué no.",
+   "texto": "Toca «Mi bóveda» para ver qué está respaldado y qué no.",
    "acciones": [
     {
      "clic": "Mi bóveda"

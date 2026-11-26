@@ -8,10 +8,10 @@
  "musica_estilo": "eudr",
  "titulo": "Planificar la auditoría interna de cada socio",
  "resumen": "GlobalG.A.P. pide una auditoría interna por socio y por año. Se planifica con fecha y auditor interno asignado, y se ve quién la tiene al día.",
- "gancho": "¿Sabe a qué socio le toca la auditoría interna?",
+ "gancho": "¿Sabes a qué socio le toca la auditoría interna?",
  "pasos": [
   {
-   "texto": "Abra «Mi grupo» y toque la pestaña «Auditorías internas».",
+   "texto": "Abre «Mi grupo» y toca la pestaña «Auditorías internas».",
    "corto": "«Mi grupo» → «Auditorías internas».",
    "acciones": [
     {
@@ -53,7 +53,7 @@
    "ms": 3000
   },
   {
-   "texto": "Toque «Planificar» en el socio, elija la fecha y escriba el correo del auditor interno.",
+   "texto": "Toca «Planificar» en el socio, elige la fecha y escribe el correo del auditor interno.",
    "corto": "La fecha y el correo del auditor interno.",
    "acciones": [
     {
@@ -75,7 +75,7 @@
    "ms": 3800
   },
   {
-   "texto": "Toque «Planificar»: la auditoría le aparece a esa cuenta en «Mis auditorías».",
+   "texto": "Toca «Planificar»: la auditoría le aparece a esa cuenta en «Mis auditorías».",
    "corto": "Le aparece en «Mis auditorías».",
    "acciones": [
     {

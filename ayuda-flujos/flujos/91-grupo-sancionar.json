@@ -11,7 +11,7 @@
  "gancho": "¿Cómo se sanciona a un socio?",
  "pasos": [
   {
-   "texto": "Abra «Mi grupo» y toque «Incumplimientos».",
+   "texto": "Abre «Mi grupo» y toca «Incumplimientos».",
    "corto": "«Mi grupo» → «Incumplimientos».",
    "acciones": [
     {
@@ -27,7 +27,7 @@
    "ms": 2800
   },
   {
-   "texto": "En el incumplimiento, toque «Sancionar».",
+   "texto": "En el incumplimiento, toca «Sancionar».",
    "acciones": [
     {
      "clic_css": ".qms-socio:has-text(\"Productora demo C\"):has-text(\"Abierta\") button:has-text(\"Sancionar\")"
@@ -36,7 +36,7 @@
    "ms": 2600
   },
   {
-   "texto": "Elija advertencia, suspensión o cancelación. La suspensión es del producto entero.",
+   "texto": "Elige advertencia, suspensión o cancelación. La suspensión es del producto entero.",
    "corto": "Advertencia, suspensión o cancelación.",
    "acciones": [
     {
@@ -52,14 +52,14 @@
    "ms": 3400
   },
   {
-   "texto": "Revise el motivo y escriba su nombre.",
+   "texto": "Revisa el motivo y escribe tu nombre.",
    "acciones": [
     {
      "ver": "Motivo"
     },
     {
      "llenar": [
-      "Su nombre",
+      "Tu nombre",
       "Calidad del grupo"
      ]
     }
@@ -67,7 +67,7 @@
    "ms": 3000
   },
   {
-   "texto": "Toque «Registrar la sanción»: el socio pasa a suspendido.",
+   "texto": "Toca «Registrar la sanción»: el socio pasa a suspendido.",
    "corto": "El socio pasa a suspendido.",
    "acciones": [
     {
@@ -80,7 +80,7 @@
    "ms": 3000
   },
   {
-   "texto": "Anote el día en que avisó al organismo certificador.",
+   "texto": "Anota el día en que avisaste al organismo certificador.",
    "corto": "El día del aviso al certificador.",
    "acciones": [
     {

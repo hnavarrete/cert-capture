@@ -7,11 +7,11 @@
  "probar": "https://cert.visiongeografica.com/?demo=1",
  "musica_estilo": "eudr",
  "titulo": "Autorizar al auditor del organismo certificador",
- "resumen": "El auditor entra en solo lectura a su grupo, hasta la fecha que usted ponga (un año como máximo). Se revoca en cualquier momento.",
+ "resumen": "El auditor entra en solo lectura a tu grupo, hasta la fecha que pongas (un año como máximo). Se revoca en cualquier momento.",
  "gancho": "¿Viene la auditoría externa?",
  "pasos": [
   {
-   "texto": "Abra «Mi grupo».",
+   "texto": "Abre «Mi grupo».",
    "acciones": [
     {
      "clic": "Mi grupo"
@@ -20,7 +20,7 @@
    "ms": 2400
   },
   {
-   "texto": "Toque la pestaña «Auditores».",
+   "texto": "Toca la pestaña «Auditores».",
    "acciones": [
     {
      "pestana": "Auditores"
@@ -29,7 +29,7 @@
    "ms": 2600
   },
   {
-   "texto": "Escriba el correo del auditor y su organismo certificador.",
+   "texto": "Escribe el correo del auditor y su organismo certificador.",
    "corto": "Correo y organismo del auditor.",
    "acciones": [
     {
@@ -48,7 +48,7 @@
    "ms": 3400
   },
   {
-   "texto": "Elija hasta qué fecha puede entrar: un año como máximo.",
+   "texto": "Elige hasta qué fecha puede entrar: un año como máximo.",
    "corto": "Hasta qué fecha: un año como máximo.",
    "acciones": [
     {
@@ -58,7 +58,7 @@
    "ms": 3000
   },
   {
-   "texto": "Toque «Autorizar auditor».",
+   "texto": "Toca «Autorizar auditor».",
    "acciones": [
     {
      "clic": "Autorizar auditor"
@@ -70,7 +70,7 @@
    "ms": 3000
   },
   {
-   "texto": "Para quitarle el acceso antes, toque «Revocar».",
+   "texto": "Para quitarle el acceso antes, toca «Revocar».",
    "corto": "«Revocar» le quita el acceso.",
    "acciones": [
     {

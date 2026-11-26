@@ -7,7 +7,7 @@
  "probar": "https://cert.visiongeografica.com/?demo=1",
  "titulo": "Conectar el polígono de la finca",
  "resumen": "El polígono del predio se toma del visor: no hace falta volver a caminar el lindero.",
- "gancho": "¿Ya tiene el polígono de su finca?",
+ "gancho": "¿Ya tienes el polígono de tu finca?",
  "preparar": [
   {
    "llenar_ph": [
@@ -42,7 +42,7 @@
  ],
  "pasos": [
   {
-   "texto": "Abra la sección «Geometría del predio».",
+   "texto": "Abre la sección «Geometría del predio».",
    "acciones": [
     {
      "clic": "Geometría del predio"
@@ -51,7 +51,7 @@
    "ms": 2400
   },
   {
-   "texto": "Elija el tipo: polígono, obligatorio si el predio supera 4 ha.",
+   "texto": "Elige el tipo: polígono, obligatorio si el predio supera 4 ha.",
    "acciones": [
     {
      "elegir": [
@@ -63,7 +63,7 @@
    "ms": 2800
   },
   {
-   "texto": "Toque «Conectar polígono del visor».",
+   "texto": "Toca «Conectar polígono del visor».",
    "acciones": [
     {
      "js": "(() => { document.body.style.paddingBottom = '420px'; const t = \"Pol\\u00edgono del predio (caminar per\\u00edmetro)\"; const e = [...document.querySelectorAll('body *')].find(x => x.offsetParent && [...x.childNodes].some(n => n.nodeType === 3 && n.textContent.includes(t))); if (e) e.scrollIntoView({ block: 'center' }); })()"

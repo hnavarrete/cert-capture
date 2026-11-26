@@ -11,7 +11,7 @@
  "gancho": "¿Podría retirar un lote en un día?",
  "pasos": [
   {
-   "texto": "Abra «Mi grupo» → «Reclamos y retiro». Arriba se ve si el simulacro del año está al día.",
+   "texto": "Abre «Mi grupo» → «Reclamos y retiro». Arriba se ve si el simulacro del año está al día.",
    "corto": "Se ve si el simulacro está al día.",
    "acciones": [
     {
@@ -30,7 +30,7 @@
    "ms": 3400
   },
   {
-   "texto": "Toque «Iniciar simulacro»: el evento, los lotes de VG Custody y quién decide.",
+   "texto": "Toca «Iniciar simulacro»: el evento, los lotes de VG Custody y quién decide.",
    "corto": "El evento, los lotes y quién decide.",
    "acciones": [
     {
@@ -61,7 +61,7 @@
    "ms": 4000
   },
   {
-   "texto": "Toque «Iniciar»: queda la hora de inicio.",
+   "texto": "Toca «Iniciar»: queda la hora de inicio.",
    "acciones": [
     {
      "clic_exacto": "Iniciar"
@@ -73,7 +73,7 @@
    "ms": 2800
   },
   {
-   "texto": "En «Conciliación», anote cuánto se afectó y cuánto se localizó, y a qué clientes se avisó.",
+   "texto": "En «Conciliación», anota cuánto se afectó y cuánto se localizó, y a qué clientes se avisó.",
    "corto": "Afectado, localizado y clientes avisados.",
    "acciones": [
     {
@@ -113,7 +113,7 @@
    "ms": 4200
   },
   {
-   "texto": "Toque «Guardar» y luego «Cerrar» con su nombre: queda la hora de fin.",
+   "texto": "Toca «Guardar» y luego «Cerrar» con tu nombre: queda la hora de fin.",
    "corto": "Guardar y cerrar: queda la hora de fin.",
    "acciones": [
     {
@@ -130,7 +130,7 @@
     },
     {
      "llenar": [
-      "Su nombre",
+      "Tu nombre",
       "Calidad del grupo"
      ]
     },

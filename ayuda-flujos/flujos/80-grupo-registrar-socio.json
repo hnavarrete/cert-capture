@@ -11,7 +11,7 @@
  "gancho": "¿Lleva el registro de socios en Excel?",
  "pasos": [
   {
-   "texto": "Arriba, toque «Mi grupo».",
+   "texto": "Arriba, toca «Mi grupo».",
    "acciones": [
     {
      "clic": "Mi grupo"
@@ -30,7 +30,7 @@
    "ms": 3400
   },
   {
-   "texto": "Toque «Registrar socio».",
+   "texto": "Toca «Registrar socio».",
    "acciones": [
     {
      "clic": "Registrar socio"
@@ -39,7 +39,7 @@
    "ms": 2400
   },
   {
-   "texto": "Escriba la cédula o el RUC y el nombre del socio.",
+   "texto": "Escribe la cédula o el RUC y el nombre del socio.",
    "corto": "Cédula o RUC y nombre.",
    "acciones": [
     {
@@ -58,7 +58,7 @@
    "ms": 3200
   },
   {
-   "texto": "Anote cada producto con su área en hectáreas.",
+   "texto": "Anota cada producto con su área en hectáreas.",
    "corto": "Cada producto, con su área.",
    "acciones": [
     {
@@ -77,7 +77,7 @@
    "ms": 3200
   },
   {
-   "texto": "Anote el sitio y marque si está certificado.",
+   "texto": "Anota el sitio y marca si está certificado.",
    "corto": "El sitio, y si está certificado.",
    "acciones": [
     {
@@ -96,7 +96,7 @@
    "ms": 3200
   },
   {
-   "texto": "Toque «Registrar como aspirante». Se activa después de su auditoría interna.",
+   "texto": "Toca «Registrar como aspirante». Se activa después de su auditoría interna.",
    "corto": "Entra como aspirante.",
    "acciones": [
     {

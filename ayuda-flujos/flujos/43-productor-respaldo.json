@@ -34,14 +34,14 @@
    "corto": "Debajo del menú, la barra de respaldo: siempre a la vista.",
    "acciones": [
     {
-     "ver": "lo que guarde queda solo en este equipo"
+     "ver": "lo que guardes queda solo en este equipo"
     }
    ],
    "foco": "arriba",
    "ms": 3200
   },
   {
-   "texto": "Guarde algo y mire la cuenta: «respaldadas» ya están en el servidor; «pendientes», solo en este equipo.",
+   "texto": "Guarda algo y mira la cuenta: «respaldadas» ya están en el servidor; «pendientes», solo en este equipo.",
    "corto": "«Respaldadas»: en el servidor. «Pendientes»: solo en este equipo.",
    "acciones": [
     {
@@ -112,7 +112,7 @@
    "ms": 3200
   },
   {
-   "texto": "Si queda algo pendiente, toque «Respaldar ahora».",
+   "texto": "Si queda algo pendiente, toca «Respaldar ahora».",
    "acciones": [
     {
      "ver": "Respaldar ahora"

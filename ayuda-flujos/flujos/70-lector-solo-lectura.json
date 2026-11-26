@@ -10,19 +10,19 @@
  "probar": "https://cert.visiongeografica.com/",
  "pasos": [
   {
-   "texto": "Entre con la cuenta que le compartieron. Arriba aparece su rol: «Solo lectura»."
+   "texto": "Entra con la cuenta que te compartieron. Arriba aparece tu rol: «Solo lectura»."
   },
   {
-   "texto": "Elija la finca, la norma y el formulario igual que los demás usuarios."
+   "texto": "Elige la finca, la norma y el formulario igual que los demás usuarios."
   },
   {
-   "texto": "El formulario muestra «Modo solo lectura»: puede leer respuestas, texto oficial y qué revisa el auditor, pero no editar ni guardar."
+   "texto": "El formulario muestra «Modo solo lectura»: puedes leer respuestas, texto oficial y qué revisa el auditor, pero no editar ni guardar."
   },
   {
-   "texto": "Use «Vista previa para el certificador» para ver el informe del formulario."
+   "texto": "Usa «Vista previa para el certificador» para ver el informe del formulario."
   },
   {
-   "texto": "Para cambiar algo, pídaselo al responsable de la finca: su rol no guarda capturas."
+   "texto": "Para cambiar algo, pídeselo al responsable de la finca: tu rol no guarda capturas."
   }
  ],
  "nota": "Este flujo necesita una cuenta real con rol de solo lectura: el video está en preparación.",

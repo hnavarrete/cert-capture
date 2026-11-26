@@ -7,7 +7,7 @@
  "probar": "https://cert.visiongeografica.com/?demo=1",
  "titulo": "Adjuntar un documento como evidencia",
  "resumen": "Los puntos que piden evidencia aceptan PDF o imágenes, varios archivos por punto.",
- "gancho": "¿Le piden evidencias?",
+ "gancho": "¿Te piden evidencias?",
  "preparar": [
   {
    "llenar_ph": [
@@ -58,7 +58,7 @@
    "ms": 3000
   },
   {
-   "texto": "Tóquelo y elija el archivo: PDF o imagen, hasta 15 MB.",
+   "texto": "Tócalo y elige el archivo: PDF o imagen, hasta 15 MB.",
    "acciones": [
     {
      "subir": [
@@ -73,7 +73,7 @@
    "ms": 3000
   },
   {
-   "texto": "¿Viene en varias partes? Toque «Adjuntar otro archivo».",
+   "texto": "¿Viene en varias partes? Toca «Adjuntar otro archivo».",
    "acciones": [
     {
      "subir": [
@@ -97,7 +97,7 @@
    "ms": 2800
   },
   {
-   "texto": "Toque «Guardar (offline)»: la evidencia queda junto a su respuesta.",
+   "texto": "Toca «Guardar (offline)»: la evidencia queda junto a tu respuesta.",
    "acciones": [
     {
      "clic": "Guardar (offline)"

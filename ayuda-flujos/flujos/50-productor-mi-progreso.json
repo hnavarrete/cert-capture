@@ -7,7 +7,7 @@
  "probar": "https://cert.visiongeografica.com/?demo=1",
  "titulo": "Ver Mi progreso en todas las normas",
  "resumen": "Un tablero con el avance de cada norma y de cada formulario, sin necesidad de señal.",
- "gancho": "¿Cuánto le falta en cada norma?",
+ "gancho": "¿Cuánto te falta en cada norma?",
  "preparar": [
   {
    "llenar_ph": [
@@ -60,7 +60,7 @@
  ],
  "pasos": [
   {
-   "texto": "Arriba, toque «Mi progreso».",
+   "texto": "Arriba, toca «Mi progreso».",
    "acciones": [
     {
      "clic": "Mi progreso"
@@ -79,7 +79,7 @@
    "ms": 3200
   },
   {
-   "texto": "Cada norma muestra su porcentaje. Tóquela para ver sus formularios.",
+   "texto": "Cada norma muestra su porcentaje. Tócala para ver sus formularios.",
    "acciones": [
     {
      "clic_css": ".tcert-head"
@@ -88,7 +88,7 @@
    "ms": 3000
   },
   {
-   "texto": "Toque un formulario para abrirlo directamente.",
+   "texto": "Toca un formulario para abrirlo directamente.",
    "acciones": [
     {
      "clic_css": ".tform:has-text(\"Cadena de suministro\")"
@@ -109,7 +109,7 @@
    "ms": 3200
   }
  ],
- "cierre": "Su avance, de un vistazo",
+ "cierre": "Tu avance, de un vistazo",
  "musica_estilo": "eudr",
  "limpiar": true,
  "cierre_sub": "cert.visiongeografica.com/ayuda",

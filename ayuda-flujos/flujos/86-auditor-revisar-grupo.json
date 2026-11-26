@@ -5,36 +5,36 @@
  "orden": 86,
  "solo_texto": true,
  "titulo": "Revisar un grupo como auditor externo",
- "resumen": "Con el permiso que le dio la directiva, el auditor ve el registro de socios y su historial, sin modificar nada.",
+ "resumen": "Con el permiso que te dio la directiva, el auditor ve el registro de socios y su historial, sin modificar nada.",
  "url": "http://localhost:4173/?demo=1",
  "probar": "https://cert.visiongeografica.com/",
  "pasos": [
   {
-   "texto": "Entre con el correo que la directiva autorizó. La aplicación abre directamente el grupo, en solo lectura."
+   "texto": "Entra con el correo que la directiva autorizó. La aplicación abre directamente el grupo, en solo lectura."
   },
   {
-   "texto": "Arriba se ve hasta qué fecha tiene acceso."
+   "texto": "Arriba se ve hasta qué fecha tienes acceso."
   },
   {
-   "texto": "Revise el registro de socios: estado, productos, áreas, certificador y fecha de la última auditoría interna."
+   "texto": "Revisa el registro de socios: estado, productos, áreas, certificador y fecha de la última auditoría interna."
   },
   {
-   "texto": "Toque «Historial» en un socio para ver sus cambios de estado con fecha, motivo y quién los hizo."
+   "texto": "Toca «Historial» en un socio para ver sus cambios de estado con fecha, motivo y quién los hizo."
   },
   {
-   "texto": "Use «Descargar registro» para llevarse el registro interno de miembros."
+   "texto": "Usa «Descargar registro» para llevarte el registro interno de miembros."
   },
   {
-   "texto": "En la pestaña «Auditorías internas» ve el cronograma y abre cada informe, con su cálculo, sus incumplimientos, las firmas y quién lo aprobó."
+   "texto": "En la pestaña «Auditorías internas» ves el cronograma y abre cada informe, con su cálculo, sus incumplimientos, las firmas y quién lo aprobó."
   },
   {
-   "texto": "En «Incumplimientos» ve cada uno con su acción correctiva, su responsable, su plazo y su cierre, y las sanciones con el aviso al certificador."
+   "texto": "En «Incumplimientos» ves cada uno con su acción correctiva, su responsable, su plazo y su cierre, y las sanciones con el aviso al certificador."
   },
   {
-   "texto": "En «Reclamos y retiro» ve los reclamos con su investigación, los simulacros y retiros con su conciliación, y el balance de masas de cada producto."
+   "texto": "En «Reclamos y retiro» ves los reclamos con su investigación, los simulacros y retiros con su conciliación, y el balance de masas de cada producto."
   },
   {
-   "texto": "En «Evidencias IFA» ve lo que cada finca respondió de la IFA, punto por punto, y abre sus documentos. Solo ve lo de GlobalG.A.P."
+   "texto": "En «Evidencias IFA» ves lo que cada finca respondió de la IFA, punto por punto, y abre sus documentos. Solo ves lo de GlobalG.A.P."
   }
  ],
  "nota": "Este flujo necesita una cuenta real de auditor autorizada por un grupo: el video está en preparación.",

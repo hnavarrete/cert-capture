@@ -11,7 +11,7 @@
  "gancho": "¿Quién corrige lo que encontró la auditoría?",
  "pasos": [
   {
-   "texto": "Abra «Mi grupo» y toque la pestaña «Incumplimientos».",
+   "texto": "Abre «Mi grupo» y toca la pestaña «Incumplimientos».",
    "corto": "«Mi grupo» → «Incumplimientos».",
    "acciones": [
     {
@@ -43,7 +43,7 @@
    "ms": 3400
   },
   {
-   "texto": "Toque «Acción y responsable»: qué se hará y quién responde.",
+   "texto": "Toca «Acción y responsable»: qué se hará y quién responde.",
    "corto": "Qué se hará y quién responde.",
    "acciones": [
     {
@@ -68,7 +68,7 @@
    "ms": 3800
   },
   {
-   "texto": "Toque «Guardar».",
+   "texto": "Toca «Guardar».",
    "acciones": [
     {
      "clic_exacto": "Guardar"
@@ -80,8 +80,8 @@
    "ms": 2600
   },
   {
-   "texto": "Cuando esté corregido, toque «Cerrar» y escriba la evidencia y su nombre.",
-   "corto": "Corregido: la evidencia y su nombre.",
+   "texto": "Cuando esté corregido, toca «Cerrar» y escribe la evidencia y tu nombre.",
+   "corto": "Corregido: la evidencia y tu nombre.",
    "acciones": [
     {
      "clic_css": ".qms-socio:has-text(\"Llevar el registro diario\") button:has-text(\"Cerrar\")"
@@ -97,7 +97,7 @@
     },
     {
      "llenar": [
-      "Su nombre",
+      "Tu nombre",
       "Calidad del grupo"
      ]
     }
@@ -105,7 +105,7 @@
    "ms": 3800
   },
   {
-   "texto": "Toque «Cerrar el incumplimiento»: queda con su fecha y ya no cambia.",
+   "texto": "Toca «Cerrar el incumplimiento»: queda con su fecha y ya no cambia.",
    "corto": "Cerrado, ya no cambia.",
    "acciones": [
     {

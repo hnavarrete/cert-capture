@@ -11,7 +11,7 @@
  "gancho": "¿En la finca no hay señal?",
  "pasos": [
   {
-   "texto": "Antes de salir, con señal, toque «Mis auditorías»: lo asignado queda guardado en el equipo.",
+   "texto": "Antes de salir, con señal, toca «Mis auditorías»: lo asignado queda guardado en el equipo.",
    "corto": "Con señal: «Mis auditorías» la guarda en el equipo.",
    "acciones": [
     {
@@ -24,7 +24,7 @@
    "ms": 3000
   },
   {
-   "texto": "En la finca, sin señal, toque «Empezar» y «Empezar la auditoría»: queda la hora de inicio.",
+   "texto": "En la finca, sin señal, toca «Empezar» y «Empezar la auditoría»: queda la hora de inicio.",
    "corto": "Sin señal: «Empezar la auditoría» anota la hora.",
    "acciones": [
     {
@@ -49,7 +49,7 @@
    "ms": 3200
   },
   {
-   "texto": "En cada punto toque «Cumple», «No cumple» o «No aplica». Si no cumple: qué encontró y el plazo para corregir.",
+   "texto": "En cada punto toca «Cumple», «No cumple» o «No aplica». Si no cumple: qué encontraste y el plazo para corregir.",
    "corto": "Si no cumple: qué encontró y el plazo.",
    "acciones": [
     {
@@ -100,7 +100,7 @@
    "ms": 2800
   },
   {
-   "texto": "Toque «Cerrar y firmar»: ve el cálculo. Se exige Major 100 % y Minor 95 %.",
+   "texto": "Toca «Cerrar y firmar»: ves el cálculo. Se exige Major 100 % y Minor 95 %.",
    "corto": "El cálculo: Major 100 %, Minor 95 %.",
    "acciones": [
     {
@@ -135,7 +135,7 @@
    "ms": 3000
   },
   {
-   "texto": "Toque «Terminar y guardar»: sin señal, queda firmada en el equipo.",
+   "texto": "Toca «Terminar y guardar»: sin señal, queda firmada en el equipo.",
    "corto": "Sin señal: queda firmada en el equipo.",
    "acciones": [
     {

@@ -11,8 +11,8 @@
  "gancho": "¿Cuadra lo certificado que entró y salió?",
  "pasos": [
   {
-   "texto": "Abra «Mi grupo» → «Reclamos y retiro» y baje a «Balance de masas».",
-   "corto": "Baje a «Balance de masas».",
+   "texto": "Abre «Mi grupo» → «Reclamos y retiro» y baja a «Balance de masas».",
+   "corto": "Baja a «Balance de masas».",
    "acciones": [
     {
      "clic": "Mi grupo"
@@ -36,8 +36,8 @@
    "ms": 3400
   },
   {
-   "texto": "Cada producto dice si su balance del año está al día. Toque «Registrar balance».",
-   "corto": "Toque «Registrar balance».",
+   "texto": "Cada producto dice si su balance del año está al día. Toca «Registrar balance».",
+   "corto": "Toca «Registrar balance».",
    "acciones": [
     {
      "clic_css": ".qms-socio:has-text(\"pitahaya roja\") button:has-text(\"Registrar balance\")"
@@ -84,7 +84,7 @@
    "ms": 3000
   },
   {
-   "texto": "Escriba la conclusión y su nombre, y toque «Registrar el balance».",
+   "texto": "Escribe la conclusión y tu nombre, y toca «Registrar el balance».",
    "corto": "Conclusión, nombre y registrar.",
    "acciones": [
     {
@@ -95,7 +95,7 @@
     },
     {
      "llenar": [
-      "Su nombre",
+      "Tu nombre",
       "Calidad del grupo"
      ]
     },
