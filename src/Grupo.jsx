@@ -378,7 +378,7 @@ function apiDemo() {
     },
     reclamoCerrar: (id, conclusion, nombre) => {
       const r = DEMO.reclamos.find(x => x.id === id)
-      if (!(r.investigacion || '').trim()) return Promise.reject(new Error('antes de cerrar, anote la investigación (QMS 04 b)'))
+      if (!(r.investigacion || '').trim()) return Promise.reject(new Error('antes de cerrar, anota la investigación (QMS 04 b)'))
       if (r.requiere_aviso && !r.aviso_cb_en) return Promise.reject(new Error('un reclamo de inocuidad, trabajadores o ambiente se cierra con el aviso al organismo certificador (QMS 04 e)'))
       if (!(conclusion || '').trim() || !(nombre || '').trim()) return Promise.reject(new Error('cerrar exige la conclusión y el nombre de quien cierra'))
       Object.assign(r, { estado: 'cerrado', conclusion: conclusion.trim(), cerrado_por_nombre: nombre.trim(), cerrado_en: new Date().toISOString() })
@@ -403,8 +403,8 @@ function apiDemo() {
     },
     retiroCerrar: (id, nombre) => {
       const r = DEMO.retiros.find(x => x.id === id)
-      if (!r.unidad || r.cantidad_afectada == null || r.cantidad_localizada == null) return Promise.reject(new Error('antes de cerrar, anote la conciliación: cantidad afectada y cantidad localizada (QMS 07 b)'))
-      if (!(r.clientes_avisados || '').trim()) return Promise.reject(new Error('antes de cerrar, anote a qué clientes se avisó (QMS 07 b)'))
+      if (!r.unidad || r.cantidad_afectada == null || r.cantidad_localizada == null) return Promise.reject(new Error('antes de cerrar, anota la conciliación: cantidad afectada y cantidad localizada (QMS 07 b)'))
+      if (!(r.clientes_avisados || '').trim()) return Promise.reject(new Error('antes de cerrar, anota a qué clientes se avisó (QMS 07 b)'))
       if (r.tipo === 'real' && !r.aviso_cb_en) return Promise.reject(new Error('un retiro real se cierra con el aviso al organismo certificador (QMS 07 b)'))
       if (!(r.resultado || '').trim() || !(nombre || '').trim()) return Promise.reject(new Error('cerrar exige el resultado y el nombre de quien cierra'))
       Object.assign(r, { estado: 'cerrado', terminado_en: new Date().toISOString(), cerrado_por_nombre: nombre.trim() }); return pausa(null)

@@ -23,7 +23,7 @@ export function estadoRespaldo({ status = {}, conSesion, demo, slug, email }) {
     return {
       nivel: 'warn', icono: 'lock', accion: 'login',
       titulo: demo ? 'Modo demo: lo que guardes queda solo en este equipo' : 'Inicia sesión para respaldar en el servidor',
-      detalle: (demo ? 'Inicie sesión para respaldar en el servidor. ' : '') + (enEquipo || 'Nada se envía al servidor sin una cuenta.')
+      detalle: (demo ? 'Inicia sesión para respaldar en el servidor. ' : '') + (enEquipo || 'Nada se envía al servidor sin una cuenta.')
     }
   }
   if (status.offline || (e && e.tipo === 'sin_red')) {
