@@ -187,7 +187,7 @@ export function ReclamosRetiro({ slug, gestiona, api, socios, onOk }) {
         <Hoja err={err} titulo="Cerrar el reclamo" onCerrar={() => setHoja(null)}>
           <p className="muted">{hoja.r.descripcion}</p>
           <label>Conclusión<textarea id="rec-concl" rows={3} maxLength={2000} value={hoja.conclusion} onChange={set('conclusion')} /></label>
-          <label>Su nombre<input id="rec-cierra" value={hoja.nombre} onChange={set('nombre')} maxLength={200} /></label>
+          <label>Tu nombre<input id="rec-cierra" value={hoja.nombre} onChange={set('nombre')} maxLength={200} /></label>
           <button className="primary" disabled={!hoja.conclusion.trim() || !hoja.nombre.trim()}
             onClick={() => api.reclamoCerrar(hoja.r.id, hoja.conclusion, hoja.nombre).then(() => listo('Reclamo cerrado.')).catch(falla)}>Cerrar el reclamo</button>
         </Hoja>
@@ -226,7 +226,7 @@ export function ReclamosRetiro({ slug, gestiona, api, socios, onOk }) {
       {hoja?.tipo === 'cerrar_ret' ? (
         <Hoja err={err} titulo="Cerrar el retiro" onCerrar={() => setHoja(null)}>
           <p className="muted">Se cierra con la conciliación, los clientes avisados, el resultado{hoja.r.tipo === 'real' ? ' y el aviso al organismo certificador' : ''}. Se anota la hora de fin.</p>
-          <label>Su nombre<input id="ret-cierra" value={hoja.nombre} onChange={set('nombre')} maxLength={200} /></label>
+          <label>Tu nombre<input id="ret-cierra" value={hoja.nombre} onChange={set('nombre')} maxLength={200} /></label>
           <button className="primary" disabled={!hoja.nombre.trim()} onClick={() => api.retiroCerrar(hoja.r.id, hoja.nombre).then(() => listo('Retiro cerrado.')).catch(falla)}>Cerrar el retiro</button>
         </Hoja>
       ) : null}
@@ -250,7 +250,7 @@ export function ReclamosRetiro({ slug, gestiona, api, socios, onOk }) {
             {num(hoja.entradas_cert) - num(hoja.salidas_cert) - num(hoja.existencias_cert) < 0 ? ' · salió más certificado del que entró: hay que explicarlo' : ''}</p>
           <label>Conclusión<textarea id="bal-concl" rows={2} maxLength={2000} value={hoja.conclusion} onChange={set('conclusion')} /></label>
           <label>Fuente<input id="bal-fuente" value={hoja.fuente} onChange={set('fuente')} maxLength={300} /></label>
-          <label>Su nombre<input id="bal-nombre" value={hoja.hecho_por_nombre} onChange={set('hecho_por_nombre')} maxLength={200} /></label>
+          <label>Tu nombre<input id="bal-nombre" value={hoja.hecho_por_nombre} onChange={set('hecho_por_nombre')} maxLength={200} /></label>
           <p className="muted">Registrado, ya no se edita.</p>
           <button className="primary" disabled={hoja.entradas_cert === '' || hoja.salidas_cert === '' || hoja.conclusion.trim().length < 3 || hoja.hecho_por_nombre.trim().length < 2}
             onClick={() => api.balanceRegistrar({ client_slug: slug, ...hoja, tipo: undefined }).then(() => listo('Balance registrado.')).catch(falla)}>Registrar el balance</button>

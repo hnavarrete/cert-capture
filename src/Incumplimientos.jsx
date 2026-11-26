@@ -117,7 +117,7 @@ export function Incumplimientos({ slug, gestiona, api, socios, onSocios, onOk, o
           <p className="muted">{cerrar.n.descripcion}</p>
           <p className="muted">Acción: {cerrar.n.accion_correctiva || 'sin anotar'} · responsable: {cerrar.n.responsable || 'sin anotar'}</p>
           <label>Evidencia de que se corrigió (obligatoria)<textarea id="nc-evidencia" rows={3} maxLength={1000} value={cerrar.evidencia} onChange={e => setCerrar({ ...cerrar, evidencia: e.target.value })} placeholder="Qué se revisó y dónde" /></label>
-          <label>Su nombre (verificó)<input id="nc-cierra-nombre" value={cerrar.nombre} onChange={e => setCerrar({ ...cerrar, nombre: e.target.value })} maxLength={200} /></label>
+          <label>Tu nombre (verificó)<input id="nc-cierra-nombre" value={cerrar.nombre} onChange={e => setCerrar({ ...cerrar, nombre: e.target.value })} maxLength={200} /></label>
           <p className="muted">Cerrado, ya no se edita.</p>
           <button className="primary" disabled={!cerrar.evidencia.trim() || !cerrar.nombre.trim()}
             onClick={() => api.ncCerrar(cerrar.n.id, cerrar.evidencia, cerrar.nombre).then(() => { setCerrar(null); hecho('Incumplimiento cerrado.') }).catch(falla)}>Cerrar el incumplimiento</button>
@@ -140,7 +140,7 @@ export function Incumplimientos({ slug, gestiona, api, socios, onSocios, onOk, o
             : 'El socio pasa a «excluido». Hay que avisar al organismo certificador (05.03 f).'}</p>
           {sancionar.tipo === 'suspension' ? <label>Producto suspendido<input id="san-producto" value={sancionar.producto} onChange={e => setSancionar({ ...sancionar, producto: e.target.value })} placeholder="pitahaya amarilla" maxLength={120} /></label> : null}
           <label>Motivo (obligatorio)<textarea id="san-motivo" rows={3} maxLength={1000} value={sancionar.motivo} onChange={e => setSancionar({ ...sancionar, motivo: e.target.value })} /></label>
-          <label>Su nombre (decide)<input id="san-nombre" value={sancionar.nombre} onChange={e => setSancionar({ ...sancionar, nombre: e.target.value })} maxLength={200} /></label>
+          <label>Tu nombre (decide)<input id="san-nombre" value={sancionar.nombre} onChange={e => setSancionar({ ...sancionar, nombre: e.target.value })} maxLength={200} /></label>
           <button className="primary" disabled={!sancionar.miembro || sancionar.motivo.trim().length < 3 || !sancionar.nombre.trim()}
             onClick={() => api.sancionar(slug, sancionar.miembro, sancionar.tipo, sancionar.motivo.trim(), sancionar.nombre.trim(), sancionar.nc, sancionar.producto)
               .then(() => { setSancionar(null); hecho('Sanción registrada.') }).catch(falla)}>Registrar la sanción</button>
@@ -160,7 +160,7 @@ export function Incumplimientos({ slug, gestiona, api, socios, onSocios, onOk, o
           {levantar.s.nc_estado && levantar.s.nc_estado !== 'cerrada'
             ? <div className="qms-msg err">Su incumplimiento sigue abierto: la suspensión se levanta cuando esté cerrado (QMS 05.03 h).</div> : null}
           <label>Motivo (obligatorio)<textarea id="san-lev-motivo" rows={3} maxLength={1000} value={levantar.motivo} onChange={e => setLevantar({ ...levantar, motivo: e.target.value })} /></label>
-          <label>Su nombre (decide)<input id="san-lev-nombre" value={levantar.nombre} onChange={e => setLevantar({ ...levantar, nombre: e.target.value })} maxLength={200} /></label>
+          <label>Tu nombre (decide)<input id="san-lev-nombre" value={levantar.nombre} onChange={e => setLevantar({ ...levantar, nombre: e.target.value })} maxLength={200} /></label>
           <button className="primary" disabled={!levantar.motivo.trim() || !levantar.nombre.trim()}
             onClick={() => api.levantar(levantar.s.id, levantar.motivo, levantar.nombre).then(() => { setLevantar(null); hecho('Suspensión levantada: el socio vuelve a activo.') }).catch(falla)}>Levantar la suspensión</button>
         </Hoja>
