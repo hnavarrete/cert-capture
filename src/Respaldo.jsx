@@ -22,7 +22,7 @@ export function estadoRespaldo({ status = {}, conSesion, demo, slug, email }) {
   if (!conSesion) {
     return {
       nivel: 'warn', icono: 'lock', accion: 'login',
-      titulo: demo ? 'Modo demo: lo que guarde queda solo en este equipo' : 'Inicie sesión para respaldar en el servidor',
+      titulo: demo ? 'Modo demo: lo que guardes queda solo en este equipo' : 'Inicia sesión para respaldar en el servidor',
       detalle: (demo ? 'Inicie sesión para respaldar en el servidor. ' : '') + (enEquipo || 'Nada se envía al servidor sin una cuenta.')
     }
   }
@@ -30,13 +30,13 @@ export function estadoRespaldo({ status = {}, conSesion, demo, slug, email }) {
     return {
       nivel: pend ? 'warn' : 'info', icono: 'hourglass_top', accion: status.offline ? null : 'flush',
       titulo: 'Sin conexión: se respaldará al volver',
-      detalle: pend ? `${pend} ${vers(pend)} ${pend === 1 ? 'espera' : 'esperan'} en este equipo; no se ${pend === 1 ? 'pierde' : 'pierden'}.` : 'Lo que guarde se respaldará al volver la señal.'
+      detalle: pend ? `${pend} ${vers(pend)} ${pend === 1 ? 'espera' : 'esperan'} en este equipo; no se ${pend === 1 ? 'pierde' : 'pierden'}.` : 'Lo que guardes se respaldará al volver la señal.'
     }
   }
   if (!slug || (e && e.tipo === 'sin_finca')) {
     return {
       nivel: 'warn', icono: 'report_problem', accion: 'finca',
-      titulo: 'Elija su finca para respaldar',
+      titulo: 'Elige tu finca para respaldar',
       detalle: 'Arriba, en «Contexto del levantamiento». ' + (enEquipo || 'Sin finca no hay a dónde respaldar.')
     }
   }
@@ -44,7 +44,7 @@ export function estadoRespaldo({ status = {}, conSesion, demo, slug, email }) {
     const msg = `Hola, soy ${email || 'un usuario de Certificaciones'}. Mi cuenta no tiene permiso de escritura en la finca ${slug}: no puedo respaldar en el servidor.`
     return {
       nivel: 'err', icono: 'report_problem', accion: 'flush',
-      titulo: 'Su cuenta no tiene permiso de escritura en esta finca: avise a Visión Geográfica',
+      titulo: 'Tu cuenta no tiene permiso de escritura en esta finca: avisa a Visión Geográfica',
       detalle: (enEquipo || '') + ' Lo guardado no se pierde mientras tanto.',
       whatsapp: `https://wa.me/${WHATSAPP_VG}?text=${encodeURIComponent(msg)}`
     }
@@ -52,7 +52,7 @@ export function estadoRespaldo({ status = {}, conSesion, demo, slug, email }) {
   if (e && e.tipo === 'sin_sesion') {
     return {
       nivel: 'err', icono: 'lock', accion: 'login',
-      titulo: 'Su sesión venció: vuelva a iniciar sesión para respaldar',
+      titulo: 'Tu sesión venció: vuelve a iniciar sesión para respaldar',
       detalle: enEquipo || 'Lo guardado sigue en este equipo.'
     }
   }
@@ -60,7 +60,7 @@ export function estadoRespaldo({ status = {}, conSesion, demo, slug, email }) {
     return {
       nivel: 'err', icono: 'report_problem', accion: 'flush',
       titulo: 'No se pudo respaldar en el servidor',
-      detalle: `Motivo: ${e.mensaje || 'sin detalle'}. ${enEquipo} Se vuelve a intentar sola; también puede tocar «Respaldar ahora».`
+      detalle: `Motivo: ${e.mensaje || 'sin detalle'}. ${enEquipo} Se vuelve a intentar sola; también puedes tocar «Respaldar ahora».`
     }
   }
   if (pend) {
@@ -73,7 +73,7 @@ export function estadoRespaldo({ status = {}, conSesion, demo, slug, email }) {
   return {
     nivel: 'ok', icono: 'cloud_done', accion: null,
     titulo: ok ? 'Todo respaldado en el servidor' : 'Listo para respaldar',
-    detalle: ok ? 'Lo que guarde se sube solo al servidor, con sus evidencias.' : 'Cada guardado se sube solo al servidor, con sus evidencias.'
+    detalle: ok ? 'Lo que guardes se sube solo al servidor, con sus evidencias.' : 'Cada guardado se sube solo al servidor, con sus evidencias.'
   }
 }
 
@@ -148,7 +148,7 @@ export function IntegridadCadena({ formKey, refrescar }) {
     <div className="cadena roto" role="alert" data-cadena="roto">
       <Icono n="report_problem" />
       <span><strong>Registro encadenado: no cuadra a partir de una versión ({String(r.broken_at || '').slice(0, 8)}) de {r.total}</strong>
-        <small>Registro encadenado propio, verificable contra sí mismo: una versión guardada no coincide con su sello. Avise a Visión Geográfica.</small></span>
+        <small>Registro encadenado propio, verificable contra sí mismo: una versión guardada no coincide con su sello. Avisa a Visión Geográfica.</small></span>
     </div>
   )
 }

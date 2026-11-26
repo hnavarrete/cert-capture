@@ -227,7 +227,7 @@ function mensajePerfil(codigo) {
   const c = String(codigo || '')
   if (/campos_obligatorios/.test(c)) return 'Faltan datos obligatorios: identificación, nombre, apellido y cargo.'
   if (/duplicate|unique|23505|ya (existe|est[aá] registrad)/i.test(c))
-    return 'Ese número de identificación ya está registrado en otra cuenta. Escriba a Visión Geográfica para revisarlo.'
+    return 'Ese número de identificación ya está registrado en otra cuenta. Escribe a Visión Geográfica para revisarlo.'
   return 'No se pudo guardar el perfil (' + (c || 'sin detalle') + ').'
 }
 
@@ -315,7 +315,7 @@ function MiPerfilGate({ email, onListo, onOmitir, inicial = null, avisoInicial =
           <option value="Productor" /><option value="Técnico de campo" /><option value="Gerente de finca" />
           <option value="Responsable de certificaciones" /><option value="Supervisor" />
         </datalist>
-        <label>Teléfono (opcional)<input value={telefono} onChange={e => setTelefono(e.target.value)} placeholder="+593… (o el código de su país)" /></label>
+        <label>Teléfono (opcional)<input value={telefono} onChange={e => setTelefono(e.target.value)} placeholder="+593… (o el código de tu país)" /></label>
         <label className="check"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} />
           <span>Autorizo a VG a guardar mis datos para gestionar mis certificaciones. Mis datos son míos; yo decido con quién los comparto.</span></label>
         {msg ? <div className="err">{msg}</div> : null}
@@ -736,7 +736,7 @@ export default function App() {
     <div className="wrap">
       {avisoC1 && (
         <div className="card" style={{ borderLeft: '4px solid #d97706', marginBottom: 12 }} role="status">
-          <strong>Conviene cambiar su contraseña</strong>
+          <strong>Conviene cambiar tu contraseña</strong>
           <p className="muted" style={{ margin: '6px 0 10px' }}>{avisoC1}</p>
           <button type="button" className="link" onClick={() => setAvisoC1(null)}>Entendido</button>
         </div>

@@ -215,7 +215,7 @@ function inspeccionesDemo(socios) {
 function apiDemo() {
   if (!DEMO) DEMO = demoInicial()
   const pausa = (v) => new Promise(r => setTimeout(() => r(v), 150))
-  const hist = (m, de, a) => DEMO.historial.push({ id: 'h' + Date.now() + Math.random(), miembro_id: m.id, de, a, motivo: m.estado_motivo, por_correo: 'usted (demo)', en: new Date().toISOString() })
+  const hist = (m, de, a) => DEMO.historial.push({ id: 'h' + Date.now() + Math.random(), miembro_id: m.id, de, a, motivo: m.estado_motivo, por_correo: 'tú (demo)', en: new Date().toISOString() })
   return {
     misGrupos: () => pausa([{ client_slug: 'demo-pitahaya', nivel: 'gestion', vence: null }]),
     miembros: () => pausa([...DEMO.miembros].sort((a, b) => (a.estado === 'excluido') - (b.estado === 'excluido') || a.nombre.localeCompare(b.nombre))),
@@ -317,7 +317,7 @@ function apiDemo() {
     },
     ncCerrar: (id, evidencia, nombre) => {
       const n = DEMO.nc.find(x => x.id === id)
-      if (!(n.accion_correctiva || '').trim() || !(n.responsable || '').trim()) return Promise.reject(new Error('antes de cerrar, anote la acción correctiva y su responsable (05.03 c)'))
+      if (!(n.accion_correctiva || '').trim() || !(n.responsable || '').trim()) return Promise.reject(new Error('antes de cerrar, anota la acción correctiva y su responsable (05.03 c)'))
       if (!(evidencia || '').trim() || !(nombre || '').trim()) return Promise.reject(new Error('cerrar exige la evidencia y el nombre de quien verificó'))
       Object.assign(n, { estado: 'cerrada', cierre_evidencia: evidencia.trim(), cerrada_por_nombre: nombre.trim(), cerrada_en: new Date().toISOString() })
       return pausa(null)
@@ -437,7 +437,7 @@ function evidenciasDemo() {
 export function mensaje(e) {
   const t = String(e?.message || e || '')
   if (/qms_insp_una_abierta/i.test(t)) return 'Ese socio ya tiene una auditoría interna planificada. Para planificar otra, primero se cancela esa.'
-  if (/quien hizo la auditoría/i.test(t)) return 'Usted hizo esta auditoría: la aprueba otra persona de calidad o el responsable del QMS (QMS 12.5 a).'
+  if (/quien hizo la auditoría/i.test(t)) return 'Hiciste esta auditoría: la aprueba otra persona de calidad o el responsable del QMS (QMS 12.5 a).'
   if (/unique|duplicate|ya está registrada/i.test(t)) return 'Esa cédula o RUC ya está registrada en el grupo.'
   if (/qms_auditores_vence_max_un_anio|un año como máximo/i.test(t)) return 'El permiso de un auditor vence en un año como máximo.'
   if (/qms_miembros_identificacion_check/i.test(t)) return 'La cédula debe tener 10 dígitos, o 13 si es RUC.'
@@ -520,7 +520,7 @@ export default function Grupo({ demo = false, onClose, pantallaCompleta = false,
 
       {grupos && !grupos.length ? (
         <div className="card"><h3><Icono n="hub" />Sin grupo</h3>
-          <p className="muted">Su cuenta no administra ni audita un grupo de productores. La gestión de grupo (GlobalG.A.P. opción 2) se activa para
+          <p className="muted">Tu cuenta no administra ni audita un grupo de productores. La gestión de grupo (GlobalG.A.P. opción 2) se activa para
             la directiva de una asociación; el auditor entra cuando la directiva lo autoriza.</p></div>
       ) : null}
 
@@ -667,8 +667,8 @@ function FormSocio({ inicial, slug, api, onCerrar, onGuardado }) {
     if (nuevo && !cedulaValida((f.identificacion || '').trim())) return setError('La cédula debe tener 10 dígitos, o 13 si es RUC.')
     if (!(f.nombre || '').trim()) return setError('Falta el nombre del socio.')
     if (f.ggn && !/^[0-9]{13}$/.test(f.ggn.trim())) return setError('El GGN tiene 13 dígitos.')
-    if (!productos.length) return setError('Anote al menos un producto con su área (4.1.2.2).')
-    if ([...productos, ...sitios].some(x => x.area_ha < 0 || x.area_ha > 10000)) return setError('Revise las áreas: van en hectáreas.')
+    if (!productos.length) return setError('Anota al menos un producto con su área (4.1.2.2).')
+    if ([...productos, ...sitios].some(x => x.area_ha < 0 || x.area_ha > 10000)) return setError('Revisa las áreas: van en hectáreas.')
     setGuardando(true); setError('')
     try {
       await api.guardar({ ...f, client_slug: slug, identificacion: (f.identificacion || '').trim(), productos, sitios })
@@ -716,7 +716,7 @@ function FormSocio({ inicial, slug, api, onCerrar, onGuardado }) {
           <h4>Certificación y contrato</h4>
           <div className="qms-2">
             <label>Organismo certificador<input id="qms-cert" value={f.certificador || ''} onChange={set('certificador')} maxLength={120} /></label>
-            <label>GGN (si lo tiene)<input id="qms-ggn" inputMode="numeric" value={f.ggn || ''} onChange={set('ggn')} maxLength={13} /></label>
+            <label>GGN (si lo tienes)<input id="qms-ggn" inputMode="numeric" value={f.ggn || ''} onChange={set('ggn')} maxLength={13} /></label>
             <label>Fecha de ingreso<input id="qms-ingreso" type="date" value={f.fecha_ingreso || ''} onChange={set('fecha_ingreso')} /></label>
             <label>Última auditoría interna<input id="qms-ultima" type="date" value={f.ultima_auditoria_interna || ''} onChange={set('ultima_auditoria_interna')} /></label>
             <label>Fecha del contrato (4.1.1.1)<input id="qms-contrato-f" type="date" value={f.contrato_fecha || ''} onChange={set('contrato_fecha')} /></label>
@@ -737,12 +737,12 @@ function Auditores({ lista, slug, api, onCambio, onOk, onError }) {
   const [vence, setVence] = useState(masDias(90))
   const estado = (a) => a.revocado_en ? ['Revocado', 'off'] : a.vence < hoy() ? ['Vencido', 'err'] : ['Vigente', 'ok']
   const autorizar = () => {
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo.trim())) return onError(new Error('Escriba un correo válido.'))
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo.trim())) return onError(new Error('Escribe un correo válido.'))
     api.autorizar(slug, correo.trim(), organismo.trim(), vence).then(() => { setCorreo(''); setOrganismo(''); onCambio(); onOk('Auditor autorizado.') }).catch(onError)
   }
   return (
     <div className="qms-form">
-      <p className="muted">El auditor del organismo certificador entra en <b>solo lectura</b> a este grupo, hasta la fecha que usted ponga
+      <p className="muted">El auditor del organismo certificador entra en <b>solo lectura</b> a este grupo, hasta la fecha que pongas
         (un año como máximo). Visión Geográfica activa su cuenta con el rol de auditor.</p>
       <div className="qms-2">
         <label>Correo del auditor<input id="qms-aud-correo" type="email" value={correo} onChange={e => setCorreo(e.target.value)} maxLength={200} /></label>

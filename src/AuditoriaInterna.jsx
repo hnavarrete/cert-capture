@@ -217,7 +217,7 @@ export function Informe({ informe: i, slug, api, puedeDecidir, propia, onCerrar,
             <p><b>{i.decision === 'conforme' ? 'Conforme' : 'No conforme'}</b> · aprobó <b>{i.decidida_por_nombre}</b> el {FECHA(i.decidida_en)}
               {i.decision_comentario ? <><br /><span className="muted">{i.decision_comentario}</span></> : null}</p>
           ) : puedeDecidir && propia ? (
-            <div className="rol-aviso lectura"><Icono n="info" />Usted hizo esta auditoría: la aprueba otra persona de calidad o el responsable del QMS (QMS 12.5 a).</div>
+            <div className="rol-aviso lectura"><Icono n="info" />Hiciste esta auditoría: la aprueba otra persona de calidad o el responsable del QMS (QMS 12.5 a).</div>
           ) : puedeDecidir ? (
             <div className="qms-form ai-decidir">
               <div className="ai-radios" role="radiogroup" aria-label="Decisión">
@@ -227,7 +227,7 @@ export function Informe({ informe: i, slug, api, puedeDecidir, propia, onCerrar,
                   onChange={() => setD({ ...d, decision: 'no_conforme' })} />No conforme</label>
               </div>
               {!c.cumple ? <p className="muted">«Conforme» no se puede elegir: el cálculo no cumple (Major 100 % y Minor 95 %). Cuando se corrijan los incumplimientos, se planifica otra auditoría.</p> : null}
-              <label>Su nombre (queda en el informe)<input id="ai-dec-nombre" value={d.nombre} onChange={e => setD({ ...d, nombre: e.target.value })} maxLength={200} /></label>
+              <label>Tu nombre (queda en el informe)<input id="ai-dec-nombre" value={d.nombre} onChange={e => setD({ ...d, nombre: e.target.value })} maxLength={200} /></label>
               <label>Comentario {d.decision === 'no_conforme' ? '(obligatorio)' : '(opcional)'}
                 <textarea id="ai-dec-com" rows={3} maxLength={1000} value={d.comentario} onChange={e => setD({ ...d, comentario: e.target.value })} /></label>
               <button className="primary" disabled={!d.nombre.trim() || (d.decision === 'no_conforme' && !d.comentario.trim())}
@@ -323,7 +323,7 @@ export function MisAuditorias({ api, demo, cuenta, onClose }) {
             <button className="link" onClick={actualizar}><Icono n="sync" />Actualizar la lista</button>
             {porEnviar ? <button className="primary" onClick={() => enviar(false)}><Icono n="send" />Enviar {porEnviar} firmada{porEnviar === 1 ? '' : 's'}</button> : null}
           </div>
-          {lista === null ? <p className="muted">Cargando…</p> : !lista.length ? <p className="muted">No tiene auditorías internas asignadas.</p> : (
+          {lista === null ? <p className="muted">Cargando…</p> : !lista.length ? <p className="muted">No tienes auditorías internas asignadas.</p> : (
             <ul className="qms-lista">
               {lista.map(b => { const [l, c] = ESTADO_LOCAL[b.estado_local] || [b.estado_local, 'off']; const f = faltantes(b.resultados || {}); return (
                 <li key={b.id} className="qms-socio">

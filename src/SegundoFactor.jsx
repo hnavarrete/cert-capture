@@ -54,7 +54,7 @@ export async function verificarCodigoTotp(codigo) {
   if (eF) throw new Error(eF.message)
   // listFactors solo pone en `totp` los factores ya verificados: el primero es el de la aplicación del usuario
   const factor = (factores?.totp || [])[0]
-  if (!factor) throw new Error('Esta cuenta no tiene configurado un código de aplicación de autenticación. Escriba a Visión Geográfica.')
+  if (!factor) throw new Error('Esta cuenta no tiene configurado un código de aplicación de autenticación. Escribe a Visión Geográfica.')
   const { data: reto, error: eR } = await supabase.auth.mfa.challenge({ factorId: factor.id })
   if (eR) throw new Error(eR.message)
   const { error: eV } = await supabase.auth.mfa.verify({ factorId: factor.id, challengeId: reto.id, code: codigo })
@@ -77,7 +77,7 @@ export function DesafioSegundoFactor({ email, onVerificado, onOtraCuenta }) {
       if (onVerificado) await onVerificado()
     } catch (err) {
       setMsg(clasificarError(err).tipo === 'sin_red'
-        ? 'Sin conexión: el código se comprueba en el servidor. Vuelva a intentarlo con señal.'
+        ? 'Sin conexión: el código se comprueba en el servidor. Vuelve a intentarlo con señal.'
         : (err && err.message) || 'No se pudo verificar el código.')
       setCodigo('')
     } finally { setBusy(false) }
@@ -86,8 +86,8 @@ export function DesafioSegundoFactor({ email, onVerificado, onOtraCuenta }) {
   return (
     <div className="wrap"><div className="card login">
       <h1>Verificación en dos pasos</h1>
-      <p className="muted">La cuenta <b>{email}</b> tiene activado el segundo factor. Escriba el código de
-        {' '}{LARGO} dígitos de su aplicación de autenticación para continuar.</p>
+      <p className="muted">La cuenta <b>{email}</b> tiene activado el segundo factor. Escribe el código de
+        {' '}{LARGO} dígitos de tu aplicación de autenticación para continuar.</p>
       <form onSubmit={enviar}>
         <label>Código de {LARGO} dígitos
           <input value={codigo} autoFocus inputMode="numeric" autoComplete="one-time-code" maxLength={LARGO}

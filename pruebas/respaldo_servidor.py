@@ -180,7 +180,7 @@ def prueba_b(pw):
     try:
         abrir_formulario(p)
         guardar_con_evidencia(p)
-        esperar_barra(p, 'Elija su finca para respaldar')
+        esperar_barra(p, 'Elige tu finca para respaldar')
         nivel, txt = barra(p)
         captura(p, 'b-sin-finca-null.png')
         caso('(b) error <null> del servidor', nivel == 'warn' and '1 pendiente' in txt and len(s.payloads) >= 1,
@@ -193,7 +193,7 @@ def prueba_b(pw):
     try:
         abrir_formulario(p)
         guardar_con_evidencia(p)
-        esperar_barra(p, 'Elija su finca para respaldar')
+        esperar_barra(p, 'Elige tu finca para respaldar')
         nivel, txt = barra(p)
         boton = p.locator('.respaldo .respaldo-btn', has_text='Elegir finca').count()
         caso('(b2) sin finca elegida', nivel == 'warn' and not s2.payloads and not s2.subidas and boton == 1,

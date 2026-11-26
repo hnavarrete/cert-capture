@@ -640,7 +640,7 @@ function CertFormCuerpo({ schema, engine, value = {}, base = null, onSave, onSav
             <span>Retomando lo guardado el {FECHA_HORA(base.updated_at)}
               {base.versiones > 1 ? ` (${base.versiones} guardados)` : ''}
               {base.remotas ? `, ${base.remotas === base.versiones ? 'traído' : 'con ' + base.remotas + ' traído' + (base.remotas > 1 ? 's' : '')} del servidor` : ''}.
-              Lo que agregue se guarda como una versión nueva; las anteriores quedan intactas.</span>
+              Lo que agregues se guarda como una versión nueva; las anteriores quedan intactas.</span>
           </div>
         ) : null}
         <div className="vg-progreso">
