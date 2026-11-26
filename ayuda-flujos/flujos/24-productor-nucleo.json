@@ -66,7 +66,7 @@
    "ms": 2600
   },
   {
-   "texto": "Guárdelo: queda en el dispositivo aunque no haya señal.",
+   "texto": "Guárdalo: queda en el dispositivo aunque no haya señal.",
    "acciones": [
     {
      "clic": "Guardar (offline)"
@@ -84,7 +84,7 @@
    "ms": 2200
   },
   {
-   "texto": "«Ventaja inicial»: lo que ya capturó del núcleo cuenta aquí sin volver a llenarlo.",
+   "texto": "«Ventaja inicial»: lo que ya capturaste del núcleo cuenta aquí sin volver a llenarlo.",
    "corto": "«Ventaja inicial»: lo del núcleo cuenta aquí sin volver a llenarlo.",
    "acciones": [
     {

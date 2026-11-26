@@ -50,7 +50,7 @@
   },
   {
    "texto": "En cada punto toca «Cumple», «No cumple» o «No aplica». Si no cumple: qué encontraste y el plazo para corregir.",
-   "corto": "Si no cumple: qué encontró y el plazo.",
+   "corto": "Si no cumple: qué encontraste y el plazo.",
    "acciones": [
     {
      "clic_css": ".ai-puntos section:first-of-type article:nth-of-type(1) .ai-res-b.no_cumple"

@@ -5,7 +5,7 @@
  "orden": 86,
  "solo_texto": true,
  "titulo": "Revisar un grupo como auditor externo",
- "resumen": "Con el permiso que te dio la directiva, el auditor ve el registro de socios y su historial, sin modificar nada.",
+ "resumen": "Con el permiso que le dio la directiva, el auditor ve el registro de socios y su historial, sin modificar nada.",
  "url": "http://localhost:4173/?demo=1",
  "probar": "https://cert.visiongeografica.com/",
  "pasos": [

@@ -43,7 +43,7 @@
    "ms": 2800
   },
   {
-   "texto": "Siga capturando con normalidad.",
+   "texto": "Sigue capturando con normalidad.",
    "acciones": [
     {
      "clic_css": "button:has-text(\"Cadena de suministro\")"

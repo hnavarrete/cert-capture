@@ -140,7 +140,7 @@
    "ms": 3200
   },
   {
-   "texto": "Siga donde quedó: cada guardado es una versión nueva y las anteriores no se tocan.",
+   "texto": "Sigue donde quedó: cada guardado es una versión nueva y las anteriores no se tocan.",
    "corto": "Cada guardado es una versión nueva; las anteriores no se tocan.",
    "acciones": [
     {
@@ -156,7 +156,7 @@
    "ms": 3200
   }
  ],
- "cierre": "Retome donde quedó",
+ "cierre": "Retoma donde quedó",
  "nota": "En el mismo equipo se retoma siempre, aun sin señal. Con tu cuenta y tu finca elegida, también desde otro teléfono o computadora: al abrir el formulario, la app trae lo que ya está respaldado en el servidor, con sus evidencias. Lo que quedó solo en el otro equipo, sin respaldar, no se puede traer: revisa antes la barra de respaldo.",
  "musica_estilo": "eudr",
  "limpiar": true,

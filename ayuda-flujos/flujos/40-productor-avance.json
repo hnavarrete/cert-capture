@@ -42,7 +42,7 @@
  ],
  "pasos": [
   {
-   "texto": "Arriba del formulario ve el porcentaje completo y las preguntas respondidas.",
+   "texto": "Arriba del formulario ves el porcentaje completo y las preguntas respondidas.",
    "corto": "Arriba: el porcentaje completo y las preguntas respondidas.",
    "acciones": [
     {
@@ -83,7 +83,7 @@
   },
   {
    "texto": "Hay que resolverlo antes de la auditoría: respondido no es lo mismo que conforme.",
-   "corto": "Resuélvalo antes de la auditoría: respondido no es conforme.",
+   "corto": "Resuélvelo antes de la auditoría: respondido no es conforme.",
    "acciones": [
     {
      "ver": "resuélvelos antes de la auditoría"
@@ -92,8 +92,8 @@
    "ms": 3200
   },
   {
-   "texto": "Con la corrección hecha, cámbielo a «Cumple» y el aviso desaparece.",
-   "corto": "Corregido, cámbielo a «Cumple» y el aviso desaparece.",
+   "texto": "Con la corrección hecha, cámbialo a «Cumple» y el aviso desaparece.",
+   "corto": "Corregido, cámbialo a «Cumple» y el aviso desaparece.",
    "acciones": [
     {
      "elegir": [
