@@ -7,7 +7,7 @@
  "probar": "https://cert.visiongeografica.com/?demo=1",
  "titulo": "Salir y retomar donde quedó",
  "resumen": "Lo guardado vuelve a aparecer al abrir el formulario, con sus evidencias. Puedes cargar por partes, en varios días.",
- "gancho": "¿Lo llena por partes?",
+ "gancho": "¿Lo llenas por partes?",
  "preparar": [
   {
    "llenar_ph": [

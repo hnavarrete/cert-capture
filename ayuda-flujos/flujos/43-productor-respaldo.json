@@ -7,7 +7,7 @@
  "probar": "https://cert.visiongeografica.com/?demo=1",
  "titulo": "Ver si lo mío está respaldado",
  "resumen": "La barra de respaldo, siempre a la vista, dice cuánto está en el servidor, cuánto solo en este equipo y qué hacer si algo falla.",
- "gancho": "¿Lo suyo está a salvo?",
+ "gancho": "¿Lo tuyo está a salvo?",
  "preparar": [
   {
    "llenar_ph": [
@@ -89,7 +89,7 @@
    "corto": "Si algo falta o falla, dice la causa y qué hacer.",
    "acciones": [
     {
-     "ver": "Inicie sesión para respaldar"
+     "ver": "Inicia sesión para respaldar"
     }
    ],
    "foco": "arriba",
@@ -121,7 +121,7 @@
    "ms": 3000
   }
  ],
- "cierre": "Sepa siempre qué está a salvo",
+ "cierre": "Sabe siempre qué está a salvo",
  "nota": "En la demostración nada se sube al servidor: la barra se queda en amarillo con «Modo demo». Con una cuenta con acceso a la finca, la barra se pone en verde («Todo respaldado en el servidor») cuando no queda nada pendiente, y en el formulario aparece «Registro encadenado: íntegro (N versiones)»: un registro encadenado propio, verificable contra sí mismo.",
  "musica_estilo": "eudr",
  "limpiar": true,
