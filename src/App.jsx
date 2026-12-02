@@ -31,6 +31,15 @@ const CERT_LABEL = Object.assign(
   Object.fromEntries(CERTS.map(c => [c.key, c.titulo])),
   { FSC: 'FSC — Manejo forestal', PEFC: 'PEFC — Manejo forestal' }
 )
+/* Formularios PROPIOS de una empresa (su estándar interno), 2-dic-2026. No van en el paquete público (que ve
+   cualquiera): el servidor los entrega solo a quien tiene acceso a la empresa dueña (public.cert_formularios_propios).
+   Llegan con el mismo formato que los del paquete y se suman al catálogo después de iniciar sesión. */
+function sumarEtiquetasPropias(forms) {
+  for (const f of forms) {
+    if (!CERT_LABEL[f.certificacion]) CERT_LABEL[f.certificacion] = f.cert_titulo || f.titulo
+    if (!CERT_ICON[f.certificacion]) CERT_ICON[f.certificacion] = 'workspace_premium'
+  }
+}
 // Íconos Material Symbols (línea visual VG: nunca emojis en cara pública)
 const CERT_ICON = {
   GENERAL: 'assignment', EUDR: 'shield', FSC: 'forest', FSC_FM: 'forest', FSC_CoC: 'link', RFA: 'eco',
@@ -593,7 +602,21 @@ export default function App() {
     return () => { on = false }
   }, [user])
 
-  const grouped = useMemo(() => groupByCert(SCHEMAS), [])
+  // Formularios propios de la empresa (si los tiene): solo con sesión, y nunca reemplazan uno del paquete.
+  const [propios, setPropios] = useState([])
+  useEffect(() => {
+    if (!user) { setPropios([]); return }
+    let on = true
+    supabase.rpc('cert_formularios_propios').then(({ data, error }) => {
+      if (!on || error || !Array.isArray(data)) return
+      const nuevos = data.filter(f => f && f.form_key && !SCHEMAS.some(s => s.form_key === f.form_key))
+      sumarEtiquetasPropias(nuevos)
+      setPropios(nuevos)
+    })
+    return () => { on = false }
+  }, [user])
+  const schemasTodos = useMemo(() => SCHEMAS.concat(propios), [propios])
+  const grouped = useMemo(() => groupByCert(schemasTodos), [schemasTodos])
   // Estado C (kit #02): si el grant trae module_flags, solo se ven las certificaciones habilitadas por un
   // flag `cert_<key>`. Comodín `*` (convención del ecosistema, lo usan tablero/visor) = todas. Sin flags =
   // acceso total a todas (caso actual de los grants eudr).
@@ -604,7 +627,7 @@ export default function App() {
     return permitidas.length ? permitidas : all // failsafe: nunca lockear todo por un flag mal sembrado
   }, [grouped, moduleFlags])
   const formsForCert = grouped[certSel] || []
-  const schema = SCHEMAS.find(s => s.form_key === formKey)
+  const schema = schemasTodos.find(s => s.form_key === formKey)
   const caps = capsDeRol(rol) // capacidades de UI según el rol (lector=solo lectura, etc.)
 
   // Progreso por formulario del cert seleccionado (alimenta los estados de la hoja de ruta).
@@ -621,7 +644,7 @@ export default function App() {
       const claves = new Set((grouped[certSel] || []).map(s => s.form_key))
       for (const pil of (((bundle.rutas || {})[certSel] || {}).pilares || [])) for (const t of pil.tramos || []) claves.add(t.form_key)
       for (const fk of claves) {
-        const s = SCHEMAS.find(x => x.form_key === fk)
+        const s = schemasTodos.find(x => x.form_key === fk)
         if (!s) continue
         const p = progresoDe(s, best[s.form_key]?.data || {})
         map[s.form_key] = { pct: p.total ? Math.round(100 * p.hechas / p.total) : 0, vendible: !!p.vendible }
@@ -629,7 +652,7 @@ export default function App() {
       if (on) setEstadoPorForm(map)
     })().catch(() => {})
     return () => { on = false }
-  }, [certSel, slug, productor, finca, formKey, grouped])
+  }, [certSel, slug, productor, finca, formKey, grouped, schemasTodos])
 
   useEffect(() => {
     if (!user) { setGruposQms(null); return }

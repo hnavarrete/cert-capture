@@ -18,6 +18,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { aShapeBundle } from './forma-bundle.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const BUNDLE = path.join(__dirname, '..', 'src', 'schemas.bundle.json')
@@ -32,41 +33,7 @@ const { roadmap } = await import(`${SRC}/_roadmap.js`)
 
 const bundle = JSON.parse(fs.readFileSync(BUNDLE, 'utf8'))
 
-// ── Transformar un schema fuente al shape del bundle ───────────────────────
-function aShapeBundle(s) {
-  const nCampos = (s.secciones || []).reduce((a, sec) => a + (sec.campos?.length || 0), 0)
-  const nCP = (s.secciones || []).reduce((a, sec) => a + (sec.campos || []).filter(c => c.tipo === 'control_point').length, 0)
-  return {
-    form_key: s.form_key,
-    certificacion: s.certificacion,
-    cultivo: s.cultivo ?? null,
-    titulo: s.titulo,
-    descripcion: s.descripcion,
-    schema_version: s.schema_version ?? 1,
-    es_compartido: !!s.es_compartido,
-    es_custom: !!s.es_custom,
-    programa_owner: s.programa_owner ?? null,
-    legacy: !!s.legacy,
-    superseded_by: s.superseded_by ?? null,
-    icono: s.icono ?? null,
-    validation_status: s._meta?.validation_status ?? null,
-    fuente_normativa: s._meta?.fuente_normativa ?? null,
-    disclaimer: s._meta?.disclaimer ?? null,
-    reglas_validacion: s._meta?.reglas_validacion ?? undefined,
-    formato_coordenadas: s._meta?.formato_coordenadas ?? undefined,
-    interoperabilidad: s._meta?.interoperabilidad ?? undefined,
-    flujo: s._meta?.flujo ?? undefined,
-    secciones: (s.secciones || []).map(sec => {
-      const o = { key: sec.key, titulo: sec.titulo }
-      if (sec.descripcion) o.descripcion = sec.descripcion
-      o.repetible = !!sec.repetible
-      o.campos = sec.campos || []
-      return o
-    }),
-    n_campos: nCampos,
-    n_control_points: nCP
-  }
-}
+// ── Transformar un schema fuente al shape del bundle: vive en forma-bundle.mjs ──
 
 // ── 1. Agregar schemas nuevos (idempotente, transform genérico) ────────────
 const NUEVOS = [
