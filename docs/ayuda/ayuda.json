@@ -1,13 +1,13 @@
 {
  "producto": "VG Certificaciones™",
- "version": 1,
- "actualizado": "viernes 6 de noviembre de 2026, 12:29",
+ "version": 14,
+ "actualizado": "martes 1 de diciembre de 2026, 01:48",
  "generado_por": "kit_video.py (vg-agriops/docs/ayuda-video)",
  "base": "",
  "actores": [
   [
    "cuenta",
-   "Entrar y su cuenta"
+   "Entrar y tu cuenta"
   ],
   [
    "productor",
@@ -53,49 +53,49 @@
    "titulo": "Entrar a Certificaciones",
    "resumen": "Con Google, con correo y contraseña, o con un enlace que llega al correo.",
    "pasos": [
-    "Abra cert.visiongeografica.com en el teléfono o en la computadora.",
-    "Entre con su cuenta de Google en un toque.",
-    "O escriba su correo y contraseña y toque «Entrar».",
-    "Sin contraseña: pida un enlace de acceso y ábralo desde su correo.",
+    "Abre cert.visiongeografica.com en el teléfono o en la computadora.",
+    "Entra con tu cuenta de Google en un toque.",
+    "O escribe tu correo y contraseña y toca «Entrar».",
+    "Sin contraseña: pide un enlace de acceso y ábrelo desde tu correo.",
     "Abajo están el modo demostración y el botón «Ayuda», con estos videos."
    ],
    "probar": "https://cert.visiongeografica.com/",
    "segundos": 27,
-   "nota": "Si su cuenta tiene segundo factor, después de la contraseña se pide el código de 6 dígitos (vea «Entrar con segundo factor»).",
-   "video": "https://cert-videos.visiongeografica.com/cuenta-entrar.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/cuenta-entrar.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/cuenta-entrar-redes.mp4?v=202611061233"
+   "nota": "Si tu cuenta tiene segundo factor, después de la contraseña se pide el código de 6 dígitos (mira «Entrar con segundo factor»).",
+   "video": "https://cert-videos.visiongeografica.com/cuenta-entrar.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/cuenta-entrar.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/cuenta-entrar-redes.mp4?v=202612021447"
   },
   {
    "id": "cuenta-demo",
    "actor": "cuenta",
    "orden": 12,
    "titulo": "Probar la app en modo demostración",
-   "resumen": "Explore todo sin cuenta: lo que capture se queda en su dispositivo y no se envía al servidor.",
+   "resumen": "Explora todo sin cuenta: lo que captures se queda en tu dispositivo y no se envía al servidor.",
    "pasos": [
     "En la pantalla de ingreso, debajo de «Entrar», está «Explorar en modo demo».",
-    "Tóquelo: el aviso amarillo confirma que está en modo demostración.",
-    "Lo que capture queda solo en este dispositivo: no se envía al servidor.",
-    "Elija una norma y recorra sus formularios sin miedo a equivocarse."
+    "Tócalo: el aviso amarillo confirma que estás en modo demostración.",
+    "Lo que captures queda solo en este dispositivo: no se envía al servidor.",
+    "Elige una norma y recorre sus formularios sin miedo a equivocarse."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
    "segundos": 24,
    "nota": "Para guardar de verdad en el servidor hay que entrar con una cuenta de VG que tenga acceso a la finca.",
-   "video": "https://cert-videos.visiongeografica.com/cuenta-demo.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/cuenta-demo.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/cuenta-demo-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/cuenta-demo.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/cuenta-demo.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/cuenta-demo-redes.mp4?v=202612021447"
   },
   {
    "id": "cuenta-segundo-factor",
    "actor": "cuenta",
    "orden": 14,
    "titulo": "Entrar con segundo factor y avisos de contraseña",
-   "resumen": "Si su cuenta tiene verificación en dos pasos, se pide un código de 6 dígitos.",
+   "resumen": "Si tu cuenta tiene verificación en dos pasos, se pide un código de 6 dígitos.",
    "pasos": [
-    "Escriba su correo y contraseña y toque «Entrar».",
-    "Si su cuenta tiene segundo factor, la app pide el código de 6 dígitos de su aplicación de autenticación.",
-    "Escriba el código antes de que cambie. Si sale «El código no es válido o ya caducó», espere el siguiente y vuelva a escribirlo.",
-    "Si la app avisa «Conviene cambiar su contraseña», es porque esa contraseña apareció en filtraciones públicas: usted entra igual, pero conviene cambiarla."
+    "Escribe tu correo y contraseña y toca «Entrar».",
+    "Si tu cuenta tiene segundo factor, la app pide el código de 6 dígitos de tu aplicación de autenticación.",
+    "Escribe el código antes de que cambie. Si sale «El código no es válido o ya caducó», espera el siguiente y vuelve a escribirlo.",
+    "Si la app avisa «Conviene cambiar tu contraseña», es porque esa contraseña apareció en filtraciones públicas: entras igual, pero conviene cambiarla."
    ],
    "probar": "https://cert.visiongeografica.com/",
    "segundos": 0,
@@ -109,12 +109,12 @@
    "actor": "cuenta",
    "orden": 16,
    "titulo": "Mi cuenta no tiene acceso a Certificaciones",
-   "resumen": "Qué hacer si la app dice que su cuenta todavía no tiene acceso, o que no pudo cargar sus permisos.",
+   "resumen": "Qué hacer si la app dice que tu cuenta todavía no tiene acceso, o que no pudo cargar tus permisos.",
    "pasos": [
-    "Si ve «Su cuenta ya es parte del ecosistema VG, pero todavía no tiene acceso», toque «Solicitar acceso por WhatsApp».",
-    "El mensaje sale escrito con su correo: envíelo y el administrador activa el acceso.",
-    "Si entró con otra cuenta por error, toque «Cambiar de cuenta».",
-    "Si ve «No pudimos cargar tus permisos», su sesión sí está activa: toque «Reintentar». Suele ser una falla pasajera de la conexión."
+    "Si ves «Tu cuenta ya es parte del ecosistema VG, pero todavía no tiene acceso», toca «Solicitar acceso por WhatsApp».",
+    "El mensaje sale escrito con tu correo: envíalo y el administrador activa el acceso.",
+    "Si entraste con otra cuenta por error, toca «Cambiar de cuenta».",
+    "Si ves «No pudimos cargar tus permisos», tu sesión sí está activa: toca «Reintentar». Suele ser una falla pasajera de la conexión."
    ],
    "probar": "https://cert.visiongeografica.com/",
    "segundos": 0,
@@ -127,14 +127,14 @@
    "id": "cuenta-perfil",
    "actor": "cuenta",
    "orden": 18,
-   "titulo": "Completar su perfil de productor",
-   "resumen": "La primera vez se pide su identificación: evita duplicados y hace que sus registros sean suyos.",
+   "titulo": "Completar tu perfil de productor",
+   "resumen": "La primera vez se pide tu identificación: evita duplicados y hace que tus registros sean tuyos.",
    "pasos": [
-    "Elija el tipo de identificación: cédula, RUC o pasaporte, y escriba el número.",
-    "Escriba su nombre y apellido; el teléfono es opcional.",
-    "Marque la autorización para guardar sus datos y toque «Guardar mi perfil».",
-    "Si no tiene señal, el perfil queda guardado en el dispositivo y se registra al volver la conexión.",
-    "Si prefiere hacerlo después, toque «Completar luego»: la app no lo bloquea."
+    "Elige el tipo de identificación: cédula, RUC o pasaporte, y escribe el número.",
+    "Escribe tu nombre y apellido; el teléfono es opcional.",
+    "Marca la autorización para guardar tus datos y toca «Guardar mi perfil».",
+    "Si no tienes señal, el perfil queda guardado en el dispositivo y se registra al volver la conexión.",
+    "Si prefieres hacerlo después, toca «Completar luego»: la app no lo bloquea."
    ],
    "probar": "https://cert.visiongeografica.com/",
    "segundos": 0,
@@ -150,9 +150,9 @@
    "titulo": "Abrir Certificaciones desde VG Suite",
    "resumen": "Dentro de la app VG Suite, Certificaciones usa la misma sesión: no se vuelve a ingresar.",
    "pasos": [
-    "En VG Suite, abra «Certificaciones» desde el menú.",
+    "En VG Suite, abre «Certificaciones» desde el menú.",
     "La sesión es la misma de VG Suite: no hace falta volver a entrar, y por eso no aparece el botón «Salir».",
-    "Si ve «Sesión no disponible», toque «Reintentar» o vuelva a abrir Certificaciones desde el menú de VG Suite."
+    "Si ves «Sesión no disponible», toca «Reintentar» o vuelve a abrir Certificaciones desde el menú de VG Suite."
    ],
    "probar": "https://cert.visiongeografica.com/",
    "segundos": 0,
@@ -168,17 +168,17 @@
    "titulo": "Indicar la finca, el productor y el lote",
    "resumen": "Antes de capturar, se indica de qué finca y de qué lote es la información.",
    "pasos": [
-    "En «Contexto del levantamiento», escriba la finca.",
-    "Escriba el código del productor.",
+    "En «Contexto del levantamiento», escribe la finca.",
+    "Escribe el código del productor.",
     "Y el código de la finca o del lote.",
-    "Todo lo que capture desde ahora queda asociado a ese contexto."
+    "Todo lo que captures desde ahora queda asociado a ese contexto."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
-   "segundos": 23,
+   "segundos": 24,
    "nota": "Con una cuenta real, la finca se elige de la lista «tus fincas»: son las mismas del visor y del ERP.",
-   "video": "https://cert-videos.visiongeografica.com/productor-contexto.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/productor-contexto.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-contexto-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/productor-contexto.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/productor-contexto.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-contexto-redes.mp4?v=202612021447"
   },
   {
    "id": "productor-hoja-ruta",
@@ -187,7 +187,7 @@
    "titulo": "Elegir la norma y ver su hoja de ruta",
    "resumen": "Cada norma trae su hoja de ruta: pilares, tramos, preguntas y tiempo estimado.",
    "pasos": [
-    "En «Certificación», toque la norma que va a preparar.",
+    "En «Certificación», toca la norma que vas a preparar.",
     "La hoja de ruta muestra los tramos, las preguntas y el tiempo estimado.",
     "Los tramos se agrupan en cuatro pilares: legal, ambiental, social y gestión.",
     "Cada tramo indica su tiempo y su estado: sin empezar, en progreso o listo.",
@@ -196,9 +196,9 @@
    "probar": "https://cert.visiongeografica.com/?demo=1",
    "segundos": 34,
    "nota": "",
-   "video": "https://cert-videos.visiongeografica.com/productor-hoja-ruta.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/productor-hoja-ruta.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-hoja-ruta-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/productor-hoja-ruta.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/productor-hoja-ruta.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-hoja-ruta-redes.mp4?v=202612021447"
   },
   {
    "id": "productor-nucleo",
@@ -208,17 +208,17 @@
    "resumen": "Los tramos del núcleo se llenan una sola vez y cuentan para todas las normas que los usan.",
    "pasos": [
     "Los tramos marcados «núcleo» alimentan varias normas a la vez.",
-    "Ábralo y responda una vez.",
-    "Guárdelo: queda en el dispositivo aunque no haya señal.",
-    "Ahora elija otra norma, por ejemplo Rainforest Alliance.",
-    "«Ventaja inicial»: lo que ya capturó del núcleo cuenta aquí sin volver a llenarlo."
+    "Ábrelo y responde una vez.",
+    "Guárdalo: queda en el dispositivo aunque no haya señal.",
+    "Ahora elige otra norma, por ejemplo Rainforest Alliance.",
+    "«Ventaja inicial»: lo que ya capturaste del núcleo cuenta aquí sin volver a llenarlo."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
-   "segundos": 34,
+   "segundos": 35,
    "nota": "",
-   "video": "https://cert-videos.visiongeografica.com/productor-nucleo.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/productor-nucleo.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-nucleo-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/productor-nucleo.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/productor-nucleo.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-nucleo-redes.mp4?v=202612021447"
   },
   {
    "id": "productor-llenar",
@@ -227,19 +227,19 @@
    "titulo": "Llenar un formulario por secciones",
    "resumen": "Cada tramo es un formulario dividido en secciones que se abren y se cierran.",
    "pasos": [
-    "En la hoja de ruta, busque el tramo que va a llenar.",
-    "Tóquelo. Arriba ve el avance; cada sección cuenta sus respuestas.",
-    "Responda las preguntas de la sección abierta.",
-    "Toque el título de otra sección para abrirla.",
-    "Al terminar, toque «Guardar (offline)». Se guarda aunque no haya señal.",
-    "Para volver a la hoja de ruta, toque otra vez la norma."
+    "En la hoja de ruta, busca el tramo que vas a llenar.",
+    "Tócalo. Arriba ves el avance; cada sección cuenta sus respuestas.",
+    "Responde las preguntas de la sección abierta.",
+    "Toca el título de otra sección para abrirla.",
+    "Al terminar, toca «Guardar (offline)». Se guarda aunque no haya señal.",
+    "Para volver a la hoja de ruta, toca otra vez la norma."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
-   "segundos": 40,
+   "segundos": 41,
    "nota": "",
-   "video": "https://cert-videos.visiongeografica.com/productor-llenar.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/productor-llenar.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-llenar-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/productor-llenar.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/productor-llenar.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-llenar-redes.mp4?v=202612021447"
   },
   {
    "id": "productor-punto-control",
@@ -249,17 +249,17 @@
    "resumen": "Cada punto de control de la norma se responde Cumple, No cumple o No aplica.",
    "pasos": [
     "Cada punto trae su código, su texto y su nivel: mayor o menor.",
-    "Toque «Ver texto oficial de la norma» para leer el requisito original.",
-    "«Qué revisa el auditor» le dice qué se va a verificar.",
-    "Responda: Cumple, No cumple o No aplica.",
-    "«No aplica» es para un punto fuera de su alcance; cuenta como conforme."
+    "Toca «Ver texto oficial de la norma» para leer el requisito original.",
+    "«Qué revisa el auditor» te dice qué se va a verificar.",
+    "Responde: Cumple, No cumple o No aplica.",
+    "«No aplica» es para un punto fuera de tu alcance; cuenta como conforme."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
    "segundos": 33,
    "nota": "",
-   "video": "https://cert-videos.visiongeografica.com/productor-punto-control.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/productor-punto-control.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-punto-control-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/productor-punto-control.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/productor-punto-control.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-punto-control-redes.mp4?v=202612021447"
   },
   {
    "id": "productor-adjuntar-documento",
@@ -269,38 +269,38 @@
    "resumen": "Los puntos que piden evidencia aceptan PDF o imágenes, varios archivos por punto.",
    "pasos": [
     "Los puntos que piden evidencia traen el botón «Adjuntar documento o foto».",
-    "Tóquelo y elija el archivo: PDF o imagen, hasta 15 MB.",
-    "¿Viene en varias partes? Toque «Adjuntar otro archivo».",
-    "Si se equivocó, quítelo con la × antes de guardar.",
-    "Toque «Guardar (offline)»: la evidencia queda junto a su respuesta."
+    "Tócalo y elige el archivo: PDF o imagen, hasta 15 MB.",
+    "¿Viene en varias partes? Toca «Adjuntar otro archivo».",
+    "Si te equivocaste, quítalo con la × antes de guardar.",
+    "Toca «Guardar (offline)»: la evidencia queda junto a tu respuesta."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
    "segundos": 32,
    "nota": "",
-   "video": "https://cert-videos.visiongeografica.com/productor-adjuntar-documento.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/productor-adjuntar-documento.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-adjuntar-documento-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/productor-adjuntar-documento.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/productor-adjuntar-documento.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-adjuntar-documento-redes.mp4?v=202612021447"
   },
   {
    "id": "productor-retomar",
    "actor": "productor",
    "orden": 35,
    "titulo": "Salir y retomar donde quedó",
-   "resumen": "Lo guardado vuelve a aparecer al abrir el formulario, con sus evidencias. Puede cargar por partes, en varios días.",
+   "resumen": "Lo guardado vuelve a aparecer al abrir el formulario, con sus evidencias. Puedes cargar por partes, en varios días.",
    "pasos": [
-    "Responda lo que tenga a mano y adjunte su evidencia.",
-    "Toque «Guardar (offline)»: queda guardado en el dispositivo.",
-    "Puede salir de la app. Otro día, vuelva a abrir el mismo formulario.",
-    "Arriba le avisa que está retomando lo guardado, con la fecha.",
-    "Sus respuestas y sus evidencias siguen ahí, marcadas como guardadas.",
-    "Siga donde quedó: cada guardado es una versión nueva y las anteriores no se tocan."
+    "Responde lo que tengas a mano y adjunta tu evidencia.",
+    "Toca «Guardar (offline)»: queda guardado en el dispositivo.",
+    "Puedes salir de la app. Otro día, vuelve a abrir el mismo formulario.",
+    "Arriba te avisa que estás retomando lo guardado, con la fecha.",
+    "Tus respuestas y tus evidencias siguen ahí, marcadas como guardadas.",
+    "Sigue donde quedó: cada guardado es una versión nueva y las anteriores no se tocan."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
    "segundos": 45,
-   "nota": "En el mismo equipo se retoma siempre, aun sin señal. Con su cuenta y su finca elegida, también desde otro teléfono o computadora: al abrir el formulario, la app trae lo que ya está respaldado en el servidor, con sus evidencias. Lo que quedó solo en el otro equipo, sin respaldar, no se puede traer: revise antes la barra de respaldo.",
-   "video": "https://cert-videos.visiongeografica.com/productor-retomar.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/productor-retomar.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-retomar-redes.mp4?v=202611061233"
+   "nota": "En el mismo equipo se retoma siempre, aun sin señal. Con tu cuenta y tu finca elegida, también desde otro teléfono o computadora: al abrir el formulario, la app trae lo que ya está respaldado en el servidor, con sus evidencias. Lo que quedó solo en el otro equipo, sin respaldar, no se puede traer: revisa antes la barra de respaldo.",
+   "video": "https://cert-videos.visiongeografica.com/productor-retomar.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/productor-retomar.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-retomar-redes.mp4?v=202612021447"
   },
   {
    "id": "productor-foto",
@@ -309,18 +309,18 @@
    "titulo": "Tomar o cargar una foto de evidencia",
    "resumen": "Los campos de foto abren la cámara del teléfono, o dejan cargar una foto ya tomada.",
    "pasos": [
-    "Abra la sección que pide la foto.",
-    "Toque «Tomar / cargar»: en el teléfono se abre la cámara.",
+    "Abre la sección que pide la foto.",
+    "Toca «Tomar / cargar»: en el teléfono se abre la cámara.",
     "La foto aparece en miniatura junto a su nombre.",
-    "Puede agregar otra foto, o quitar una con la ×.",
-    "Guarde: la foto queda en el dispositivo y se sube con su respuesta."
+    "Puedes agregar otra foto, o quitar una con la ×.",
+    "Guarda: la foto queda en el dispositivo y se sube con tu respuesta."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
-   "segundos": 34,
+   "segundos": 35,
    "nota": "",
-   "video": "https://cert-videos.visiongeografica.com/productor-foto.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/productor-foto.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-foto-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/productor-foto.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/productor-foto.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-foto-redes.mp4?v=202612021447"
   },
   {
    "id": "productor-poligono",
@@ -329,17 +329,17 @@
    "titulo": "Conectar el polígono de la finca",
    "resumen": "El polígono del predio se toma del visor: no hace falta volver a caminar el lindero.",
    "pasos": [
-    "Abra la sección «Geometría del predio».",
-    "Elija el tipo: polígono, obligatorio si el predio supera 4 ha.",
-    "Toque «Conectar polígono del visor».",
+    "Abre la sección «Geometría del predio».",
+    "Elige el tipo: polígono, obligatorio si el predio supera 4 ha.",
+    "Toca «Conectar polígono del visor».",
     "El polígono queda listo y no se vuelve a capturar."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
    "segundos": 28,
    "nota": "En la demostración se usa un polígono de ejemplo. Dentro de VG Suite, el botón abre el mapa del visor con el polígono real de la finca.",
-   "video": "https://cert-videos.visiongeografica.com/productor-poligono.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/productor-poligono.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-poligono-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/productor-poligono.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/productor-poligono.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-poligono-redes.mp4?v=202612021447"
   },
   {
    "id": "productor-avance",
@@ -348,18 +348,18 @@
    "titulo": "Ver el avance y cuándo está listo para la auditoría",
    "resumen": "La barra de avance distingue lo respondido de lo conforme: un «No cumple» no cuenta como listo.",
    "pasos": [
-    "Arriba del formulario ve el porcentaje completo y las preguntas respondidas.",
+    "Arriba del formulario ves el porcentaje completo y las preguntas respondidas.",
     "Al responder, el avance sube.",
     "Un «No cumple» en una obligación mayor aparece marcado.",
     "Hay que resolverlo antes de la auditoría: respondido no es lo mismo que conforme.",
-    "Con la corrección hecha, cámbielo a «Cumple» y el aviso desaparece."
+    "Con la corrección hecha, cámbialo a «Cumple» y el aviso desaparece."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
    "segundos": 32,
    "nota": "La marca «Listo para la auditoría» aparece cuando todas las obligaciones mayores cumplen y al menos el 95 % de las menores. Un formulario vacío nunca aparece como listo.",
-   "video": "https://cert-videos.visiongeografica.com/productor-avance.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/productor-avance.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-avance-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/productor-avance.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/productor-avance.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-avance-redes.mp4?v=202612021447"
   },
   {
    "id": "productor-sin-senal",
@@ -369,17 +369,17 @@
    "resumen": "Todo se guarda primero en el dispositivo. Mi bóveda muestra qué falta subir al servidor.",
    "pasos": [
     "Sin señal, el indicador de arriba dice «sin conexión».",
-    "Siga capturando con normalidad.",
+    "Sigue capturando con normalidad.",
     "Al guardar, el registro queda pendiente: arriba suma «1 pend».",
-    "Toque «Mi bóveda» para ver qué está respaldado y qué no.",
+    "Toca «Mi bóveda» para ver qué está respaldado y qué no.",
     "Lo pendiente no se pierde: se sube solo al volver la señal."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
    "segundos": 36,
    "nota": "En la demostración nada se sube al servidor. Con una cuenta real, al volver la señal la app sube lo pendiente sola, y en la barra de respaldo y en Mi bóveda queda el botón «Respaldar ahora».",
-   "video": "https://cert-videos.visiongeografica.com/productor-sin-senal.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/productor-sin-senal.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-sin-senal-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/productor-sin-senal.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/productor-sin-senal.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-sin-senal-redes.mp4?v=202612021447"
   },
   {
    "id": "productor-respaldo",
@@ -389,31 +389,31 @@
    "resumen": "La barra de respaldo, siempre a la vista, dice cuánto está en el servidor, cuánto solo en este equipo y qué hacer si algo falla.",
    "pasos": [
     "Debajo del menú está la barra de respaldo: se ve siempre, sin abrir nada.",
-    "Guarde algo y mire la cuenta: «respaldadas» ya están en el servidor; «pendientes», solo en este equipo.",
+    "Guarda algo y mira la cuenta: «respaldadas» ya están en el servidor; «pendientes», solo en este equipo.",
     "Si algo falta o falla, la barra dice la causa y qué hacer: iniciar sesión, elegir la finca, esperar la señal o avisar a Visión Geográfica.",
     "Mi bóveda muestra cada versión: respaldada, en este dispositivo o con error.",
-    "Si queda algo pendiente, toque «Respaldar ahora»."
+    "Si queda algo pendiente, toca «Respaldar ahora»."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
    "segundos": 40,
    "nota": "En la demostración nada se sube al servidor: la barra se queda en amarillo con «Modo demo». Con una cuenta con acceso a la finca, la barra se pone en verde («Todo respaldado en el servidor») cuando no queda nada pendiente, y en el formulario aparece «Registro encadenado: íntegro (N versiones)»: un registro encadenado propio, verificable contra sí mismo.",
-   "video": "https://cert-videos.visiongeografica.com/productor-respaldo.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/productor-respaldo.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-respaldo-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/productor-respaldo.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/productor-respaldo.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-respaldo-redes.mp4?v=202612021447"
   },
   {
    "id": "productor-sincronizar",
    "actor": "productor",
    "orden": 44,
-   "titulo": "Respaldar en el servidor con su cuenta y retomar desde otro equipo",
+   "titulo": "Respaldar en el servidor con tu cuenta y retomar desde otro equipo",
    "resumen": "Con una cuenta con acceso a la finca, lo capturado se sube al servidor con sus evidencias, y se retoma desde cualquier equipo.",
    "pasos": [
-    "Entre con su cuenta de VG y elija su finca en «Contexto del levantamiento».",
+    "Entra con tu cuenta de VG y elige tu finca en «Contexto del levantamiento».",
     "Al guardar con señal, la app sube la respuesta y sus archivos sola; no hace falta un botón.",
     "La barra de respaldo, debajo del menú, cuenta las versiones respaldadas y las pendientes. En verde: «Todo respaldado en el servidor».",
-    "Si algo falla, la barra lo dice en lenguaje llano: «Elija su finca para respaldar», «Sin conexión: se respaldará al volver» o «Su cuenta no tiene permiso de escritura en esta finca: avise a Visión Geográfica».",
-    "Toque «Respaldar ahora» para intentarlo en el momento. Lo que falla no se borra: se vuelve a intentar sola.",
-    "En otro teléfono o computadora, entre con la misma cuenta, elija la misma finca y abra el formulario: aparece lo respaldado, con sus evidencias, y el aviso «traído del servidor».",
+    "Si algo falla, la barra lo dice en lenguaje llano: «Elige tu finca para respaldar», «Sin conexión: se respaldará al volver» o «Tu cuenta no tiene permiso de escritura en esta finca: avisa a Visión Geográfica».",
+    "Toca «Respaldar ahora» para intentarlo en el momento. Lo que falla no se borra: se vuelve a intentar sola.",
+    "En otro teléfono o computadora, entra con la misma cuenta, elige la misma finca y abre el formulario: aparece lo respaldado, con sus evidencias, y el aviso «traído del servidor».",
     "Arriba del formulario, «Registro encadenado: íntegro (N versiones)» confirma que las versiones del servidor cuadran entre sí: es un registro encadenado propio, verificable contra sí mismo."
    ],
    "probar": "https://cert.visiongeografica.com/",
@@ -430,17 +430,17 @@
    "titulo": "Ver Mi progreso en todas las normas",
    "resumen": "Un tablero con el avance de cada norma y de cada formulario, sin necesidad de señal.",
    "pasos": [
-    "Arriba, toque «Mi progreso».",
-    "Ve cuántos formularios empezó y cuántos están listos para entregar.",
-    "Cada norma muestra su porcentaje. Tóquela para ver sus formularios.",
-    "Toque un formulario para abrirlo directamente."
+    "Arriba, toca «Mi progreso».",
+    "Ves cuántos formularios empezaste y cuántos están listos para entregar.",
+    "Cada norma muestra su porcentaje. Tócala para ver sus formularios.",
+    "Toca un formulario para abrirlo directamente."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
    "segundos": 29,
    "nota": "",
-   "video": "https://cert-videos.visiongeografica.com/productor-mi-progreso.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/productor-mi-progreso.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-mi-progreso-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/productor-mi-progreso.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/productor-mi-progreso.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-mi-progreso-redes.mp4?v=202612021447"
   },
   {
    "id": "productor-vista-previa",
@@ -449,17 +449,17 @@
    "titulo": "Vista previa del informe para el auditor",
    "resumen": "Muestra cómo quedaría el informe de un formulario, como borrador con marca de agua.",
    "pasos": [
-    "Debajo del formulario, toque «Vista previa para el certificador».",
-    "Ve el informe con sus respuestas, tal como lo leería el auditor.",
+    "Debajo del formulario, toca «Vista previa para el certificador».",
+    "Ves el informe con tus respuestas, tal como lo leería el auditor.",
     "Es un borrador con marca de agua; el informe sin marca es una función premium.",
-    "Toque «Cerrar» para volver al formulario."
+    "Toca «Cerrar» para volver al formulario."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
    "segundos": 27,
    "nota": "",
-   "video": "https://cert-videos.visiongeografica.com/productor-vista-previa.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/productor-vista-previa.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-vista-previa-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/productor-vista-previa.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/productor-vista-previa.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-vista-previa-redes.mp4?v=202612021447"
   },
   {
    "id": "lector-solo-lectura",
@@ -468,11 +468,11 @@
    "titulo": "Revisar sin editar (rol de solo lectura)",
    "resumen": "Con el rol «Solo lectura» se revisan los formularios y la vista previa, sin modificar nada.",
    "pasos": [
-    "Entre con la cuenta que le compartieron. Arriba aparece su rol: «Solo lectura».",
-    "Elija la finca, la norma y el formulario igual que los demás usuarios.",
-    "El formulario muestra «Modo solo lectura»: puede leer respuestas, texto oficial y qué revisa el auditor, pero no editar ni guardar.",
-    "Use «Vista previa para el certificador» para ver el informe del formulario.",
-    "Para cambiar algo, pídaselo al responsable de la finca: su rol no guarda capturas."
+    "Entra con la cuenta que te compartieron. Arriba aparece tu rol: «Solo lectura».",
+    "Elige la finca, la norma y el formulario igual que los demás usuarios.",
+    "El formulario muestra «Modo solo lectura»: puedes leer respuestas, texto oficial y qué revisa el auditor, pero no editar ni guardar.",
+    "Usa «Vista previa para el certificador» para ver el informe del formulario.",
+    "Para cambiar algo, pídeselo al responsable de la finca: tu rol no guarda capturas."
    ],
    "probar": "https://cert.visiongeografica.com/",
    "segundos": 0,
@@ -488,20 +488,20 @@
    "titulo": "Registrar un socio del grupo (GlobalG.A.P. opción 2)",
    "resumen": "El registro interno de miembros que pide el QMS: cédula, productos con su área, sitios y certificador. Un socio nuevo entra como aspirante.",
    "pasos": [
-    "Arriba, toque «Mi grupo».",
-    "Ve cuántos socios están activos, aspirantes, suspendidos y excluidos, y cuántas hectáreas suman.",
-    "Toque «Registrar socio».",
-    "Escriba la cédula o el RUC y el nombre del socio.",
-    "Anote cada producto con su área en hectáreas.",
-    "Anote el sitio y marque si está certificado.",
-    "Toque «Registrar como aspirante». Se activa después de su auditoría interna."
+    "Arriba, toca «Mi grupo».",
+    "Ves cuántos socios están activos, aspirantes, suspendidos y excluidos, y cuántas hectáreas suman.",
+    "Toca «Registrar socio».",
+    "Escribe la cédula o el RUC y el nombre del socio.",
+    "Anota cada producto con su área en hectáreas.",
+    "Anota el sitio y marca si está certificado.",
+    "Toca «Registrar como aspirante». Se activa después de su auditoría interna."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
-   "segundos": 44,
+   "segundos": 45,
    "nota": "El registro se puede descargar para el auditor con «Descargar registro».",
-   "video": "https://cert-videos.visiongeografica.com/grupo-registrar-socio.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/grupo-registrar-socio.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-registrar-socio-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/grupo-registrar-socio.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/grupo-registrar-socio.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-registrar-socio-redes.mp4?v=202612021447"
   },
   {
    "id": "grupo-sancionar-socio",
@@ -510,39 +510,39 @@
    "titulo": "Suspender o excluir a un socio",
    "resumen": "Un socio no se borra: se suspende o se excluye con su motivo, y el cambio queda en su historial con la fecha y quién lo hizo.",
    "pasos": [
-    "Abra «Mi grupo».",
-    "En el socio, toque «Suspender» o «Excluir».",
-    "Escriba el motivo. Sin motivo no se puede confirmar.",
-    "Toque «Confirmar».",
+    "Abre «Mi grupo».",
+    "En el socio, toca «Suspender» o «Excluir».",
+    "Escribe el motivo. Sin motivo no se puede confirmar.",
+    "Toca «Confirmar».",
     "En «Historial» queda cada cambio con su fecha, su motivo y quién lo hizo. No se puede borrar."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
-   "segundos": 32,
+   "segundos": 33,
    "nota": "Un socio excluido se puede readmitir como aspirante; el historial conserva todo.",
-   "video": "https://cert-videos.visiongeografica.com/grupo-sancionar-socio.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/grupo-sancionar-socio.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-sancionar-socio-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/grupo-sancionar-socio.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/grupo-sancionar-socio.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-sancionar-socio-redes.mp4?v=202612021447"
   },
   {
    "id": "grupo-autorizar-auditor",
    "actor": "grupo",
    "orden": 84,
    "titulo": "Autorizar al auditor del organismo certificador",
-   "resumen": "El auditor entra en solo lectura a su grupo, hasta la fecha que usted ponga (un año como máximo). Se revoca en cualquier momento.",
+   "resumen": "El auditor entra en solo lectura a tu grupo, hasta la fecha que pongas (un año como máximo). Se revoca en cualquier momento.",
    "pasos": [
-    "Abra «Mi grupo».",
-    "Toque la pestaña «Auditores».",
-    "Escriba el correo del auditor y su organismo certificador.",
-    "Elija hasta qué fecha puede entrar: un año como máximo.",
-    "Toque «Autorizar auditor».",
-    "Para quitarle el acceso antes, toque «Revocar»."
+    "Abre «Mi grupo».",
+    "Toca la pestaña «Auditores».",
+    "Escribe el correo del auditor y su organismo certificador.",
+    "Elige hasta qué fecha puede entrar: un año como máximo.",
+    "Toca «Autorizar auditor».",
+    "Para quitarle el acceso antes, toca «Revocar»."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
-   "segundos": 36,
+   "segundos": 37,
    "nota": "Visión Geográfica activa la cuenta del auditor con el rol de auditor. El auditor ve el registro y el historial, pero no edita.",
-   "video": "https://cert-videos.visiongeografica.com/grupo-autorizar-auditor.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/grupo-autorizar-auditor.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-autorizar-auditor-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/grupo-autorizar-auditor.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/grupo-autorizar-auditor.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-autorizar-auditor-redes.mp4?v=202612021447"
   },
   {
    "id": "auditor-revisar-grupo",
@@ -551,15 +551,15 @@
    "titulo": "Revisar un grupo como auditor externo",
    "resumen": "Con el permiso que le dio la directiva, el auditor ve el registro de socios y su historial, sin modificar nada.",
    "pasos": [
-    "Entre con el correo que la directiva autorizó. La aplicación abre directamente el grupo, en solo lectura.",
-    "Arriba se ve hasta qué fecha tiene acceso.",
-    "Revise el registro de socios: estado, productos, áreas, certificador y fecha de la última auditoría interna.",
-    "Toque «Historial» en un socio para ver sus cambios de estado con fecha, motivo y quién los hizo.",
-    "Use «Descargar registro» para llevarse el registro interno de miembros.",
-    "En la pestaña «Auditorías internas» ve el cronograma y abre cada informe, con su cálculo, sus incumplimientos, las firmas y quién lo aprobó.",
-    "En «Incumplimientos» ve cada uno con su acción correctiva, su responsable, su plazo y su cierre, y las sanciones con el aviso al certificador.",
-    "En «Reclamos y retiro» ve los reclamos con su investigación, los simulacros y retiros con su conciliación, y el balance de masas de cada producto.",
-    "En «Evidencias IFA» ve lo que cada finca respondió de la IFA, punto por punto, y abre sus documentos. Solo ve lo de GlobalG.A.P."
+    "Entra con el correo que la directiva autorizó. La aplicación abre directamente el grupo, en solo lectura.",
+    "Arriba se ve hasta qué fecha tienes acceso.",
+    "Revisa el registro de socios: estado, productos, áreas, certificador y fecha de la última auditoría interna.",
+    "Toca «Historial» en un socio para ver sus cambios de estado con fecha, motivo y quién los hizo.",
+    "Usa «Descargar registro» para llevarte el registro interno de miembros.",
+    "En la pestaña «Auditorías internas» ves el cronograma y abre cada informe, con su cálculo, sus incumplimientos, las firmas y quién lo aprobó.",
+    "En «Incumplimientos» ves cada uno con su acción correctiva, su responsable, su plazo y su cierre, y las sanciones con el aviso al certificador.",
+    "En «Reclamos y retiro» ves los reclamos con su investigación, los simulacros y retiros con su conciliación, y el balance de masas de cada producto.",
+    "En «Evidencias IFA» ves lo que cada finca respondió de la IFA, punto por punto, y abre sus documentos. Solo ves lo de GlobalG.A.P."
    ],
    "probar": "https://cert.visiongeografica.com/",
    "segundos": 0,
@@ -575,19 +575,19 @@
    "titulo": "Planificar la auditoría interna de cada socio",
    "resumen": "GlobalG.A.P. pide una auditoría interna por socio y por año. Se planifica con fecha y auditor interno asignado, y se ve quién la tiene al día.",
    "pasos": [
-    "Abra «Mi grupo» y toque la pestaña «Auditorías internas».",
-    "Ve cuántos socios tienen la auditoría al día, cuántos no tienen ni plan y cuántas esperan decisión.",
+    "Abre «Mi grupo» y toca la pestaña «Auditorías internas».",
+    "Ves cuántos socios tienen la auditoría al día, cuántos no tienen ni plan y cuántas esperan decisión.",
     "Abajo están los socios que no tienen auditoría vigente ni planificada.",
-    "Toque «Planificar» en el socio, elija la fecha y escriba el correo del auditor interno.",
-    "Toque «Planificar»: la auditoría le aparece a esa cuenta en «Mis auditorías».",
+    "Toca «Planificar» en el socio, elige la fecha y escribe el correo del auditor interno.",
+    "Toca «Planificar»: la auditoría le aparece a esa cuenta en «Mis auditorías».",
     "Si no se hará, se cancela con su motivo. Nada se borra."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
-   "segundos": 42,
+   "segundos": 43,
    "nota": "El auditor interno no audita su propio trabajo diario (QMS 05.02 d). Un aspirante se audita y se aprueba antes de activarlo (05.02 e).",
-   "video": "https://cert-videos.visiongeografica.com/grupo-planificar-auditoria.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/grupo-planificar-auditoria.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-planificar-auditoria-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/grupo-planificar-auditoria.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/grupo-planificar-auditoria.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-planificar-auditoria-redes.mp4?v=202612021447"
   },
   {
    "id": "auditor-interno-auditoria-sin-senal",
@@ -596,22 +596,22 @@
    "titulo": "Hacer la auditoría interna en la finca, sin señal",
    "resumen": "Se descarga con señal, se hace en la finca sin señal punto por punto, firman el socio y el auditor, y el informe se envía solo al volver la señal.",
    "pasos": [
-    "Antes de salir, con señal, toque «Mis auditorías»: lo asignado queda guardado en el equipo.",
-    "En la finca, sin señal, toque «Empezar» y «Empezar la auditoría»: queda la hora de inicio.",
-    "En cada punto toque «Cumple», «No cumple» o «No aplica». Si no cumple: qué encontró y el plazo para corregir.",
+    "Antes de salir, con señal, toca «Mis auditorías»: lo asignado queda guardado en el equipo.",
+    "En la finca, sin señal, toca «Empezar» y «Empezar la auditoría»: queda la hora de inicio.",
+    "En cada punto toca «Cumple», «No cumple» o «No aplica». Si no cumple: qué encontraste y el plazo para corregir.",
     "Los puntos Major llevan comentario siempre: qué se verificó.",
     "Se sigue así con los 97 puntos. Cada toque queda guardado en el equipo.",
-    "Toque «Cerrar y firmar»: ve el cálculo. Se exige Major 100 % y Minor 95 %.",
+    "Toca «Cerrar y firmar»: ves el cálculo. Se exige Major 100 % y Minor 95 %.",
     "Firma el socio con el dedo, y después el auditor interno.",
-    "Toque «Terminar y guardar»: sin señal, queda firmada en el equipo.",
+    "Toca «Terminar y guardar»: sin señal, queda firmada en el equipo.",
     "Al volver la señal, el informe se envía solo."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
    "segundos": 60,
    "nota": "Después de enviado, el informe ya no se edita (QMS 05.02 f). Si el servidor no lo acepta, la app dice por qué y deja corregirlo y volver a firmar.",
-   "video": "https://cert-videos.visiongeografica.com/auditor-interno-auditoria-sin-senal.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/auditor-interno-auditoria-sin-senal.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/auditor-interno-auditoria-sin-senal-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/auditor-interno-auditoria-sin-senal.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/auditor-interno-auditoria-sin-senal.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/auditor-interno-auditoria-sin-senal-redes.mp4?v=202612021447"
   },
   {
    "id": "grupo-decidir-auditoria",
@@ -620,20 +620,20 @@
    "titulo": "Leer el informe de auditoría interna y decidir",
    "resumen": "Calidad del grupo lee el informe con el cálculo, los incumplimientos y las firmas, y decide si el socio cumple. Quien hizo la auditoría no la aprueba.",
    "pasos": [
-    "Abra «Mi grupo» y toque «Auditorías internas».",
-    "En la auditoría «Por decidir», toque «Ver informe y decidir».",
+    "Abre «Mi grupo» y toca «Auditorías internas».",
+    "En la auditoría «Por decidir», toca «Ver informe y decidir».",
     "El informe trae el socio, sus sitios y productos, la hora de inicio y fin, y el auditor interno.",
-    "Ve el cálculo del cumplimiento y cada incumplimiento con su plazo.",
+    "Ves el cálculo del cumplimiento y cada incumplimiento con su plazo.",
     "Abajo, las firmas del socio y del auditor interno.",
-    "Elija «Conforme» o «No conforme» y escriba su nombre: queda en el informe.",
-    "Toque «Guardar la decisión»: la fecha queda en el registro del socio."
+    "Elige «Conforme» o «No conforme» y escribe tu nombre: queda en el informe.",
+    "Toca «Guardar la decisión»: la fecha queda en el registro del socio."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
-   "segundos": 44,
+   "segundos": 45,
    "nota": "«Conforme» solo se puede elegir si el cálculo cumple (Major 100 % y Minor 95 %). Quien hizo la auditoría no la aprueba (QMS 12.5 a). El informe se puede imprimir con «Imprimir».",
-   "video": "https://cert-videos.visiongeografica.com/grupo-decidir-auditoria.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/grupo-decidir-auditoria.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-decidir-auditoria-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/grupo-decidir-auditoria.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/grupo-decidir-auditoria.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-decidir-auditoria-redes.mp4?v=202612021447"
   },
   {
    "id": "grupo-incumplimiento-seguimiento",
@@ -642,19 +642,19 @@
    "titulo": "Dar seguimiento a un incumplimiento hasta cerrarlo",
    "resumen": "Cada «no cumple» de una auditoría interna llega solo. Se anota la acción correctiva, el responsable y el plazo, y se cierra con la evidencia.",
    "pasos": [
-    "Abra «Mi grupo» y toque la pestaña «Incumplimientos».",
+    "Abre «Mi grupo» y toca la pestaña «Incumplimientos».",
     "Cada «no cumple» de una auditoría interna aparece aquí solo, con su plazo.",
-    "Toque «Acción y responsable»: qué se hará y quién responde.",
-    "Toque «Guardar».",
-    "Cuando esté corregido, toque «Cerrar» y escriba la evidencia y su nombre.",
-    "Toque «Cerrar el incumplimiento»: queda con su fecha y ya no cambia."
+    "Toca «Acción y responsable»: qué se hará y quién responde.",
+    "Toca «Guardar».",
+    "Cuando esté corregido, toca «Cerrar» y escribe la evidencia y tu nombre.",
+    "Toca «Cerrar el incumplimiento»: queda con su fecha y ya no cambia."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
-   "segundos": 48,
+   "segundos": 49,
    "nota": "También se registran a mano los incumplimientos del organismo certificador, de un reclamo o del QMS, con «Registrar incumplimiento» (QMS 05.03 a).",
-   "video": "https://cert-videos.visiongeografica.com/grupo-incumplimiento-seguimiento.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/grupo-incumplimiento-seguimiento.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-incumplimiento-seguimiento-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/grupo-incumplimiento-seguimiento.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/grupo-incumplimiento-seguimiento.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-incumplimiento-seguimiento-redes.mp4?v=202612021447"
   },
   {
    "id": "grupo-sancionar",
@@ -663,20 +663,20 @@
    "titulo": "Sancionar a un socio y avisar al certificador",
    "resumen": "Advertencia, suspensión o cancelación, con motivo y nombre. La suspensión se levanta cuando su incumplimiento está cerrado.",
    "pasos": [
-    "Abra «Mi grupo» y toque «Incumplimientos».",
-    "En el incumplimiento, toque «Sancionar».",
-    "Elija advertencia, suspensión o cancelación. La suspensión es del producto entero.",
-    "Revise el motivo y escriba su nombre.",
-    "Toque «Registrar la sanción»: el socio pasa a suspendido.",
-    "Anote el día en que avisó al organismo certificador.",
+    "Abre «Mi grupo» y toca «Incumplimientos».",
+    "En el incumplimiento, toca «Sancionar».",
+    "Elige advertencia, suspensión o cancelación. La suspensión es del producto entero.",
+    "Revisa el motivo y escribe tu nombre.",
+    "Toca «Registrar la sanción»: el socio pasa a suspendido.",
+    "Anota el día en que avisaste al organismo certificador.",
     "La suspensión se levanta con «Levantar», cuando su incumplimiento esté cerrado."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
-   "segundos": 47,
+   "segundos": 48,
    "nota": "Las sanciones no se editan ni se borran (QMS 05.03 g). La cancelación pasa al socio a «excluido».",
-   "video": "https://cert-videos.visiongeografica.com/grupo-sancionar.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/grupo-sancionar.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-sancionar-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/grupo-sancionar.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/grupo-sancionar.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-sancionar-redes.mp4?v=202612021447"
   },
   {
    "id": "grupo-reclamo",
@@ -685,19 +685,19 @@
    "titulo": "Registrar, investigar y cerrar un reclamo",
    "resumen": "Cada reclamo contra el grupo o un socio se registra, se investiga y se cierra con su conclusión. Los de inocuidad, trabajadores o ambiente exigen avisar al certificador.",
    "pasos": [
-    "Abra «Mi grupo» y toque la pestaña «Reclamos y retiro».",
-    "Toque «Registrar reclamo»: la fecha, de quién viene, el tema y contra quién.",
+    "Abre «Mi grupo» y toca la pestaña «Reclamos y retiro».",
+    "Toca «Registrar reclamo»: la fecha, de quién viene, el tema y contra quién.",
     "Si es de inocuidad, trabajadores o ambiente, hay que avisar al organismo certificador.",
-    "En «Investigación», anote qué se revisó y qué se encontró.",
-    "Anote el día del aviso al certificador.",
-    "Toque «Cerrar», escriba la conclusión y su nombre."
+    "En «Investigación», anota qué se revisó y qué se encontró.",
+    "Anota el día del aviso al certificador.",
+    "Toca «Cerrar», escribe la conclusión y tu nombre."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
-   "segundos": 54,
+   "segundos": 56,
    "nota": "Si el reclamo exige corregir algo, «Abrir incumplimiento» lo lleva a «Incumplimientos», ligado al reclamo (QMS 05.03 a).",
-   "video": "https://cert-videos.visiongeografica.com/grupo-reclamo.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/grupo-reclamo.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-reclamo-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/grupo-reclamo.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/grupo-reclamo.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-reclamo-redes.mp4?v=202612021447"
   },
   {
    "id": "grupo-simulacro-retiro",
@@ -706,18 +706,18 @@
    "titulo": "Hacer el simulacro anual de retiro de producto",
    "resumen": "GlobalG.A.P. pide probar el retiro una vez al año. Se registra el evento, los lotes, a quién se avisó y cuánto se localizó.",
    "pasos": [
-    "Abra «Mi grupo» → «Reclamos y retiro». Arriba se ve si el simulacro del año está al día.",
-    "Toque «Iniciar simulacro»: el evento, los lotes de VG Custody y quién decide.",
-    "Toque «Iniciar»: queda la hora de inicio.",
-    "En «Conciliación», anote cuánto se afectó y cuánto se localizó, y a qué clientes se avisó.",
-    "Toque «Guardar» y luego «Cerrar» con su nombre: queda la hora de fin."
+    "Abre «Mi grupo» → «Reclamos y retiro». Arriba se ve si el simulacro del año está al día.",
+    "Toca «Iniciar simulacro»: el evento, los lotes de VG Custody y quién decide.",
+    "Toca «Iniciar»: queda la hora de inicio.",
+    "En «Conciliación», anota cuánto se afectó y cuánto se localizó, y a qué clientes se avisó.",
+    "Toca «Guardar» y luego «Cerrar» con tu nombre: queda la hora de fin."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
-   "segundos": 51,
+   "segundos": 53,
    "nota": "Un retiro real se registra igual con «Registrar retiro real», y se cierra con el aviso al organismo certificador (QMS 07 b). Uno real en los últimos 12 meses cuenta como el ejercicio del año (07 d).",
-   "video": "https://cert-videos.visiongeografica.com/grupo-simulacro-retiro.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/grupo-simulacro-retiro.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-simulacro-retiro-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/grupo-simulacro-retiro.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/grupo-simulacro-retiro.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-simulacro-retiro-redes.mp4?v=202612021447"
   },
   {
    "id": "grupo-balance-masas",
@@ -726,18 +726,18 @@
    "titulo": "Registrar el balance de masas anual",
    "resumen": "Uno al año por producto registrado, con lo certificado y lo no certificado por separado. Las cifras se toman del balance de VG Custody.",
    "pasos": [
-    "Abra «Mi grupo» → «Reclamos y retiro» y baje a «Balance de masas».",
-    "Cada producto dice si su balance del año está al día. Toque «Registrar balance».",
-    "Pase las cifras del balance de VG Custody: lo que entró, salió y queda.",
+    "Abre «Mi grupo» → «Reclamos y retiro» y baja a «Balance de masas».",
+    "Cada producto dice si su balance del año está al día. Toca «Registrar balance».",
+    "Pasa las cifras del balance de VG Custody: lo que entró, salió y queda.",
     "La diferencia se calcula sola: si no cuadra, hay que explicarlo.",
-    "Escriba la conclusión y su nombre, y toque «Registrar el balance»."
+    "Escribe la conclusión y tu nombre, y toca «Registrar el balance»."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
-   "segundos": 39,
+   "segundos": 41,
    "nota": "Registrado, el balance ya no se edita: si algo cambió, se registra otro (QMS 06 b, k).",
-   "video": "https://cert-videos.visiongeografica.com/grupo-balance-masas.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/grupo-balance-masas.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-balance-masas-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/grupo-balance-masas.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/grupo-balance-masas.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-balance-masas-redes.mp4?v=202612021447"
   },
   {
    "id": "grupo-evidencias-ifa",
@@ -746,18 +746,18 @@
    "titulo": "Revisar las evidencias de la IFA de cada finca",
    "resumen": "Lo que cada finca respondió de la IFA de GlobalG.A.P., punto por punto y con sus documentos, en solo lectura. El auditor externo autorizado ve lo mismo.",
    "pasos": [
-    "Abra «Mi grupo» y toque la pestaña «Evidencias IFA».",
+    "Abre «Mi grupo» y toca la pestaña «Evidencias IFA».",
     "Cada finca muestra su última respuesta: cuántos puntos cumplen, no cumplen o no aplican, y sus documentos.",
-    "Toque «Ver punto por punto».",
+    "Toca «Ver punto por punto».",
     "Filtre «No cumple» para ver solo lo que hay que corregir.",
-    "Con «Con documento», abra cada evidencia que se subió."
+    "Con «Con documento», abre cada evidencia que se subió."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
-   "segundos": 35,
+   "segundos": 36,
    "nota": "Nadie edita una respuesta guardada: cada cambio queda como una versión nueva, sellada. Solo se muestran las respuestas de GlobalG.A.P.; las de otras normas del grupo no.",
-   "video": "https://cert-videos.visiongeografica.com/grupo-evidencias-ifa.mp4?v=202611061233",
-   "portada": "https://cert-videos.visiongeografica.com/grupo-evidencias-ifa.jpg?v=202611061233",
-   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-evidencias-ifa-redes.mp4?v=202611061233"
+   "video": "https://cert-videos.visiongeografica.com/grupo-evidencias-ifa.mp4?v=202612021447",
+   "portada": "https://cert-videos.visiongeografica.com/grupo-evidencias-ifa.jpg?v=202612021447",
+   "video_redes": "https://cert-videos.visiongeografica.com/redes/grupo-evidencias-ifa-redes.mp4?v=202612021447"
   }
  ]
 }
