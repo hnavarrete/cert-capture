@@ -10,7 +10,8 @@
 //   base           prefijo de video y portada cuando son relativos ("" si son absolutos)
 //   version, actualizado, generado_por
 //   flujos*: [{id*, actor*, orden*, titulo*, resumen*, pasos*[], probar, segundos, nota,
-//              video, portada, video_redes, origen, solo_web}]   (video y portada en null si aún no hay video)
+//              video, portada, video_redes, origen, solo_web, pantalla}]   (video y portada en null si aún no hay video)
+//   pantalla (en un flujo, opcional): "ancha" si el video es de computadora (1280×980): va a todo el ancho.
 //   solo_web (en un flujo, opcional): true si enseña a pagar. Dentro de la APK no existe: ni en la lista, ni en el
 //   buscador, ni en los chips, ni por su enlace #id, y sin aviso de «está en la web» (R-COBRO: la app solo habilita).
 //   La APK abre los productos con ?vg_app=apk; la página guarda esa marca en sessionStorage, como cada producto.
@@ -57,7 +58,7 @@
       el('div', { class: 'cab-t' }, el('b', { texto: f.titulo }), el('span', { texto: f.resumen })),
       el('span', { class: 'dur', texto: dur })));
 
-    const cuerpo = el('div', { class: 'cuerpo' });
+    const cuerpo = el('div', { class: f.pantalla === 'ancha' ? 'cuerpo ancha' : 'cuerpo' });
     if (video) {
       const v = el('video', { class: 'video-flujo', controls: '', playsinline: '', preload: 'none', poster: portada });
       v.append(el('source', { src: video, type: 'video/mp4' }));
