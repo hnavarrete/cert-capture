@@ -51,7 +51,7 @@ create table if not exists compliance.cert_cortes_anuales (
   client_slug     text not null,
   anio            integer not null check (anio between 2020 and 2100),
   finca_id        text not null,                 -- '' cuando las respuestas no traen finca
-  fecha_corte     timestamptz not null,          -- fin del año (o el momento del corte si el año no ha terminado)
+  fecha_corte     timestamptz not null,          -- 31-dic 23:59:59 hora de Ecuador (solo años cerrados)
   geom            public.geometry,           -- el polígono vigente a esa fecha (null si no hay)
   respuestas      jsonb not null,                -- [{id, form_key, producer_id, timestamp_creacion, content_hash, sello}]
   evidencias      jsonb not null,                -- [{path, sha256}] sin repetir
@@ -100,14 +100,26 @@ declare
   v_evid  jsonb;
   v_huella text;
 begin
-  if v_uid is null or not public.fn_user_has_product_access(v_uid, p_client_slug, 'eudr') then
-    raise exception 'sin acceso a %', p_client_slug using errcode = '42501';
+  -- Un corte queda fijo cinco años: lo toma solo quien puede ESCRIBIR en la empresa (mismo criterio que
+  -- cert_upsert_response: un lector no), nunca cualquiera con acceso.
+  if v_uid is null or not (
+    public.is_admin(v_uid)
+    or (public.fn_user_has_product_access(v_uid, p_client_slug, 'eudr')
+        and exists (select 1 from public.user_products up
+                     where up.user_id = v_uid and up.product = 'eudr'
+                       and p_client_slug = any(up.client_slugs)
+                       and coalesce(up.role, 'tecnico') <> 'lector'
+                       and (up.expires_at is null or up.expires_at > now())))
+  ) then
+    raise exception 'sin permiso de escritura en %', p_client_slug using errcode = '42501';
   end if;
-  if p_anio is null or p_anio < 2020 or p_anio > extract(year from now())::int then
-    raise exception 'año fuera de rango: %', p_anio;
+  -- Solo AÑOS CERRADOS (hora de Ecuador). Cortar el año en curso dejaría fija cinco años una foto a medias
+  -- (hallazgo de la revisión de seguridad del 2-dic).
+  if p_anio is null or p_anio < 2020
+     or p_anio >= extract(year from (now() at time zone 'America/Guayaquil'))::int then
+    raise exception 'solo se corta un año ya cerrado: %', p_anio using errcode = '22023';
   end if;
-  -- Un año cerrado se corta al 31-dic a las 23:59:59 (hora de Ecuador); el año en curso, en este momento.
-  v_hasta := least(make_timestamptz(p_anio, 12, 31, 23, 59, 59, 'America/Guayaquil'), now());
+  v_hasta := make_timestamptz(p_anio, 12, 31, 23, 59, 59, 'America/Guayaquil');
 
   for r in
     select coalesce(c.finca_id, '') as finca
