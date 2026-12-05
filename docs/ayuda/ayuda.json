@@ -1,7 +1,7 @@
 {
  "producto": "VG Certificaciones™",
- "version": 14,
- "actualizado": "martes 1 de diciembre de 2026, 01:48",
+ "version": 15,
+ "actualizado": "sábado 5 de diciembre de 2026, 00:43",
  "generado_por": "kit_video.py (vg-agriops/docs/ayuda-video)",
  "base": "",
  "actores": [
@@ -460,6 +460,28 @@
    "video": "https://cert-videos.visiongeografica.com/productor-vista-previa.mp4?v=202612021447",
    "portada": "https://cert-videos.visiongeografica.com/productor-vista-previa.jpg?v=202612021447",
    "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-vista-previa-redes.mp4?v=202612021447"
+  },
+  {
+   "id": "productor-cortes-anuales",
+   "actor": "productor",
+   "orden": 62,
+   "titulo": "Tomar y descargar el corte anual para el auditor",
+   "resumen": "Cada año, una foto sellada de cada finca al 31 de diciembre que se conserva cinco años, como pide el reglamento europeo.",
+   "pasos": [
+    "Entra con tu cuenta y elige tu finca en «Contexto del levantamiento».",
+    "Arriba, toca «Cortes anuales».",
+    "Elige el año a cortar y toca «Tomar el corte de…». Solo se cortan años que ya terminaron: el del año en curso se toma desde el 1 de enero.",
+    "El corte guarda, por cada finca, el polígono vigente al 31 de diciembre, las respuestas selladas y la huella de cada evidencia, y lo sella con una huella propia.",
+    "Queda fijo cinco años: nadie lo cambia ni lo borra. Tomarlo otra vez no cambia nada, se respeta la primera foto.",
+    "Para el auditor, toca «Corte completo (JSON)». Para verlo en un mapa, «Polígonos (GeoJSON)», que se abre como capa en cualquier SIG.",
+    "Con un rol de solo lectura se ven y se descargan los cortes, pero no se toman."
+   ],
+   "probar": "https://cert.visiongeografica.com/",
+   "segundos": 0,
+   "nota": "Este flujo necesita una cuenta real con acceso a una finca: el video está en preparación.",
+   "video": null,
+   "portada": null,
+   "video_redes": null
   },
   {
    "id": "lector-solo-lectura",
