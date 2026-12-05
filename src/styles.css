@@ -495,3 +495,17 @@ button.link.demo-link:hover { color: var(--blue-dk); }
 .ft-fuente { margin-top: 12px; }
 .ft-fuente a { color: var(--blue-dk); }
 @media (max-width: 420px) { .ft-cifras { grid-template-columns: 1fr; } }
+
+/* Cortes anuales (5-dic-2026): foto sellada por finca y por año, para el auditor */
+.cortes-caja { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; margin: 10px 0; font-size: 14px; line-height: 1.45; }
+.cortes-caja.info { background: var(--surface-alt); color: var(--ink); }
+.cortes-caja.ok { background: var(--ok-bg); color: var(--ok-ink); }
+.cortes-caja.err { background: var(--err-bg); color: var(--err-ink); }
+.cortes-caja .vg-ic { margin: 0; flex: none; }
+.cortes-tomar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0; }
+.cortes-tomar select { width: auto; min-width: 110px; }
+.cortes-anio { margin-top: 16px; }
+.cortes-anio-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.cortes-anio-head h4 { margin: 0; }
+.cortes-botones { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.cortes-huella { font-size: 12px; color: var(--muted); background: var(--surface-alt); padding: 2px 6px; border-radius: 6px; font-variant-numeric: tabular-nums; }

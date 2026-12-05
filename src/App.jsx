@@ -15,6 +15,7 @@ import bundle from './schemas.bundle.json'
 import RoadmapCert from './RoadmapCert.jsx'
 import PreciosFairtrade from './PreciosFairtrade.jsx'
 import Boveda from './Boveda.jsx'
+import CortesAnuales from './CortesAnuales.jsx'
 import Grupo, { apiQms } from './Grupo.jsx'
 import { MisAuditorias } from './AuditoriaInterna.jsx'
 import { almacen as almacenAuditorias, borrarBaseCompartidaV21 } from './qms-auditoria.js'
@@ -445,6 +446,7 @@ export default function App() {
   const [preview, setPreview] = useState(null)
   const [tablero, setTablero] = useState(false)
   const [boveda, setBoveda] = useState(false)
+  const [cortes, setCortes] = useState(false) // Cortes anuales (EUDR: foto sellada de cinco años)
   const [grupo, setGrupo] = useState(false)
   // Auditorías internas asignadas (QMS 05.02): el botón aparece si el servidor las asigna o si ya hay alguna en el equipo (sin señal).
   const [misAud, setMisAud] = useState(false)
@@ -770,6 +772,7 @@ export default function App() {
         <span className="spacer" />
         <button className="link" onClick={() => setTablero(true)}><Icono n="bar_chart" />Mi progreso</button>
         <button className="link" onClick={() => setBoveda(true)}><Icono n="lock" />Mi bóveda</button>
+        <button className="link" onClick={() => setCortes(true)}><Icono n="inventory_2" />Cortes anuales</button>
         {(demo && !user) || (gruposQms || []).length ? <button className="link" onClick={() => setGrupo(true)}><Icono n="hub" />Mi grupo</button> : null}
         {(demo && !user) || hayAuditorias ? <button className="link" onClick={() => setMisAud(true)}><Icono n="fact_check" />Mis auditorías</button> : null}
         <a className="link" href="ayuda/" title="Ayuda en video: cada flujo en un video corto y su paso a paso"><Icono n="help" />Ayuda</a>
@@ -884,6 +887,14 @@ export default function App() {
           status={status} onFlush={flush}
           conSesion={!!user} demo={demo && !user} email={user?.email}
           onClose={() => setBoveda(false)}
+        />
+      ) : null}
+
+      {cortes ? (
+        <CortesAnuales
+          slug={slug} conSesion={!!user} demo={demo && !user}
+          puedeCortar={!!user && caps.puedeCapturar}
+          onClose={() => setCortes(false)}
         />
       ) : null}
 
