@@ -76,6 +76,8 @@ class Servidor:
                 if r == 'cortar':
                     return route.abort('internetdisconnected')
                 return js(r[1], r[0])
+            if nombre in ('cert_formularios_propios', 'cert_qms_mis_grupos', 'cert_qms_mis_inspecciones'):   # posteriores al 6-oct
+                return js([])
             if nombre == 'cert_mis_respuestas':
                 return js(self.mis)
             if nombre == 'cert_verificar_cadena':
@@ -107,7 +109,7 @@ def caso(nombre, ok, visto):
 
 
 def abrir(pw, servidor, *, sesion=True, slug=FINCA, demo=False, redes=True, ancho=414, alto=860):
-    nav = pw.chromium.launch()
+    nav = pw.chromium.launch(channel=os.environ.get('VG_NAVEGADOR') or None)   # VG_NAVEGADOR=chrome usa el instalado
     ctx = nav.new_context(viewport={'width': ancho, 'height': alto}, locale='es-EC', service_workers='block')
     pagina = ctx.new_page()
     pagina.on('pageerror', lambda e: print('   [error de página]', str(e)[:200]))
@@ -168,7 +170,7 @@ def prueba_a(pw):
         caso('(a) respaldo correcto', nivel == 'ok' and '1 respaldada' in txt and hash_ok and tiene_prev and foto_ok
              and pl.get('client_slug') == FINCA and len(s.subidas) == 1 and not s.inesperadas,
              f'barra «{txt}» [{nivel}] · payload client_slug={pl.get("client_slug")} audit_hash={"64 hex" if hash_ok else pl.get("audit_hash")} '
-             f'prev_hash presente={tiene_prev} · evidencia subida={len(s.subidas)} con ruta {pl.get("fotos", [{}])[0].get("path", "")[:40]}…')
+             f'inesperadas={s.inesperadas} · prev_hash presente={tiene_prev} · evidencia subida={len(s.subidas)} con ruta {pl.get("fotos", [{}])[0].get("path", "")[:40]}…')
     finally:
         nav.close()
 
