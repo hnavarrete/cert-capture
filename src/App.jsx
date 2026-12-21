@@ -3,7 +3,7 @@ import { CertForm, useCertCapture, readFormFromContainer, progresoDe } from './e
 import { Icono } from './eudr-react/CertForm.jsx'
 import { rehidratarVersiones, enContexto } from './eudr-react/capture/cert-offline-engine.js'
 import { buildCertReadyPreviewHtml } from './eudr-react/capture/export-policy.js'
-import { engine, setCaptureSession, db, traerDelServidor, limpiarRespaldadoDelEquipo, clasificarError } from './engine.js'
+import { engine, setCaptureSession, db, traerDelServidor, limpiarRespaldadoDelEquipo, clasificarError, versionesSinFincaValida, pasarAFinca } from './engine.js'
 import { RespaldoAviso, IntegridadCadena } from './Respaldo.jsx'
 import { supabase } from './supabase.js'
 import { adoptShellSessionIfEmbedded, estamosEmbebidos, consumeHandoffIfPresent } from './shell-bridge.js'
@@ -509,6 +509,24 @@ export default function App() {
     return () => clearInterval(t)
   }, [user, slug, pendientes, flush])
 
+  /* 🔴 21-dic-2026 · Cuenta sin finca. El alta gratuita crea el permiso con la lista de fincas VACÍA; la app ofrecía
+     entonces un campo de texto libre y el servidor rechazaba lo escrito allí. Con la lista ya leída, una finca que no
+     es de la cuenta se quita: lo que se guarde queda sin marca y toma la finca cuando la haya. */
+  const sinFincas = !!user && accesoEudr === true && !misFincas.length
+  useEffect(() => { if (user && accesoEudr === true && slug && !misFincas.includes(slug)) setSlug('') }, [user, accesoEudr, slug, misFincas])
+  const [porPasar, setPorPasar] = useState(0)
+  useEffect(() => {
+    let on = true
+    versionesSinFincaValida(user ? misFincas : [], user?.email).then(f => { if (on) setPorPasar(f.length) }).catch(() => {})
+    return () => { on = false }
+  }, [user, misFincas, pendientes, slug])
+  const pasar = async () => {
+    if (!window.confirm(`Se van a pasar ${porPasar} ${porPasar === 1 ? 'versión' : 'versiones'} de este equipo a la finca «${slug}» para respaldarlas en el servidor. El contenido no cambia. ¿Son de esa finca?`)) return
+    await pasarAFinca(slug, misFincas, user?.email)
+    setPorPasar(0)
+    await flush()
+  }
+
   // Carga el producto EUDR del usuario vía la RPC canónica public.my_products() (#03): misma fuente que
   // /api/identity/me, respeta expiración y es RLS-safe (no expone otros usuarios). De ahí salen sus fincas
   // (client_slugs, las mismas del visor/ERP) y los module_flags (estado C: lock por módulo). Materializa la
@@ -786,6 +804,7 @@ export default function App() {
       {!caps.esLector ? (
         <RespaldoAviso
           status={status} conSesion={!!user} demo={demo && !user} slug={slug} email={user?.email}
+          sinFincas={sinFincas} porPasar={porPasar} onPasar={pasar}
           onFlush={flush}
           onLogin={() => { setDemo(false); if (user) supabase.auth.signOut() }}
           onElegirFinca={() => { const el = document.getElementById('campo-finca'); if (el) { el.scrollIntoView({ block: 'center' }); el.focus() } }}
@@ -801,6 +820,8 @@ export default function App() {
                 <option value="">— elige tu finca —</option>
                 {misFincas.map(f => <option key={f} value={f}>{f}</option>)}
               </select>
+            ) : sinFincas ? (
+              <input id="campo-finca" value="" disabled placeholder="Tu cuenta aún no tiene una finca" />
             ) : (
               <input id="campo-finca" value={slug} onChange={e => setSlug(e.target.value)} placeholder="ej. demo-cert" />
             )}
@@ -885,7 +906,7 @@ export default function App() {
         <Boveda
           slug={slug} productor={productor} finca={finca}
           status={status} onFlush={flush}
-          conSesion={!!user} demo={demo && !user} email={user?.email}
+          conSesion={!!user} demo={demo && !user} email={user?.email} sinFincas={sinFincas}
           onClose={() => setBoveda(false)}
         />
       ) : null}

@@ -3,7 +3,7 @@
 // solo en el dispositivo (se subirá al volver la señal). Espejo de la "Libreta de
 // Campo" del visor. Offline-first: lee de IndexedDB, sirve sin señal.
 import React, { useEffect, useState } from 'react'
-import { db } from './engine.js'
+import { db, copiaDelEquipo } from './engine.js'
 import { Icono } from './eudr-react/CertForm.jsx'
 import { estadoRespaldo, IntegridadCadena } from './Respaldo.jsx'
 
@@ -11,7 +11,7 @@ const FECHA = ts => { try { return new Date(ts).toLocaleString('es', { dateStyle
 const esSync = s => s === 'synced' || s === 'ok' || s === 'sincronizado'
 const esFail = s => s === 'failed' || s === 'error'
 
-export default function Boveda({ slug, productor, finca, status, onFlush, onClose, conSesion = false, demo = false, email = null }) {
+export default function Boveda({ slug, productor, finca, status, onFlush, onClose, conSesion = false, demo = false, email = null, sinFincas = false }) {
   const [rows, setRows] = useState(null)
   const [sincronizando, setSincronizando] = useState(false)
   const offline = status?.offline
@@ -44,8 +44,24 @@ export default function Boveda({ slug, productor, finca, status, onFlush, onClos
     setTimeout(() => { cargar(); setSincronizando(false) }, 1200)
   }
 
+  const [copia, setCopia] = useState(null) // null | 'armando' | texto con el resultado
+  const descargarCopia = async () => {
+    setCopia('armando')
+    try {
+      const c = await copiaDelEquipo()
+      const url = URL.createObjectURL(c.blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `certificaciones-copia-${new Date().toISOString().slice(0, 10)}.json`
+      document.body.appendChild(a); a.click(); a.remove()
+      setTimeout(() => URL.revokeObjectURL(url), 60000)
+      setCopia(`Copia lista: ${c.versiones} ${c.versiones === 1 ? 'versión' : 'versiones'} y ${c.evidencias} ${c.evidencias === 1 ? 'evidencia' : 'evidencias'}.`
+        + (c.ilegibles ? ` ${c.ilegibles} no se pudieron leer.` : ''))
+    } catch (e) { setCopia('No se pudo armar la copia: ' + ((e && e.message) || 'sin detalle')) }
+  }
+
   // causa del último intento, en lenguaje llano (la misma frase que la barra de respaldo)
-  const causa = estadoRespaldo({ status: status || {}, conSesion, demo, slug, email })
+  const causa = estadoRespaldo({ status: status || {}, conSesion, demo, slug, email, sinFincas })
   // formularios con versiones respaldadas: su registro encadenado se verifica en el servidor
   const formsRespaldados = [...new Set(respaldados.map(r => r.form_key))].slice(0, 12)
 
@@ -76,7 +92,9 @@ export default function Boveda({ slug, productor, finca, status, onFlush, onClos
                     ? 'Cada captura se guarda primero en tu dispositivo (aunque no haya señal) y se respalda en el servidor al sincronizar. Nada se pierde.'
                     : porSubir === 0
                       ? 'Hiciste tu parte: todo lo capturado está a salvo en el servidor.'
-                      : 'Tu trabajo NO se pierde: está guardado en este dispositivo y se subirá solo al volver la señal.'}
+                      : causa.nivel === 'ok' || causa.nivel === 'info' || offline
+                        ? 'Tu trabajo está guardado en este dispositivo y se subirá solo al volver la señal.'
+                        : 'Tu trabajo está guardado solo en este dispositivo. Para que suba hace falta lo que se indica abajo; mientras tanto, no borres los datos del navegador y descarga una copia.'}
                 </p>
                 {porSubir > 0 && causa.nivel !== 'ok' && causa.nivel !== 'info' ? (
                   <p className="bov-causa" data-causa={causa.nivel}><Icono n={causa.icono} /><span><strong>{causa.titulo}.</strong> {causa.detalle}</span></p>
@@ -94,6 +112,15 @@ export default function Boveda({ slug, productor, finca, status, onFlush, onClos
                   {offline ? 'Sin conexión: se respaldará al volver' : sincronizando ? 'Respaldando…' : `Respaldar ahora (${porSubir})`}
                 </button>
               ) : null}
+
+              <div style={{ marginBottom: 14 }}>
+                <button type="button" className="respaldo-btn sec" onClick={descargarCopia} disabled={copia === 'armando'}>
+                  <Icono n="download" /> {copia === 'armando' ? 'Armando la copia…' : 'Descargar copia de este equipo'}
+                </button>
+                <p className="muted" style={{ margin: '6px 0 0', fontSize: 12 }} role="status">
+                  {copia && copia !== 'armando' ? copia : 'Un archivo con todo lo guardado aquí, evidencias incluidas. Funciona sin cuenta y sin señal.'}
+                </p>
+              </div>
 
               {total === 0 ? <p className="muted">Aún no has capturado registros en este contexto.</p> : (
                 <div className="bov-list">

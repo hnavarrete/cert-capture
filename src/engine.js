@@ -278,6 +278,72 @@ export async function limpiarRespaldadoDelEquipo() {
   return r
 }
 
+/* 🔴 RESCATE (21-dic-2026). Cada versión queda marcada con la finca escrita al guardarla (company_id) y el envío usa
+   ESA marca. Las cuentas sin finca asignada veían un campo de texto libre: lo que escribieron allí el servidor lo
+   rechaza siempre, y asignarles la finca después no bastaba, porque lo viejo seguía con la marca escrita a mano. */
+
+/**
+ * Versiones sin respaldar cuya marca no es ninguna de las fincas de esta cuenta. Solo las de esta misma cuenta (o
+ * las del modo demo, que no llevan correo): en un equipo compartido no se tocan las de otra persona.
+ */
+export async function versionesSinFincaValida(fincas, email) {
+  const mias = new Set(fincas || [])
+  const correo = String(email || '').toLowerCase()
+  if (!mias.size || !correo) return []
+  const filas = await db.cert_responses.where('sync_status').anyOf('pending', 'failed').toArray()
+  return filas.filter(r => {
+    const marca = r.client_slug || r.company_id
+    const autor = String(r.Email_Usuario || '').toLowerCase()
+    return !!marca && !mias.has(marca) && (!autor || autor === 'demo@vg.local' || autor === correo)
+  })
+}
+
+/**
+ * Pasa esas versiones a `destino` (una finca de la cuenta) para que se puedan respaldar. El contenido, las evidencias
+ * y la huella no cambian: la huella del equipo no cubre la finca. La marca anterior se conserva en `finca_anterior`.
+ */
+export async function pasarAFinca(destino, fincas, email) {
+  if (!destino || !(fincas || []).includes(destino)) return 0
+  const filas = await versionesSinFincaValida(fincas, email)
+  await db.transaction('rw', db.cert_responses, async () => {
+    for (const r of filas) {
+      await db.cert_responses.update(r._idb_id, {
+        company_id: destino, client_slug: destino, finca_anterior: r.client_slug || r.company_id,
+        sync_status: 'pending', sync_error: null
+      })
+    }
+  })
+  await base.refreshCounts()
+  return filas.length
+}
+
+const enBase64 = blob => new Promise((res, rej) => {
+  const l = new FileReader()
+  l.onload = () => res(String(l.result)); l.onerror = () => rej(l.error)
+  l.readAsDataURL(blob)
+})
+
+/**
+ * Copia de TODO lo guardado en este equipo, evidencias incluidas, en un solo archivo. No necesita cuenta, finca ni
+ * señal: es la salida cuando el servidor no recibe. Se arma por partes para no juntar todas las fotos en un texto.
+ * @returns {Promise<{ blob: Blob, versiones: number, evidencias: number, ilegibles: number }>}
+ */
+export async function copiaDelEquipo() {
+  const filas = await db.cert_responses.toArray()
+  const ids = await db.cert_photos.toCollection().primaryKeys()
+  let evidencias = 0, ilegibles = 0
+  const partes = ['{"formato":"vg-cert-copia/1","creada":' + JSON.stringify(new Date().toISOString())
+    + ',"versiones":' + JSON.stringify(filas) + ',"evidencias":[']
+  for (const id of ids) {
+    const { blob, ...ficha } = await db.cert_photos.get(id)
+    let archivo = null
+    if (blob) { try { archivo = await enBase64(blob); evidencias++ } catch { ilegibles++ } }
+    partes.push((partes.length > 1 ? ',' : '') + JSON.stringify({ ...ficha, archivo }))
+  }
+  partes.push(']}')
+  return { blob: new Blob(partes, { type: 'application/json' }), versiones: filas.length, evidencias, ilegibles }
+}
+
 /* PENDIENTE (13-oct-2026): separar la base local por cuenta (`vg-cert-capture-<user.id>`). No se hizo aquí porque
    el motor y la base se crean una sola vez al cargar el módulo (y la app, el tablero y la bóveda importan `db`
    directo): habría que recrearlos al cambiar de cuenta y migrar lo pendiente de la base común sin perder nada.

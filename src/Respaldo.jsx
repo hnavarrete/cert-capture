@@ -14,7 +14,7 @@ const vers = n => (n === 1 ? 'versión' : 'versiones')
  * @param {object} p - { status (del motor), conSesion, demo, slug, email }
  * @returns {{ nivel:'ok'|'info'|'warn'|'err', icono, titulo, detalle, accion:null|'login'|'flush'|'finca', whatsapp?:string }}
  */
-export function estadoRespaldo({ status = {}, conSesion, demo, slug, email }) {
+export function estadoRespaldo({ status = {}, conSesion, demo, slug, email, sinFincas = false }) {
   const pend = (status.pending || 0) + (status.failed || 0)
   const ok = status.synced || 0
   const e = status.lastError || null
@@ -31,6 +31,17 @@ export function estadoRespaldo({ status = {}, conSesion, demo, slug, email }) {
       nivel: pend ? 'warn' : 'info', icono: 'hourglass_top', accion: status.offline ? null : 'flush',
       titulo: 'Sin conexión: se respaldará al volver',
       detalle: pend ? `${pend} ${vers(pend)} ${pend === 1 ? 'espera' : 'esperan'} en este equipo; no se ${pend === 1 ? 'pierde' : 'pierden'}.` : 'Lo que guardes se respaldará al volver la señal.'
+    }
+  }
+  /* 🔴 21-dic-2026: la cuenta existe pero no tiene ninguna finca. «Elige tu finca» no servía: no hay cuál elegir. */
+  if (sinFincas) {
+    const msg = `Hola, soy ${email || 'un usuario de Certificaciones'}. Mi cuenta no tiene una finca asignada y no puedo respaldar en el servidor.`
+    return {
+      nivel: 'warn', icono: 'report_problem', accion: null,
+      titulo: 'Tu cuenta aún no tiene una finca: lo que guardes queda solo en este equipo',
+      detalle: 'Crea tu finca en el visor con esta misma cuenta, o pide que te la asignen. ' + enEquipo,
+      visor: 'https://visor.visiongeografica.com',
+      whatsapp: `https://wa.me/${WHATSAPP_VG}?text=${encodeURIComponent(msg)}`
     }
   }
   if (!slug || (e && e.tipo === 'sin_finca')) {
@@ -78,9 +89,15 @@ export function estadoRespaldo({ status = {}, conSesion, demo, slug, email }) {
 }
 
 /** La barra de respaldo, fija debajo de la barra superior. */
-export function RespaldoAviso({ status = {}, conSesion, demo, slug, email, onFlush, onLogin, onElegirFinca }) {
+export function RespaldoAviso({ status = {}, conSesion, demo, slug, email, sinFincas, porPasar = 0, onPasar, onFlush, onLogin, onElegirFinca }) {
   const [respaldando, setRespaldando] = useState(false)
-  const s = estadoRespaldo({ status, conSesion, demo, slug, email })
+  const base = estadoRespaldo({ status, conSesion, demo, slug, email, sinFincas })
+  // el rechazo no es por el permiso de esta finca: es que lo guardado lleva la marca de otra (21-dic-2026)
+  const s = porPasar && slug && base.nivel === 'err' && !status.offline
+    ? { nivel: 'warn', icono: 'report_problem', accion: null,
+        titulo: `${porPasar} ${vers(porPasar)} ${porPasar === 1 ? 'se guardó' : 'se guardaron'} con otra finca`,
+        detalle: `Si ${porPasar === 1 ? 'es' : 'son'} de «${slug}», ${porPasar === 1 ? 'pásala' : 'pásalas'} a esta finca y se ${porPasar === 1 ? 'respalda' : 'respaldan'} en el servidor.` }
+    : base
   const pend = (status.pending || 0) + (status.failed || 0)
   const ok = status.synced || 0
   const respaldar = async () => {
@@ -102,6 +119,12 @@ export function RespaldoAviso({ status = {}, conSesion, demo, slug, email, onFlu
       <div className="respaldo-acc">
         {s.accion === 'login' ? <button type="button" className="respaldo-btn" onClick={onLogin}>Iniciar sesión</button> : null}
         {s.accion === 'finca' && onElegirFinca ? <button type="button" className="respaldo-btn" onClick={onElegirFinca}>Elegir finca</button> : null}
+        {porPasar && slug && onPasar ? (
+          <button type="button" className="respaldo-btn" onClick={onPasar}>
+            Pasar {porPasar} {vers(porPasar)} a {slug}
+          </button>
+        ) : null}
+        {s.visor ? <a className="respaldo-btn" href={s.visor} target="_blank" rel="noopener noreferrer">Crear mi finca</a> : null}
         {s.whatsapp ? <a className="respaldo-btn sec" href={s.whatsapp} target="_blank" rel="noopener noreferrer">Avisar por WhatsApp</a> : null}
         {s.accion === 'flush' ? (
           <button type="button" className="respaldo-btn" onClick={respaldar} disabled={respaldando}>
