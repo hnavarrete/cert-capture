@@ -827,8 +827,8 @@ export default function App() {
               <input id="campo-finca" value={slug} onChange={e => setSlug(e.target.value)} placeholder="ej. demo-cert" />
             )}
           </label>
-          <label>Productor (producer_id)<input value={productor} onChange={e => setProductor(e.target.value)} placeholder="PRD-001" /></label>
-          <label>Finca/Lote (finca_id)<input value={finca} onChange={e => setFinca(e.target.value)} placeholder="GY-001" /></label>
+          <label>Código del productor<input value={productor} onChange={e => setProductor(e.target.value)} placeholder="PRD-001" /></label>
+          <label>Código de la finca o lote<input value={finca} onChange={e => setFinca(e.target.value)} placeholder="GY-001" /></label>
         </div>
         <p className="muted">El polígono se conecta del visor en producción; aquí el levantamiento es de piloto.</p>
       </div>

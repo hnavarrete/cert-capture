@@ -181,7 +181,7 @@ def prueba_k(pw):
     nav, p = abrir(pw, s)
     try:
         abrir_formulario(p)
-        p.get_by_label('Productor (producer_id)').fill('PRD-001')
+        p.get_by_label('Código del productor').fill('PRD-001')
         guardar_con_evidencia(p)
         esperar_barra(p, '1 respaldada')
         antes = (contar_idb(p), claves_vg(p))
