@@ -41,17 +41,23 @@
       "Tema",
       "Inocuidad"
      ]
-    },
-    {
-     "ver": "Este tema exige avisar"
     }
    ],
    "ms": 3600
   },
   {
-   "texto": "Si es de inocuidad, trabajadores o ambiente, hay que avisar al organismo certificador.",
+   "texto": "Si es de inocuidad, trabajadores o ambiente, hay que avisar al certificador. Escribe el reclamo y toca «Registrar».",
    "corto": "Inocuidad: avisar al certificador.",
    "acciones": [
+    {
+     "ver": "Este tema exige avisar"
+    },
+    {
+     "pausa": 1400
+    },
+    {
+     "marca_quitar": 1
+    },
     {
      "llenar": [
       "Qué dice el reclamo",
@@ -65,7 +71,7 @@
      "ver": "Reclamo registrado"
     }
    ],
-   "ms": 3600
+   "ms": 4200
   },
   {
    "texto": "En «Investigación», anota qué se revisó y qué se encontró.",

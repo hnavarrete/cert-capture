@@ -67,15 +67,18 @@
    "ms": 2800
   },
   {
-   "texto": "Ves el informe con tus respuestas, tal como lo leería el auditor.",
+   "texto": "Ves el informe como lo leería el auditor, en borrador con marca de agua; sin marca es una función premium.",
+   "corto": "El informe en borrador; sin marca, función premium.",
+   "acciones": [
+    {
+     "pausa": 600
+    },
+    {
+     "marcar": ".sheet-frame"
+    }
+   ],
    "foco": "centro",
-   "ms": 3400
-  },
-  {
-   "texto": "Es un borrador con marca de agua; el informe sin marca es una función premium.",
-   "corto": "Borrador con marca de agua; sin marca, función premium.",
-   "foco": "centro",
-   "ms": 3400
+   "ms": 4400
   },
   {
    "texto": "Toca «Cerrar» para volver al formulario.",

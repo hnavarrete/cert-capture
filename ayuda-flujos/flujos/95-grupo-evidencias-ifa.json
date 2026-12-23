@@ -40,7 +40,16 @@
    "texto": "Toca «Ver punto por punto».",
    "acciones": [
     {
+     "js": "[...document.querySelectorAll('.qms-socio')].find(e => e.textContent.includes('Finca demo 3')).scrollIntoView({block: 'start', behavior: 'smooth'})"
+    },
+    {
+     "pausa": 500
+    },
+    {
      "clic_css": ".qms-socio:has-text(\"Finca demo 3\") button:has-text(\"Ver punto por punto\")"
+    },
+    {
+     "pausa": 500
     }
    ],
    "ms": 2800

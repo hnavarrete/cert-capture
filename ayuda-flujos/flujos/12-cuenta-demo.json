@@ -33,6 +33,11 @@
   },
   {
    "texto": "Lo que captures queda solo en este dispositivo: no se envía al servidor.",
+   "acciones": [
+    {
+     "ver": "Modo demo: lo que guardes"
+    }
+   ],
    "foco": "arriba",
    "ms": 3200
   },

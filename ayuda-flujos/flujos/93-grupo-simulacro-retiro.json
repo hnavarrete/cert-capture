@@ -139,6 +139,12 @@
     },
     {
      "ver": "Retiro cerrado"
+    },
+    {
+     "pausa": 900
+    },
+    {
+     "marcar": ".qms-socio:has-text(\"Simulacro: residuo\")"
     }
    ],
    "ms": 3800

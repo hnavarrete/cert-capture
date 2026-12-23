@@ -92,6 +92,12 @@
    "acciones": [
     {
      "clic_aria": "Quitar registro-capacitacion.pdf"
+    },
+    {
+     "pausa": 400
+    },
+    {
+     "ver": "procedimiento-capacitacion.pdf"
     }
    ],
    "ms": 2800
