@@ -4,6 +4,7 @@
 // Campo" del visor. Offline-first: lee de IndexedDB, sirve sin señal.
 import React, { useEffect, useState } from 'react'
 import { db, copiaDelEquipo } from './engine.js'
+import { visibleParaCuenta } from './eudr-react/capture/cert-offline-engine.js'
 import { Icono } from './eudr-react/CertForm.jsx'
 import { estadoRespaldo, IntegridadCadena } from './Respaldo.jsx'
 
@@ -19,6 +20,7 @@ export default function Boveda({ slug, productor, finca, status, onFlush, onClos
   const cargar = async () => {
     const all = await db.cert_responses.toArray()
     const ctx = all.filter(r => {
+      if (!visibleParaCuenta(r, { email, company_id: slug || null })) return false
       const rs = r.client_slug || r.company_id
       if (slug && rs && rs !== slug) return false
       if (productor && r.productor_id && r.productor_id !== productor) return false

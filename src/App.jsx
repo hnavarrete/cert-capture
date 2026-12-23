@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { CertForm, useCertCapture, readFormFromContainer, progresoDe } from './eudr-react/index.js'
 import { Icono } from './eudr-react/CertForm.jsx'
-import { rehidratarVersiones, enContexto } from './eudr-react/capture/cert-offline-engine.js'
+import { rehidratarVersiones, enContexto, visibleParaCuenta } from './eudr-react/capture/cert-offline-engine.js'
 import { buildCertReadyPreviewHtml } from './eudr-react/capture/export-policy.js'
 import { engine, setCaptureSession, db, traerDelServidor, limpiarRespaldadoDelEquipo, clasificarError, versionesSinFincaValida, pasarAFinca } from './engine.js'
 import { RespaldoAviso, IntegridadCadena } from './Respaldo.jsx'
@@ -51,10 +51,11 @@ const CERT_ICON = {
 /* Estado VIGENTE de cada formulario en el contexto elegido: el mismo pliegue de versiones que usa el
    formulario al retomarse (rehidratarVersiones). Antes el tablero y la hoja de ruta tomaban «el
    borrador con más campos», que con guardados parciales podía no ser ninguno de los que se ven. */
-function vigentesPorForm(all, { slug, productor, finca }) {
+function vigentesPorForm(all, { slug, productor, finca, email }) {
   const grupos = {}
   for (const r of all) {
     if (!enContexto(r, { company_id: slug || null, productor_id: productor || null, finca_id: finca || null })) continue
+    if (!visibleParaCuenta(r, { email, company_id: slug || null })) continue
     ;(grupos[r.form_key] = grupos[r.form_key] || []).push(r)
   }
   const m = {}
@@ -340,7 +341,7 @@ function MiPerfilGate({ email, onListo, onOmitir, inicial = null, avisoInicial =
 // Lee los borradores guardados en IndexedDB del contexto actual (finca/productor) y, por cada
 // certificación, hace el rollup de avance con el MISMO progresoDe del formulario (una sola fuente de
 // verdad del cálculo). Offline-first: no consulta al servidor, sirve sin señal.
-function TableroProgreso({ grouped, certKeys, slug, productor, finca, onPick, onClose, conSesion = false }) {
+function TableroProgreso({ grouped, certKeys, slug, productor, finca, email = null, onPick, onClose, conSesion = false }) {
   const [best, setBest] = useState(null)
   const [abierta, setAbierta] = useState(null)
   useEffect(() => {
@@ -350,10 +351,10 @@ function TableroProgreso({ grouped, certKeys, slug, productor, finca, onPick, on
       // con tope de 6 s: sin señal, el tablero se arma con lo del equipo
       try { await Promise.race([traerDelServidor(null), new Promise(r => setTimeout(r, 6000))]) } catch {}
       const all = await db.cert_responses.toArray()
-      if (on) setBest(vigentesPorForm(all, { slug, productor, finca }))
+      if (on) setBest(vigentesPorForm(all, { slug, productor, finca, email }))
     })()
     return () => { on = false }
-  }, [slug, productor, finca])
+  }, [slug, productor, finca, email])
 
   const filas = useMemo(() => (certKeys || []).map(cert => {
     const schemas = grouped[cert] || []
@@ -655,7 +656,7 @@ export default function App() {
   useEffect(() => {
     let on = true
     ;(async () => {
-      const best = vigentesPorForm(await db.cert_responses.toArray(), { slug, productor, finca })
+      const best = vigentesPorForm(await db.cert_responses.toArray(), { slug, productor, finca, email: effEmail })
       const map = {}
       /* 🔴 Los tramos del NÚCLEO compartido (shared_*) son de la certificación COMPARTIDO, no de la norma
          elegida: iterando solo grouped[certSel] nunca tenían estado, la hoja de ruta los mostraba «sin
@@ -896,7 +897,7 @@ export default function App() {
       {tablero ? (
         <TableroProgreso
           grouped={grouped} certKeys={certKeys}
-          slug={slug} productor={productor} finca={finca} conSesion={!!user}
+          slug={slug} productor={productor} finca={finca} email={effEmail} conSesion={!!user}
           onPick={(cert, fk) => { setCertSel(cert); setFormKey(fk); setTablero(false); window.scrollTo(0, 0) }}
           onClose={() => setTablero(false)}
         />

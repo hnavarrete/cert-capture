@@ -1,7 +1,7 @@
 // Motor offline-first de la PWA + transport REAL a Supabase (RPC public.cert_upsert_response).
 // Reusa la capa de captura agnóstica de @vgsdk/eudr-react (engine + antifraude).
 import Dexie from 'dexie'
-import { createCertOfflineEngine } from './eudr-react/capture/cert-offline-engine.js'
+import { createCertOfflineEngine, visibleParaCuenta } from './eudr-react/capture/cert-offline-engine.js'
 import { evaluateRules } from './eudr-react/capture/fraud-rules-engine.js'
 import { buildAntifraudeCtxEUDR } from './eudr-react/useCertCapture.js'
 import { supabase } from './supabase.js'
@@ -187,8 +187,11 @@ async function contexto() {
 export async function traerDelServidor(form_key = null) {
   const c = await contexto()
   if (!c.slug) return { ok: false, motivo: c.motivo }
+  const quien = String(session.email || '').toLowerCase() || null   // se fija antes de pedir (no después)
   const { data, error } = await supabase.rpc('cert_mis_respuestas', { p_client_slug: c.slug, p_form_key: form_key || null })
   if (error) return { ok: false, error: clasificarError(error) }
+  // si mientras tanto cambió la cuenta o la finca, lo traído no se guarda: sería de otra sesión
+  if ((String(session.email || '').toLowerCase() || null) !== quien || session.slug !== c.slug) return { ok: false, motivo: 'cambio_de_cuenta' }
   let nuevas = 0
   for (const r of (Array.isArray(data) ? data : [])) {
     if (!r || !r.local_id) continue
@@ -216,7 +219,7 @@ export async function traerDelServidor(form_key = null) {
       Timestamp_Creacion: r.timestamp_creacion || null, created_at: ts, updated_at: ts,
       audit_hash: r.audit_hash || null, prev_hash: r.prev_hash || null, audit_chain_seq: r.audit_chain_seq ?? null,
       content_hash: r.content_hash || null, sync_status: 'synced', server_id: r.id || null, synced_at: Date.now(),
-      desde_servidor: true, traida_por: String(session.email || '').toLowerCase() || null   // quién la trajo a este equipo
+      desde_servidor: true, traida_por: quien   // quién la trajo a este equipo
     })
     nuevas++
   }
@@ -338,10 +341,7 @@ const enBase64 = blob => new Promise((res, rej) => {
 export async function copiaDelEquipo(email) {
   const correo = String(email || '').toLowerCase()
   // lo traído del servidor ya está respaldado: entra solo en la copia de la cuenta que lo trajo
-  const propia = r => {
-    if (r.desde_servidor) return !!correo && r.traida_por === correo
-    const a = String(r.Email_Usuario || '').toLowerCase(); return !a || a === 'demo@vg.local' || (!!correo && a === correo)
-  }
+  const propia = r => visibleParaCuenta(r, { email: correo, company_id: null })   // sin finca: solo lo propio
   const filas = (await db.cert_responses.toArray()).filter(propia)
   const locales = filas.map(r => r.local_id).filter(Boolean)
   const ids = locales.length ? await db.cert_photos.where('local_id').anyOf(locales).primaryKeys() : []

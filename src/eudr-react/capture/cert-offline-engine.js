@@ -294,11 +294,9 @@ export function createCertOfflineEngine({ db, transport, getCompanyId = () => nu
     const c = { ...ctx, company_id: ctx.company_id !== undefined ? ctx.company_id : getCompanyId() }
     // 23-dic-2026: una versión SIN finca de otra cuenta (teléfono compartido) no se le muestra a esta cuenta;
     // con finca, decide el contexto (quien tiene acceso a esa finca ve las respuestas de su equipo)
-    const yo = String((getUser && getUser()?.email) || '').toLowerCase()
-    const ajenaSinFinca = r => !(r.company_id || r.client_slug) && !!r.Email_Usuario
-      && !['demo@vg.local', yo].includes(String(r.Email_Usuario).toLowerCase())
+    const email = (getUser && getUser()?.email) || null
     const rows = (await db.table(STORE).where('form_key').equals(form_key).toArray())
-      .filter(r => enContexto(r, c) && !ajenaSinFinca(r))
+      .filter(r => enContexto(r, c) && visibleParaCuenta(r, { email, company_id: c.company_id }))
     if (!rows.length) return null
     const ids = [...new Set(rows.flatMap(r => (r.fotos || []).map(f => f.photo_id)).filter(Boolean))]
     const fotosPorId = {}
@@ -343,6 +341,20 @@ export function createCertOfflineEngine({ db, transport, getCompanyId = () => nu
  * ¿El registro pertenece al contexto elegido? Mismo criterio laxo del tablero de progreso: un dato
  * que el registro no trae (sin finca, sin productor) no lo excluye.
  */
+/* 23-dic-2026 · Teléfono compartido: la base local es una sola para todas las cuentas que entran en el equipo
+   (separarla por cuenta es el arreglo de fondo, pendiente). Mientras tanto, TODO lo que lee esa base pasa por aquí:
+   - lo propio (autor = esta cuenta, la demostración, o sin autor; lo traído del servidor, si lo trajo esta cuenta) se ve;
+   - lo de OTRA cuenta solo se ve con una finca elegida y si la fila es de esa misma finca (el equipo de una finca
+     comparte sus respuestas); sin finca elegida, nunca. */
+export function visibleParaCuenta(r, { email, company_id } = {}) {
+  const yo = String(email || '').toLowerCase()
+  const autor = String(r.Email_Usuario || '').toLowerCase()
+  const propia = r.desde_servidor ? (!!yo && r.traida_por === yo) : (!autor || autor === 'demo@vg.local' || (!!yo && autor === yo))
+  if (propia) return true
+  const rs = r.client_slug || r.company_id
+  return !!company_id && !!rs && rs === company_id
+}
+
 export function enContexto(r, { company_id, productor_id, finca_id } = {}) {
   const rs = r.client_slug || r.company_id
   if (company_id && rs && rs !== company_id) return false
