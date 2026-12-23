@@ -49,7 +49,9 @@ export default defineConfig({
         clientsClaim: true,
         skipWaiting: true
       },
-      includeAssets: ['CNAME'],
+      // 23-dic-2026: CNAME fuera del precache. GitHub Pages responde 404 en /CNAME, la instalación del SW fallaba
+      // entera y la app NUNCA abría sin señal en cert.visiongeografica.com (medido con control: con /CNAME en 200,
+      // sí abre). El archivo sigue copiándose a docs/ desde public/ para el dominio de Pages.
       manifest: {
         name: 'VG · Certificaciones',
         short_name: 'Certificaciones',
