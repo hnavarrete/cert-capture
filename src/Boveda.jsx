@@ -48,7 +48,7 @@ export default function Boveda({ slug, productor, finca, status, onFlush, onClos
   const descargarCopia = async () => {
     setCopia('armando')
     try {
-      const c = await copiaDelEquipo()
+      const c = await copiaDelEquipo(email)
       const url = URL.createObjectURL(c.blob)
       const a = document.createElement('a')
       a.href = url

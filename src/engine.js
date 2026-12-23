@@ -67,7 +67,11 @@ async function transport({ rows, photos }) {
   if (!authSession) return { ok: false, skip: true, reason: 'sin sesión', error: { tipo: 'sin_sesion', mensaje: 'sin sesión' } }
   const serverIds = {}
   for (const row of rows) {
-    const clientSlug = row.client_slug || row.company_id || session.slug || null
+    /* 23-dic-2026 (revisión de seguridad): la finca de la sesión solo se le pone a una fila de la misma cuenta.
+       Una fila sin finca de otra persona (teléfono compartido) no se sube a la finca de quien entró después. */
+    const autor = String(row.Email_Usuario || '').toLowerCase()
+    const deEstaCuenta = !!session.email && autor === String(session.email).toLowerCase()
+    const clientSlug = row.client_slug || row.company_id || (deEstaCuenta ? session.slug : null) || null
     // sin finca no hay a dónde respaldar: ni el bucket ni la RPC lo aceptan. Se dice, no se intenta.
     if (!clientSlug) return { ok: false, error: { tipo: 'sin_finca', mensaje: 'sin client_slug' } }
     // 1) Subir las EVIDENCIAS/fotos al bucket privado de Supabase Storage (cert-evidencias).
@@ -328,9 +332,15 @@ const enBase64 = blob => new Promise((res, rej) => {
  * señal: es la salida cuando el servidor no recibe. Se arma por partes para no juntar todas las fotos en un texto.
  * @returns {Promise<{ blob: Blob, versiones: number, evidencias: number, ilegibles: number }>}
  */
-export async function copiaDelEquipo() {
-  const filas = await db.cert_responses.toArray()
-  const ids = await db.cert_photos.toCollection().primaryKeys()
+/* 23-dic-2026 (revisión de seguridad): la copia lleva solo lo de la cuenta que la pide, más lo de la demostración y
+   lo que no tiene autor. En un teléfono compartido, la copia de una cuenta no se lleva las capturas de otra.
+   Sin cuenta (o en la demostración), solo lo de la demostración y lo que no tiene autor. */
+export async function copiaDelEquipo(email) {
+  const correo = String(email || '').toLowerCase()
+  const propia = r => { const a = String(r.Email_Usuario || '').toLowerCase(); return !a || a === 'demo@vg.local' || (!!correo && a === correo) }
+  const filas = (await db.cert_responses.toArray()).filter(propia)
+  const locales = filas.map(r => r.local_id).filter(Boolean)
+  const ids = locales.length ? await db.cert_photos.where('local_id').anyOf(locales).primaryKeys() : []
   let evidencias = 0, ilegibles = 0
   const partes = ['{"formato":"vg-cert-copia/1","creada":' + JSON.stringify(new Date().toISOString())
     + ',"versiones":' + JSON.stringify(filas) + ',"evidencias":[']

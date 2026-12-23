@@ -36,6 +36,12 @@ def sin_finca(pw):
         captura(p, 'h-cuenta-sin-finca.png')
         caso('(h1) cuenta sin finca: se dice y no se intenta', nivel == 'warn' and apagado and not s.payloads and not s.subidas,
              f'barra «{txt}» · campo apagado={apagado} · intentos={len(s.payloads) + len(s.subidas)}')
+        # 23-dic-2026: una captura de OTRA cuenta en el mismo teléfono no sale en la copia de esta cuenta
+        p.evaluate("""() => new Promise((ok, mal) => { const q = indexedDB.open('vg-cert-capture'); q.onerror = mal;
+            q.onsuccess = () => { const t = q.result.transaction('cert_responses', 'readwrite');
+              t.objectStore('cert_responses').add({ local_id: 'ajena-1', form_key: 'x', sync_status: 'pending', created_at: new Date().toISOString(),
+                Email_Usuario: 'otra.persona@ejemplo.test', data: {} });
+              t.oncomplete = () => ok(); t.onerror = mal } })""")
         p.get_by_role('button', name='Mi bóveda').first.click()
         with p.expect_download() as d:
             p.get_by_role('button', name='Descargar copia de este equipo').click()
@@ -44,6 +50,8 @@ def sin_finca(pw):
         igual = len(c['evidencias']) == 1 and base64.b64decode(c['evidencias'][0]['archivo'].split(',', 1)[1]) == original
         p.wait_for_timeout(300)
         p.screenshot(path=R.os.path.join(R.CAPTURAS, 'h-boveda-copia.png'))
+        ajenas = [v for v in c['versiones'] if v.get('Email_Usuario') == 'otra.persona@ejemplo.test']
+        caso('(h2b) la copia no se lleva lo de otra cuenta del mismo teléfono', not ajenas, f'ajenas en la copia={len(ajenas)}')
         caso('(h2) copia del equipo completa', len(c['versiones']) == 1 and igual and 'sec_3.fv_smart_03_02.estado' in c['versiones'][0]['data'],
              f'{d.value.suggested_filename} · versiones={len(c["versiones"])} · evidencia idéntica byte a byte={igual}')
         s.fincas = [FINCA]
