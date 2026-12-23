@@ -292,8 +292,13 @@ export function createCertOfflineEngine({ db, transport, getCompanyId = () => nu
     if (!form_key) return null
     // sin company_id explícito, el de la sesión actual (la finca elegida), como al guardar
     const c = { ...ctx, company_id: ctx.company_id !== undefined ? ctx.company_id : getCompanyId() }
+    // 23-dic-2026: una versión SIN finca de otra cuenta (teléfono compartido) no se le muestra a esta cuenta;
+    // con finca, decide el contexto (quien tiene acceso a esa finca ve las respuestas de su equipo)
+    const yo = String((getUser && getUser()?.email) || '').toLowerCase()
+    const ajenaSinFinca = r => !(r.company_id || r.client_slug) && !!r.Email_Usuario
+      && !['demo@vg.local', yo].includes(String(r.Email_Usuario).toLowerCase())
     const rows = (await db.table(STORE).where('form_key').equals(form_key).toArray())
-      .filter(r => enContexto(r, c))
+      .filter(r => enContexto(r, c) && !ajenaSinFinca(r))
     if (!rows.length) return null
     const ids = [...new Set(rows.flatMap(r => (r.fotos || []).map(f => f.photo_id)).filter(Boolean))]
     const fotosPorId = {}

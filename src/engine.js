@@ -216,7 +216,7 @@ export async function traerDelServidor(form_key = null) {
       Timestamp_Creacion: r.timestamp_creacion || null, created_at: ts, updated_at: ts,
       audit_hash: r.audit_hash || null, prev_hash: r.prev_hash || null, audit_chain_seq: r.audit_chain_seq ?? null,
       content_hash: r.content_hash || null, sync_status: 'synced', server_id: r.id || null, synced_at: Date.now(),
-      desde_servidor: true
+      desde_servidor: true, traida_por: String(session.email || '').toLowerCase() || null   // quién la trajo a este equipo
     })
     nuevas++
   }
@@ -337,7 +337,11 @@ const enBase64 = blob => new Promise((res, rej) => {
    Sin cuenta (o en la demostración), solo lo de la demostración y lo que no tiene autor. */
 export async function copiaDelEquipo(email) {
   const correo = String(email || '').toLowerCase()
-  const propia = r => { const a = String(r.Email_Usuario || '').toLowerCase(); return !a || a === 'demo@vg.local' || (!!correo && a === correo) }
+  // lo traído del servidor ya está respaldado: entra solo en la copia de la cuenta que lo trajo
+  const propia = r => {
+    if (r.desde_servidor) return !!correo && r.traida_por === correo
+    const a = String(r.Email_Usuario || '').toLowerCase(); return !a || a === 'demo@vg.local' || (!!correo && a === correo)
+  }
   const filas = (await db.cert_responses.toArray()).filter(propia)
   const locales = filas.map(r => r.local_id).filter(Boolean)
   const ids = locales.length ? await db.cert_photos.where('local_id').anyOf(locales).primaryKeys() : []
