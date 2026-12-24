@@ -31,7 +31,19 @@ def valor(clave):
     raise SystemExit(f'no está {clave} en la bóveda')
 
 
+def negarse_si_fallo(salida):
+    """Kit 892c3fd (#14, 23-dic): si una grabación dio «FALLÓ», el kit deja <salida>/_fallos.json y no toca ayuda.json.
+    Publicar igual sacaría los videos viejos de esos flujos (y los .mp4 que sí se grabaron, con el ?v= viejo).
+    Se regraban los que fallaron y la marca desaparece sola."""
+    marca = os.path.join(salida, '_fallos.json')
+    if os.path.exists(marca):
+        try: fallados = json.load(open(marca, encoding='utf-8'))
+        except Exception: fallados = '(no se pudo leer la marca)'
+        sys.exit('NO SE PUBLICA: hay grabaciones que fallaron. Regrabarlas primero: ' + json.dumps(fallados, ensure_ascii=False)[:600])
+
+
 def main():
+    negarse_si_fallo(SALIDA_KIT)
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')   # wrangler imprime emojis; la consola cp1252 tumbaba el guion
     indice = json.load(open(os.path.join(SALIDA_KIT, 'ayuda.json'), encoding='utf-8'))
     tmp = tempfile.mkdtemp(prefix='cert-videos-')
