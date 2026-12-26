@@ -538,8 +538,4 @@ button.link.demo-link:hover { color: var(--blue-dk); }
   button.link { min-width: var(--vg-tactil-campo, 56px); flex-shrink: 0; justify-content: center }
   .ayuda-enlace { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--vg-tactil-campo, 56px) }
   a[href="ayuda/"] { display: inline-flex; align-items: center; min-height: var(--vg-tactil-campo, 56px) }
-  /* El login común (@vgsdk/auth-ui) trae su letra en estilos de línea (11,5 a 13,5 px): solo !important la alcanza.
-     Pedido a #11 que lo suba en el paquete; cuando llegue, esto sobra. */
-  .entrada-vg p, .entrada-vg label, .entrada-vg footer, .entrada-vg small,
-  .entrada-vg [style*="font-size: 11"], .entrada-vg [style*="font-size: 12"], .entrada-vg [style*="font-size: 13"] { font-size: 14px !important }
 }
