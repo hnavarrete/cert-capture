@@ -16,7 +16,7 @@ import base64, json, os, re, subprocess, sys, time, urllib.request
 from playwright.sync_api import sync_playwright
 
 AQUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PUERTO = 4179
+PUERTO = 4791   # el 4179 lo usan las vistas previas de otras sesiones (Campo Digital, 26-dic): con --strictPort la prueba caía en su app
 APP = f'http://localhost:{PUERTO}/'
 SUPA = 'https://fcahhxxzhsfdqqhhdrcl.supabase.co'
 CLAVE_SESION = 'sb-fcahhxxzhsfdqqhhdrcl-auth-token'
