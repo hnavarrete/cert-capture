@@ -136,7 +136,7 @@ export default function CortesAnuales({ slug, conSesion = false, demo = false, p
               ) : (
                 <p className="muted">Tu rol puede ver y descargar los cortes; tomarlos le corresponde a quien guarda las capturas.</p>
               )}
-              <p className="muted" style={{ fontSize: 13 }}>
+              <p className="muted" style={{ fontSize: 14 }}>
                 Solo se cortan años que ya terminaron. El corte de {ANIO_HOY} se podrá tomar desde el 1 de enero de {ANIO_HOY + 1}.
                 Tomarlo otra vez no cambia nada: se respeta la primera foto.
               </p>
@@ -151,7 +151,7 @@ export default function CortesAnuales({ slug, conSesion = false, demo = false, p
                       <div className="cortes-anio-head">
                         <div>
                           <h4>Corte de {a}</h4>
-                          <div className="muted" style={{ fontSize: 13 }}>
+                          <div className="muted" style={{ fontSize: 14 }}>
                             {lista.length} {lista.length === 1 ? 'finca' : 'fincas'} · foto al {FECHA(lista[0].fecha_corte)} · se conserva hasta el {FECHA(lista[0].conservar_hasta)}
                           </div>
                         </div>
@@ -165,7 +165,7 @@ export default function CortesAnuales({ slug, conSesion = false, demo = false, p
                           <div key={c.id} className="bov-row">
                             <div style={{ flex: 1, minWidth: 0 }}>
                               <div className="bov-form">{c.finca_id}</div>
-                              <div className="muted" style={{ fontSize: 12 }}>
+                              <div className="muted" style={{ fontSize: 14 }}>
                                 {c.n_respuestas} {c.n_respuestas === 1 ? 'respuesta' : 'respuestas'} · {c.n_evidencias} {c.n_evidencias === 1 ? 'evidencia' : 'evidencias'}{c.geom ? ' · con polígono' : ' · sin polígono'}
                               </div>
                             </div>

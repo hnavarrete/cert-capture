@@ -53,7 +53,7 @@ export default function RoadmapCert({ cert, ruta, forms, estadoPorForm, onPick }
       <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '16px 18px', borderBottom: '1px solid var(--line)' }}>
         <Ring pct={pctGlobal} />
         <div>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.8px', textTransform: 'uppercase', color: 'var(--blue)' }}>Hoja de ruta · antes de empezar</div>
+          <div style={{ fontSize: 14, fontWeight: 700, letterSpacing: '.8px', textTransform: 'uppercase', color: 'var(--blue)' }}>Hoja de ruta · antes de empezar</div>
           <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--navy)' }}>{cert}</div>
           <div className="muted" style={{ margin: 0 }}>{ruta.pilares.length} pilares · {ruta.nTramos} tramos · {ruta.totalPreguntas} preguntas · ~{fmtMin(ruta.totalMin)}</div>
         </div>
@@ -61,7 +61,7 @@ export default function RoadmapCert({ cert, ruta, forms, estadoPorForm, onPick }
 
       <div style={{ margin: '14px 18px', padding: '12px 14px', background: 'var(--ok-bg)', borderRadius: 12, display: 'flex', gap: 10 }}>
         <span style={{ width: 8, borderRadius: 4, background: 'var(--ok)', flexShrink: 0 }} />
-        <div style={{ fontSize: 13, color: 'var(--ok-ink)', lineHeight: 1.5 }}>
+        <div style={{ fontSize: 14, color: 'var(--ok-ink)', lineHeight: 1.5 }}>
           {coreHecho.length
             ? <><strong>Ventaja inicial:</strong> ya capturaste {coreHecho.length} {coreHecho.length === 1 ? 'tramo' : 'tramos'} del núcleo compartido — cuentan aquí sin volver a llenarlos.</>
             : <><strong>Captura una vez, certifica muchas veces.</strong> El núcleo compartido se llena una sola vez y alimenta hasta {alimentaMax} certificaciones.</>}
@@ -81,14 +81,14 @@ export default function RoadmapCert({ cert, ruta, forms, estadoPorForm, onPick }
               return (
                 <button key={t.form_key} onClick={() => onPick(t.form_key)} style={{ width: '100%', textAlign: 'left', background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 11, padding: '10px 12px', margin: '0 0 8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 10 }}>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ink)' }}>{t.titulo}</div>
-                    <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>
+                    <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--ink)' }}>{t.titulo}</div>
+                    <div style={{ fontSize: 14, color: 'var(--muted)', marginTop: 2 }}>
                       ~{fmtMin(t.min)} · {t.nPreguntas} preguntas
                       {t.esCore ? <span style={{ color: 'var(--blue)', fontWeight: 600 }}> · núcleo{t.alimenta?.length ? ` → ${t.alimenta.length} certs` : ''}</span> : null}
                     </div>
                     {s.pct > 0 && s.pct < 100 ? <div style={{ height: 4, borderRadius: 2, background: 'var(--line)', marginTop: 6, overflow: 'hidden' }}><div style={{ width: `${s.pct}%`, height: '100%', background: 'var(--forest)' }} /></div> : null}
                   </div>
-                  <span style={{ fontSize: 11, color: s.col, fontWeight: 600, whiteSpace: 'nowrap' }}>{s.txt}</span>
+                  <span style={{ fontSize: 14, color: s.col, fontWeight: 600, whiteSpace: 'nowrap' }}>{s.txt}</span>
                 </button>
               )
             })}
@@ -113,7 +113,7 @@ export default function RoadmapCert({ cert, ruta, forms, estadoPorForm, onPick }
 function Metric({ label, value }) {
   return (
     <div style={{ background: 'var(--bg)', borderRadius: 11, padding: '10px 12px' }}>
-      <div style={{ fontSize: 12, color: 'var(--muted)' }}>{label}</div>
+      <div style={{ fontSize: 14, color: 'var(--muted)' }}>{label}</div>
       <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--navy)', marginTop: 2 }}>{value}</div>
     </div>
   )
@@ -127,7 +127,7 @@ function Ring({ pct }) {
         <circle cx="18" cy="18" r={r} fill="none" stroke="var(--line)" strokeWidth="3" />
         <circle cx="18" cy="18" r={r} fill="none" stroke="var(--forest)" strokeWidth="3" strokeDasharray={c} strokeDashoffset={off} strokeLinecap="round" />
       </svg>
-      <span style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, color: 'var(--navy)' }}>{pct || 0}%</span>
+      <span style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 700, color: 'var(--navy)' }}>{pct || 0}%</span>
     </div>
   )
 }

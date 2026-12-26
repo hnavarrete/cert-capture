@@ -119,7 +119,7 @@ export default function Boveda({ slug, productor, finca, status, onFlush, onClos
                 <button type="button" className="respaldo-btn sec" onClick={descargarCopia} disabled={copia === 'armando'}>
                   <Icono n="download" /> {copia === 'armando' ? 'Armando la copia…' : 'Descargar copia de este equipo'}
                 </button>
-                <p className="muted" style={{ margin: '6px 0 0', fontSize: 12 }} role="status">
+                <p className="muted" style={{ margin: '6px 0 0', fontSize: 14 }} role="status">
                   {copia && copia !== 'armando' ? copia : 'Un archivo con todo lo guardado aquí, evidencias incluidas. Funciona sin cuenta y sin señal.'}
                 </p>
               </div>
@@ -130,7 +130,7 @@ export default function Boveda({ slug, productor, finca, status, onFlush, onClos
                     <div key={r.id || i} className="bov-row">
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div className="bov-form">{r.form_key}</div>
-                        <div className="muted" style={{ fontSize: 12 }}>{FECHA(r.ts)}</div>
+                        <div className="muted" style={{ fontSize: 14 }}>{FECHA(r.ts)}</div>
                       </div>
                       <Badge estado={r.estado} remota={r.remota} />
                     </div>
@@ -161,7 +161,7 @@ function Metric({ label, value, color }) {
   return (
     <div style={{ background: 'var(--bg)', borderRadius: 11, padding: '10px 12px', textAlign: 'center' }}>
       <div style={{ fontSize: 22, fontWeight: 800, color }}>{value}</div>
-      <div className="muted" style={{ margin: 0, fontSize: 12 }}>{label}</div>
+      <div className="muted" style={{ margin: 0, fontSize: 14 }}>{label}</div>
     </div>
   )
 }

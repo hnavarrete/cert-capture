@@ -132,7 +132,7 @@ const PieVG = () => <div className="foot-vg">VG Certificaciones™ · Visión Ge
 
 function Login({ onDemo, onAvisoC1 }) {
   return (
-    <div style={{ width: '100%', maxWidth: 420, margin: '0 auto' }}>
+    <div className="entrada-vg" style={{ width: '100%', maxWidth: 420, margin: '0 auto' }}>
       <VGLogin
         branding={{ tenantName: 'VG Certificaciones™' }}
         onGoogle={async () => {
