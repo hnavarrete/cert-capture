@@ -509,3 +509,6 @@ button.link.demo-link:hover { color: var(--blue-dk); }
 .cortes-anio-head h4 { margin: 0; }
 .cortes-botones { display: flex; flex-wrap: wrap; gap: 6px 14px; }
 .cortes-huella { font-size: 12px; color: var(--muted); background: var(--surface-alt); padding: 2px 6px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+
+/* 25-dic: el pie con la versión también en la pantalla de entrada (R-FECHA-VERSIÓN) */
+.pie-entrada { max-width: 420px; margin: 18px auto 0; text-align: center; }

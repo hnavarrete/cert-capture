@@ -127,11 +127,14 @@ function SyncBadge({ status }) {
 // Mismas vías que todo el ecosistema (Google, Microsoft de trabajo y código al correo, más contraseña),
 // branding por tenant, marca VG siempre. cert SOLO inyecta sus handlers Supabase
 // (desacoplado). El modo demo se conserva debajo (gancho de exploración sin sesión).
+// R-LINEA-VISUAL / R-FECHA-VERSIÓN: el mismo pie en la pantalla de entrada y dentro de la app (25-dic: la entrada no lo tenía).
+const PieVG = () => <div className="foot-vg">VG Certificaciones™ · Visión Geográfica™ · Versión {VG_VERSION}{VG_BUILD ? ' · ' + VG_BUILD : ''} · <a href="https://www.visiongeografica.com/privacidad/" target="_blank" rel="noopener">Política de privacidad</a></div>
+
 function Login({ onDemo, onAvisoC1 }) {
   return (
     <div style={{ width: '100%', maxWidth: 420, margin: '0 auto' }}>
       <VGLogin
-        branding={{ tenantName: 'VG · Certificaciones' }}
+        branding={{ tenantName: 'VG Certificaciones™' }}
         onGoogle={async () => {
           const { error } = await supabase.auth.signInWithOAuth({
             provider: 'google',
@@ -745,7 +748,7 @@ export default function App() {
       <button type="button" className="google" onClick={() => window.location.reload()}>Reintentar</button>
     </div></div>
   )
-  if (!user && !demo) return <div className="wrap"><Login onDemo={() => setDemo(true)} onAvisoC1={setAvisoC1} /></div>
+  if (!user && !demo) return <div className="wrap"><Login onDemo={() => setDemo(true)} onAvisoC1={setAvisoC1} /><footer className="pie-entrada"><PieVG /></footer></div>
   // No pudimos LEER los permisos (error/timeout de my_products) ≠ "no tiene acceso". NO mandamos a pedir
   // acceso por WhatsApp a quien SÍ tiene el grant (bug #06): ofrecemos reintentar.
   if (user && accesoEudr === 'error') return (
@@ -891,7 +894,7 @@ export default function App() {
 
       <footer className="foot muted">
         {SCHEMAS.length} formularios · {bundle.totales?.n_control_points || '—'} puntos de control · datos sellados con cadena de integridad.
-        <div className="foot-vg">VG Certificaciones™ · Visión Geográfica™ · Versión {VG_VERSION}{VG_BUILD ? ' · ' + VG_BUILD : ''} · <a href="https://www.visiongeografica.com/privacidad/" target="_blank" rel="noopener">Política de privacidad</a></div>
+        <PieVG />
       </footer>
 
       {tablero ? (
