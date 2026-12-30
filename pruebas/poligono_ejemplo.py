@@ -47,9 +47,9 @@ def m1(pw):
         nav.close()
 
 
-def m2(pw):
+def m2(pw, demo=False):
     s = Servidor()
-    nav, p = abrir(pw, s)
+    nav, p = abrir(pw, s, demo=demo)   # con ?demo=1 y sesión, manda la cuenta
     try:
         p.locator('header.topbar').wait_for(timeout=15000)
         frase = p.get_by_text(FRASE).count()
@@ -59,7 +59,7 @@ def m2(pw):
         p.get_by_role('button', name='Guardar (offline)').click()
         esperar_barra(p, '1 respaldada')
         d = json.dumps(s.payloads[-1])
-        caso('(m2) cuenta real: sin ejemplo y se guarda igual', not frase and not botones and not valor(c) and '-79.455' not in d,
+        caso(f'(m2) cuenta real{" por ?demo=1" if demo else ""}: sin ejemplo y se guarda igual', not frase and not botones and not valor(c) and '-79.455' not in d,
              f'botones={botones} · «{texto}» · respaldos={len(s.payloads)}')
     finally:
         nav.close()
@@ -84,7 +84,7 @@ def m3(pw):
         c.screenshot(path=rs.os.path.join(rs.CAPTURAS, 'm3-ejemplo-viejo.png'))
         c.get_by_role('button', name='Quitar el polígono de ejemplo').click()
         p.wait_for_timeout(300)
-        limpio = valor(c) == ''
+        limpio = valor(c) == '' and c.locator('input[type=hidden]').nth(1).input_value() == ''
         p.get_by_role('button', name='Guardar (offline)').click()
         p.wait_for_timeout(2500)
         caso('(m3) ejemplo guardado antes: se señala y se quita', antes and limpio and s.payloads and '-79.455' not in json.dumps(s.payloads[-1]),
@@ -104,11 +104,11 @@ def main():
             except Exception:
                 time.sleep(0.5)
         with sync_playwright() as pw:
-            for prueba in (m1, m2, m3):
+            for prueba in (m1, m2, lambda x: m2(x, demo=True), m3):
                 try:
                     prueba(pw)
                 except Exception as e:
-                    caso(prueba.__name__, False, f'excepción: {str(e)[:400]}')
+                    caso(getattr(prueba, '__name__', 'prueba'), False, f'excepción: {str(e)[:400]}')
     finally:
         subprocess.run(f'taskkill /T /F /PID {preview.pid}', shell=True, capture_output=True)
     fallas = [r for r in rs.RESULTADOS if not r[1]]

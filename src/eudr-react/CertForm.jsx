@@ -121,7 +121,7 @@ function visible(showIf, data) {
 // (MapView + editor de geometría, vía el bridge SSO de #07/#11) y devuelve el geoshape. El polígono se
 // REUSA del visor (no se recaptura, no hay otro mapa embebido ni cache de tiles propio). El host puede
 // devolver un GeoJSON/geoshape directo o { geoshape, origen }. Se guarda el geoshape + poligono_origen.
-function CampoPoligono({ campo, dataField, valor, valorOrigen, onConnectPolygon }) {
+function CampoPoligono({ campo, dataField, valor, valorOrigen, onConnectPolygon, readonly = false }) {
   const [geo, setGeo] = useState(valor ? (typeof valor === 'string' ? valor : JSON.stringify(valor)) : '')
   const [origen, setOrigen] = useState(valorOrigen || '')
   const [busy, setBusy] = useState(false)
@@ -146,7 +146,7 @@ function CampoPoligono({ campo, dataField, valor, valorOrigen, onConnectPolygon 
         <button type="button" onClick={conectar} disabled={busy}>
           <Icono n="map" />{busy ? 'Abriendo el mapa…' : (geo ? 'Polígono listo · cambiar' : 'Conectar polígono del visor')}
         </button>
-      ) : sobra ? (
+      ) : sobra && !readonly ? (
         <button type="button" onClick={() => { setGeo(''); setOrigen('') }}>
           <Icono n="delete" />Quitar el polígono de ejemplo
         </button>
@@ -154,7 +154,7 @@ function CampoPoligono({ campo, dataField, valor, valorOrigen, onConnectPolygon 
       <input type="hidden" data-field={dataField} id={dataField} value={geo} readOnly />
       <input type="hidden" data-field={`${dataField}__origen`} value={origen} readOnly />
       {sobra
-        ? <small role="alert"><Icono n="warning" /> Este polígono es de ejemplo, no es el de tu finca. Quítalo y guarda de nuevo el formulario.</small>
+        ? <small role="alert"><Icono n="warning" /> Este polígono es de ejemplo, no es el de tu finca.{readonly ? '' : ' Quítalo y guarda de nuevo el formulario.'}</small>
         : ejemplo
           ? <small className="vg-poly-ok"><Icono n="check_circle" /> Polígono de ejemplo conectado.</small>
           : geo
@@ -306,7 +306,7 @@ function FotoEvidencia({ fieldKey: fk, label, addFoto, delFoto, compacto, modo =
   )
 }
 
-function Campo({ seccionKey, campo, valor, valores = {}, addFoto, delFoto, onConnectPolygon, ev = {} }) {
+function Campo({ seccionKey, campo, valor, valores = {}, addFoto, delFoto, onConnectPolygon, readonly = false, ev = {} }) {
   const dataField = fieldKey(seccionKey, campo.key)
   const tipo = campo.tipo || 'text'
   const common = { 'data-field': dataField, id: dataField, defaultValue: valor ?? '' }
@@ -362,7 +362,7 @@ function Campo({ seccionKey, campo, valor, valores = {}, addFoto, delFoto, onCon
   }
 
   if (tipo === 'gps_polygon') {
-    return <CampoPoligono campo={campo} dataField={dataField} valor={valor} valorOrigen={valores[dataField + '__origen']} onConnectPolygon={onConnectPolygon} />
+    return <CampoPoligono campo={campo} dataField={dataField} valor={valor} valorOrigen={valores[dataField + '__origen']} onConnectPolygon={onConnectPolygon} readonly={readonly} />
   }
 
   /* 🔴 DOCUMENT — 55 campos en 24 formularios (14-sep-2026). Sin esta rama caían al <input> de
@@ -696,7 +696,7 @@ function CertFormCuerpo({ schema, engine, value = {}, base = null, onSave, onSav
                     visible(campo.show_if, liveData) ? (
                       <Campo key={campo.key} seccionKey={sec.key} campo={campo}
                         valor={value[fieldKey(sec.key, campo.key)]} valores={value}
-                        addFoto={addFoto} delFoto={delFoto} onConnectPolygon={onConnectPolygon} ev={ev} />
+                        addFoto={addFoto} delFoto={delFoto} onConnectPolygon={onConnectPolygon} readonly={readonly} ev={ev} />
                     ) : null
                   ))}
                 </>

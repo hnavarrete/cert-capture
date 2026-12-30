@@ -327,7 +327,7 @@
    "actor": "productor",
    "orden": 38,
    "titulo": "Conectar el polígono de la finca",
-   "resumen": "El polígono del predio se toma del visor: no hace falta volver a caminar el lindero.",
+   "resumen": "Cómo se conecta el polígono del predio en un formulario, con un polígono de ejemplo.",
    "pasos": [
     "Abre la sección «Geometría del predio».",
     "Elige el tipo: polígono, obligatorio si el predio supera 4 ha.",
@@ -336,7 +336,7 @@
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
    "segundos": 29,
-   "nota": "En la demostración se usa un polígono de ejemplo. Dentro de VG Suite, el botón abre el mapa del visor con el polígono real de la finca.",
+   "nota": "Por ahora, solo en la demostración y con un polígono de ejemplo. Con una cuenta real todavía no se puede traer el polígono desde el visor: el formulario se guarda sin él.",
    "video": "https://cert-videos.visiongeografica.com/productor-poligono.mp4?v=202612231803",
    "portada": "https://cert-videos.visiongeografica.com/productor-poligono.jpg?v=202612231803",
    "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-poligono-redes.mp4?v=202612231803"
@@ -770,7 +770,7 @@
     "Abre «Mi grupo» y toca la pestaña «Evidencias IFA».",
     "Cada finca muestra su última respuesta: cuántos puntos cumplen, no cumplen o no aplican, y sus documentos.",
     "Toca «Ver punto por punto».",
-    "Filtre «No cumple» para ver solo lo que hay que corregir.",
+    "Filtra «No cumple» para ver solo lo que hay que corregir.",
     "Con «Con documento», abre cada evidencia que se subió."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
