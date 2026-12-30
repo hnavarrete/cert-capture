@@ -10,6 +10,7 @@
 
 import React, { useRef, useState, useCallback, useEffect, useMemo } from 'react'
 import { tipoReal, TIPOS_ADMITIDOS } from './capture/archivo-evidencia.js'
+import { esPoligonoEjemplo } from './poligono-ejemplo.js'
 
 const TIPOS_TEXTO = new Set(['text', 'email', 'tel', 'number', 'decimal', 'date'])
 
@@ -136,17 +137,31 @@ function CampoPoligono({ campo, dataField, valor, valorOrigen, onConnectPolygon 
       }
     } finally { setBusy(false) }
   }
+  const ejemplo = esPoligonoEjemplo(geo)
+  const sobra = ejemplo && !onConnectPolygon   // quedó guardado antes de la v46 en una cuenta real
   return (
     <div className="vg-field vg-poly">
       <label>{campo.label}{campo.required ? ' *' : ''}</label>
-      <button type="button" onClick={conectar} disabled={busy}>
-        <Icono n="map" />{busy ? 'Abriendo el mapa…' : (geo ? 'Polígono listo · cambiar' : 'Conectar polígono del visor')}
-      </button>
+      {onConnectPolygon ? (
+        <button type="button" onClick={conectar} disabled={busy}>
+          <Icono n="map" />{busy ? 'Abriendo el mapa…' : (geo ? 'Polígono listo · cambiar' : 'Conectar polígono del visor')}
+        </button>
+      ) : sobra ? (
+        <button type="button" onClick={() => { setGeo(''); setOrigen('') }}>
+          <Icono n="delete" />Quitar el polígono de ejemplo
+        </button>
+      ) : null}
       <input type="hidden" data-field={dataField} id={dataField} value={geo} readOnly />
       <input type="hidden" data-field={`${dataField}__origen`} value={origen} readOnly />
-      {geo
-        ? <small className="vg-poly-ok"><Icono n="check_circle" /> Polígono {origen === 'capturado_aqui' ? 'dibujado en campo' : 'conectado del visor'}.</small>
-        : <small>Si la finca ya está digitalizada en el visor, se reutiliza el polígono (no se recaptura).</small>}
+      {sobra
+        ? <small role="alert"><Icono n="warning" /> Este polígono es de ejemplo, no es el de tu finca. Quítalo y guarda de nuevo el formulario.</small>
+        : ejemplo
+          ? <small className="vg-poly-ok"><Icono n="check_circle" /> Polígono de ejemplo conectado.</small>
+          : geo
+            ? <small className="vg-poly-ok"><Icono n="check_circle" /> Polígono {origen === 'capturado_aqui' ? 'dibujado en campo' : 'conectado del visor'}.</small>
+            : onConnectPolygon
+              ? <small>Si la finca ya está digitalizada en el visor, se reutiliza el polígono (no se recaptura).</small>
+              : <small>Todavía no se puede traer el polígono del visor desde aquí. Completa lo demás: el formulario se guarda sin él.</small>}
     </div>
   )
 }

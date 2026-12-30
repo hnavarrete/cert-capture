@@ -6,6 +6,7 @@ import { buildCertReadyPreviewHtml } from './eudr-react/capture/export-policy.js
 import { engine, setCaptureSession, db, traerDelServidor, limpiarRespaldadoDelEquipo, clasificarError, versionesSinFincaValida, pasarAFinca } from './engine.js'
 import { RespaldoAviso, IntegridadCadena } from './Respaldo.jsx'
 import { supabase } from './supabase.js'
+import { POLIGONO_EJEMPLO } from './eudr-react/poligono-ejemplo.js'
 import { adoptShellSessionIfEmbedded, estamosEmbebidos, consumeHandoffIfPresent } from './shell-bridge.js'
 
 // ¿corremos embebidos en el shell del APK? (iframe). Gatea el comportamiento que NO aplica embebido:
@@ -833,7 +834,7 @@ export default function App() {
           <label>Código del productor<input value={productor} onChange={e => setProductor(e.target.value)} placeholder="PRD-001" /></label>
           <label>Código de la finca o lote<input value={finca} onChange={e => setFinca(e.target.value)} placeholder="GY-001" /></label>
         </div>
-        <p className="muted">El polígono se conecta del visor en producción; aquí el levantamiento es de piloto.</p>
+        {demo && !user ? <p className="muted">En esta demostración, el polígono de la finca es de ejemplo.</p> : null}
       </div>
 
       <div className="card ctx">
@@ -865,12 +866,9 @@ export default function App() {
             readonly={caps.esLector}
             productor_id={productor || null}
             finca_id={finca || null}
-            onConnectPolygon={async () => {
-              // En el APK, el shell abre el mapa del visor (bridge SSO #07/#11) y devuelve el polígono real.
-              // En esta PWA suelta (piloto) devolvemos un polígono de ejemplo para mostrar el flujo.
-              const demo = { type: 'Polygon', coordinates: [[[-79.46, -1.47], [-79.455, -1.47], [-79.455, -1.465], [-79.46, -1.465], [-79.46, -1.47]]] }
-              return { geoshape: demo, origen: 'capturado_aqui' }
-            }}
+            /* El polígono de ejemplo sale SOLO en la demostración. La conexión real con el visor no existe todavía:
+               sin función, el formulario lo dice en vez de entregar un lindero inventado (29-dic-2026). */
+            onConnectPolygon={demo && !user ? async () => ({ geoshape: POLIGONO_EJEMPLO, origen: 'ejemplo' }) : undefined}
             onSaved={(res) => { /* el badge refleja el estado; el sync es automático */ }}
           />
           <div className="export-bar">

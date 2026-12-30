@@ -6,7 +6,7 @@
  "url": "http://localhost:4173/?demo=1",
  "probar": "https://cert.visiongeografica.com/?demo=1",
  "titulo": "Conectar el polígono de la finca",
- "resumen": "El polígono del predio se toma del visor: no hace falta volver a caminar el lindero.",
+ "resumen": "Cómo se conecta el polígono del predio en un formulario, con un polígono de ejemplo.",
  "gancho": "¿Ya tienes el polígono de tu finca?",
  "preparar": [
   {
@@ -84,20 +84,20 @@
    "texto": "El polígono queda listo y no se vuelve a capturar.",
    "acciones": [
     {
-     "js": "(() => { document.body.style.paddingBottom = '420px'; const t = \"Pol\\u00edgono dibujado en campo\"; const e = [...document.querySelectorAll('body *')].find(x => x.offsetParent && [...x.childNodes].some(n => n.nodeType === 3 && n.textContent.includes(t))); if (e) e.scrollIntoView({ block: 'center' }); })()"
+     "js": "(() => { document.body.style.paddingBottom = '420px'; const t = \"Pol\\u00edgono de ejemplo conectado\"; const e = [...document.querySelectorAll('body *')].find(x => x.offsetParent && [...x.childNodes].some(n => n.nodeType === 3 && n.textContent.includes(t))); if (e) e.scrollIntoView({ block: 'center' }); })()"
     },
     {
      "pausa": 350
     },
     {
-     "ver": "Polígono dibujado en campo"
+     "ver": "Polígono de ejemplo conectado"
     }
    ],
    "ms": 3200
   }
  ],
  "cierre": "Polígono conectado",
- "nota": "En la demostración se usa un polígono de ejemplo. Dentro de VG Suite, el botón abre el mapa del visor con el polígono real de la finca.",
+ "nota": "Por ahora, solo en la demostración y con un polígono de ejemplo. Con una cuenta real todavía no se puede traer el polígono desde el visor: el formulario se guarda sin él.",
  "musica_estilo": "eudr",
  "limpiar": true,
  "cierre_sub": "cert.visiongeografica.com/ayuda"
