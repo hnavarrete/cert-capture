@@ -332,7 +332,7 @@
     "Abre la sección «Geometría del predio».",
     "Elige el tipo: polígono, obligatorio si el predio supera 4 ha.",
     "Toca «Conectar polígono del visor».",
-    "El polígono queda listo y no se vuelve a capturar."
+    "El polígono de ejemplo queda conectado al formulario."
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
    "segundos": 29,

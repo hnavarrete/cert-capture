@@ -81,7 +81,7 @@
    "ms": 2600
   },
   {
-   "texto": "El polígono queda listo y no se vuelve a capturar.",
+   "texto": "El polígono de ejemplo queda conectado al formulario.",
    "acciones": [
     {
      "js": "(() => { document.body.style.paddingBottom = '420px'; const t = \"Pol\\u00edgono de ejemplo conectado\"; const e = [...document.querySelectorAll('body *')].find(x => x.offsetParent && [...x.childNodes].some(n => n.nodeType === 3 && n.textContent.includes(t))); if (e) e.scrollIntoView({ block: 'center' }); })()"
