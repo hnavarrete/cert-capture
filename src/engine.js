@@ -454,7 +454,10 @@ export async function versionesSinFincaValida(fincas, email) {
   return filas.filter(r => {
     const marca = r.client_slug || r.company_id
     const autor = String(r.Email_Usuario || '').toLowerCase()
-    return !!marca && !mias.has(marca) && (!autor || autor === 'demo@vg.local' || autor === correo)
+    const deDemo = !autor || autor === 'demo@vg.local'
+    /* 31-dic-2026: lo hecho en la demostración sin elegir finca no lleva marca y nunca se ofrecía: quedaba sin respaldar
+       para siempre. Lo propio sin marca no entra aquí: el envío le pone la finca elegida. */
+    return marca ? !mias.has(marca) && (deDemo || autor === correo) : deDemo
   })
 }
 

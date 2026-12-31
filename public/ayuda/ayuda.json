@@ -61,7 +61,7 @@
    ],
    "probar": "https://cert.visiongeografica.com/",
    "segundos": 25,
-   "nota": "Si tu cuenta tiene segundo factor, después de la contraseña se pide el código de 6 dígitos (mira «Entrar con segundo factor»).",
+   "nota": "Si tu cuenta tiene segundo factor, después de la contraseña se pide el código de 6 dígitos (mira «Entrar con segundo factor»). Si abres un enlace que ya trae una cuenta (el del correo, o «Abrir aparte» desde VG Suite), la app pregunta «¿Entrar como…?» con el correo. Si no es el tuyo, toca «No, usar otra cuenta».",
    "video": "https://cert-videos.visiongeografica.com/cuenta-entrar.mp4?v=202612231803",
    "portada": "https://cert-videos.visiongeografica.com/cuenta-entrar.jpg?v=202612231803",
    "video_redes": "https://cert-videos.visiongeografica.com/redes/cuenta-entrar-redes.mp4?v=202612231803"
@@ -297,7 +297,7 @@
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
    "segundos": 51,
-   "nota": "En el mismo equipo se retoma siempre, aun sin señal. Con tu cuenta y tu finca elegida, también desde otro teléfono o computadora: al abrir el formulario, la app trae lo que ya está respaldado en el servidor, con sus evidencias. Lo que quedó solo en el otro equipo, sin respaldar, no se puede traer: revisa antes la barra de respaldo.",
+   "nota": "En el mismo equipo se retoma siempre, aun sin señal. Con tu cuenta y tu finca elegida, también desde otro teléfono o computadora: al abrir el formulario, la app trae lo que ya está respaldado en el servidor, con sus evidencias. Lo que quedó solo en el otro equipo, sin respaldar, no se puede traer: revisa antes la barra de respaldo. En un teléfono compartido, cada cuenta guarda aparte: lo que dejaste sin respaldar al salir sigue en ese teléfono, otra cuenta no lo ve en la app, y se respalda cuando vuelves a entrar con la tuya.",
    "video": "https://cert-videos.visiongeografica.com/productor-retomar.mp4?v=202612231803",
    "portada": "https://cert-videos.visiongeografica.com/productor-retomar.jpg?v=202612231803",
    "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-retomar-redes.mp4?v=202612231803"

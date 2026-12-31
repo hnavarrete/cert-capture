@@ -105,6 +105,38 @@ def marcada_con_otra(pw, ajena=False):
         nav.close()
 
 
+def demo_sin_finca(pw):
+    # 31-dic-2026 (QA): demostración sin elegir finca, luego se entra con una cuenta y se elige la finca
+    s = ConFincas([FINCA])
+    nav, p = abrir(pw, s, sesion=False, slug='', demo=True)
+    try:
+        abrir_formulario(p); guardar_con_evidencia(p); p.wait_for_timeout(1000)
+        p.evaluate(f"s => localStorage.setItem('{R.CLAVE_SESION}', s)", json.dumps(R.sesion_de_prueba()))
+        p.goto(R.APP)
+        p.locator('select#campo-finca').select_option(FINCA)
+        boton = p.locator('.respaldo .respaldo-btn', has_text='Pasar 1'); boton.wait_for(timeout=15000)
+        nivel, txt = barra(p); antes = len(s.payloads)
+        captura(p, 'j-demo-sin-finca.png')
+        p.once('dialog', lambda d: d.accept()); boton.click()
+        esperar_barra(p, '1 respaldada')
+        caso('(j1) lo de la demostración sin finca se pasa y sube', 'sin finca' in txt and antes == 0 and s.payloads[-1]['client_slug'] == FINCA and len(s.subidas) == 1,
+             f'barra «{txt[:90]}» · antes de aceptar={antes} · evidencias={len(s.subidas)}')
+    finally:
+        nav.close()
+
+
+def senal_de_privacidad(pw):
+    nav = pw.chromium.launch(); quien = {}
+    for gpc in (False, True):
+        ctx = nav.new_context(service_workers='block'); vistas = []
+        ctx.route('**/*', lambda r: (vistas.append(r.request.url), r.abort())[1] if 'localhost' not in r.request.url else r.continue_())
+        if gpc: ctx.add_init_script("Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', { get: () => true })")
+        p = ctx.new_page(); p.goto(R.APP); p.wait_for_timeout(1500)
+        quien[gpc] = sum('googletagmanager.com' in u or 'google-analytics.com' in u for u in vistas)
+    nav.close()
+    caso('(k1) con Global Privacy Control no se pide Google Analytics', quien[True] == 0 and quien[False] > 0, f'sin la señal={quien[False]} · con la señal={quien[True]}')
+
+
 prev = subprocess.Popen(f'npx vite preview --port {R.PUERTO} --strictPort', cwd=R.AQUI, shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 try:
     for _ in range(60):
@@ -113,7 +145,7 @@ try:
         except Exception:
             time.sleep(0.5)
     with sync_playwright() as pw:
-        for n, f in (('h', sin_finca), ('i1', marcada_con_otra), ('i2', lambda q: marcada_con_otra(q, True))):
+        for n, f in (('h', sin_finca), ('i1', marcada_con_otra), ('i2', lambda q: marcada_con_otra(q, True)), ('j', demo_sin_finca), ('k', senal_de_privacidad)):
             try:
                 f(pw)
             except Exception as e:

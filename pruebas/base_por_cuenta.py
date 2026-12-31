@@ -62,6 +62,9 @@ SEMBRAR = """([base, filas, fotos]) => new Promise((ok, mal) => { const q = inde
     for (const f of filas) { t.objectStore('cert_responses').add(f); t.objectStore('cert_sync_queue').put({ queue_id: 'q-' + f.local_id, local_id: f.local_id }) }
     for (const p of fotos) t.objectStore('cert_photos').put({ ...p, blob: new Blob([new TextEncoder().encode('%PDF-1.4 ' + p.photo_id)], { type: 'application/pdf' }), mime: 'application/pdf', sync_status: 'pending' })
     t.oncomplete = () => { d.close(); ok() }; t.onerror = () => mal(t.error) } })"""
+CONTRASTE = '''l => l.map(e => { const c = t => t.match(/[\\d.]+/g).map(Number), lum = r => r.slice(0, 3).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0)
+  let f = e; while (f && (c(getComputedStyle(f).backgroundColor)[3] ?? 1) === 0) f = f.parentElement
+  const a = lum(c(getComputedStyle(e).color)), b = f ? lum(c(getComputedStyle(f).backgroundColor)) : 1; return +((Math.max(a, b) + .05) / (Math.min(a, b) + .05)).toFixed(1) })'''
 LEER = """base => new Promise(async res => { if (!(await indexedDB.databases()).some(d => d.name === base)) return res(null)
   const q = indexedDB.open(base); q.onsuccess = () => { const d = q.result, t = d.transaction(['cert_responses', 'cert_photos', 'cert_sync_queue']), o = {}
     for (const s of ['cert_responses', 'cert_photos', 'cert_sync_queue']) { const g = t.objectStore(s).getAll(); g.onsuccess = () => { o[s] = g.result } }
@@ -165,9 +168,10 @@ def n5(pw):
         p.goto(R.APP + '?vg_handoff=codigo-1'); p.get_by_text(f'¿Entrar como {B}?').wait_for(timeout=15000)
         limpia, antes = 'vg_handoff' not in p.url, ses()
         R.captura(p, 'n5-confirmar-cuenta.png')
+        contraste = p.locator('.login button').evaluate_all(CONTRASTE)
         alto = [round(x.bounding_box()['height']) for x in p.locator('.login button').all()]
         p.get_by_role('button', name='No, usar otra cuenta').click(); p.get_by_text('Explorar en modo demo').wait_for(timeout=15000)
-        caso('(n5) enlace: pregunta, y con «No» no entra', limpia and not antes and not ses() and s.canjes == 1, f'URL limpia={limpia} · sesión antes={antes} después={ses()} · altos={alto}')
+        caso('(n5) enlace: pregunta, y con «No» no entra', limpia and not antes and not ses() and s.canjes == 1 and min(contraste) >= 4.5, f'contraste={contraste} · URL limpia={limpia} · sesión antes={antes} después={ses()} · altos={alto}')
         p.goto(R.APP + '?vg_handoff=codigo-2'); p.get_by_role('button', name='Sí, es mi cuenta').click()
         p.locator('header.topbar').wait_for(timeout=15000)
         caso('(n5b) con «Sí» entra', ses() and s.canjes == 2, f'canjes={s.canjes}')
@@ -202,7 +206,7 @@ def n7(pw):
         entrar(p, R.sesion_de_prueba()); esperar_barra(p, '3 pendientes')
         dice = R.barra(p)[1]
         p.get_by_role('button', name='Salir').click(); p.get_by_text('sin respaldar').first.wait_for(timeout=20000)
-        avisa = p.get_by_role('button', name='Salir de todas formas').is_visible()
+        avisa = p.get_by_role('button', name='Salir de todas formas').is_visible() and min(p.locator('.sheet .tablero button').evaluate_all(CONTRASTE)) >= 4.5
         caso('(n7) equipo lleno: lo que no se pudo traer se cuenta y «Salir» avisa', avisa and not s.payloads and len(p.evaluate(LEER, COMUN)['v']) == 4, f'barra «{dice[-90:]}»')
         p.evaluate('window.__hayEspacio = true'); p.keyboard.press('Escape')
         for n in ('Cancelar', 'Quedarme', 'Seguir aquí', 'Volver'):

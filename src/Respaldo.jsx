@@ -93,9 +93,9 @@ export function RespaldoAviso({ status = {}, conSesion, demo, slug, email, sinFi
   const [respaldando, setRespaldando] = useState(false)
   const base = estadoRespaldo({ status, conSesion, demo, slug, email, sinFincas })
   // el rechazo no es por el permiso de esta finca: es que lo guardado lleva la marca de otra (21-dic-2026)
-  const s = porPasar && slug && base.nivel === 'err' && !status.offline
+  const s = porPasar && slug && (base.nivel === 'err' || base.accion === 'finca') && !status.offline
     ? { nivel: 'warn', icono: 'report_problem', accion: null,
-        titulo: `${porPasar} ${vers(porPasar)} ${porPasar === 1 ? 'se guardó' : 'se guardaron'} con otra finca`,
+        titulo: `${porPasar} ${vers(porPasar)} ${porPasar === 1 ? 'se guardó' : 'se guardaron'} con otra finca o sin finca`,
         detalle: `Si ${porPasar === 1 ? 'es' : 'son'} de «${slug}», ${porPasar === 1 ? 'pásala' : 'pásalas'} a esta finca y se ${porPasar === 1 ? 'respalda' : 'respaldan'} en el servidor.` }
     : base
   const pend = (status.pending || 0) + (status.failed || 0)

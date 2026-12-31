@@ -762,7 +762,7 @@ export default function App() {
       <h1>¿Entrar como {entrada.correo}?</h1>
       <p className="muted">Este enlace abre Certificaciones con esa cuenta y lo que levantes se guardará en ella. Si no
         es la tuya, no entres.</p>
-      <button type="button" className="google" onClick={() => entrada.responder(true)}>Sí, es mi cuenta</button>
+      <button type="button" className="primary" style={{ width: '100%', justifyContent: 'center' }} onClick={() => entrada.responder(true)}>Sí, es mi cuenta</button>
       <button type="button" className="link" style={{ marginTop: 10 }} onClick={() => entrada.responder(false)}>No, usar otra cuenta</button>
     </div></div>
   )
