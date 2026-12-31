@@ -114,8 +114,13 @@
 
   // La cabecera es fija y en el teléfono crece cuando los botones bajan de línea: se mide para que no tape el
   // título del flujo que se abre por enlace.
-  const medirCabecera = () => document.documentElement.style.setProperty('--alto-cabecera', `${$('.topbar').offsetHeight}px`);
-  window.addEventListener('resize', medirCabecera);
+  // Con varios botones de 56 px puede pasar de los 120 px acordados (la Tienda llegaba a 236): ahí deja de ser fija.
+  const medirCabecera = () => {
+    const barra = $('.topbar'), alta = barra.offsetHeight > 120;
+    barra.classList.toggle('alta', alta);
+    document.documentElement.style.setProperty('--alto-cabecera', alta ? '0px' : `${barra.offsetHeight}px`);
+  };
+  new ResizeObserver(medirCabecera).observe($('.topbar'));   // también cuando la letra termina de cargar
 
   function abrirDesdeEnlace() {
     medirCabecera();
