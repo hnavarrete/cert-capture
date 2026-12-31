@@ -40,6 +40,8 @@ class Srv(Servidor):
             if u.endswith('upsert_my_profile'):
                 self.registrados.append(json.loads(route.request.post_data)['p_numero_documento'])
             return route.fulfill(status=200, content_type='application/json', body='{"ok": true, "has_profile": false}')
+        if '/auth/v1/token' in u and self.quien is sesion_b:   # renovación con el refresh_token de B
+            return route.fulfill(status=200, content_type='application/json', body=json.dumps(sesion_b()))
         if '/auth/v1/logout' in u:
             return route.fulfill(status=204, body='')
         if '/auth/v1/user' in u:
@@ -235,6 +237,19 @@ def n9(pw):
         s.quien = R.sesion_de_prueba; entrar(p, R.sesion_de_prueba())
         p.goto(R.APP + '?m=3' + hash_); p.locator('header.topbar').wait_for(timeout=15000); p.wait_for_timeout(1500)
         caso('(n9c) con una cuenta abierta el enlace no la reemplaza', de() == A and 'access_token' not in p.url, f'{de()}')
+        # por ? y con el parámetro repetido: la librería los lee, así que también se apartan
+        for i, dire in enumerate((f'?m=q&{hash_[1:]}', f'?m=r#access_token=&{hash_[1:]}')):
+            p.goto(R.APP + dire); p.locator('header.topbar').wait_for(timeout=15000); p.wait_for_timeout(1500)
+            caso(f'(n9e{i + 1}) credencial por otra vía de la dirección: no reemplaza', de() == A and 'access_token' not in p.url, f'{de()} · {p.url}')
+        # marca sobrante de un intento abandonado: se gasta en la carga siguiente
+        p.evaluate("sessionStorage.setItem('vg_ida_oauth', String(Date.now()))"); p.goto(R.APP + '?m=s'); p.locator('header.topbar').wait_for(timeout=15000)
+        p.goto(R.APP + '?m=t' + hash_); p.locator('header.topbar').wait_for(timeout=15000); p.wait_for_timeout(1500)
+        caso('(n9f) la marca de un intento abandonado no sirve después', de() == A, f'{de()}')
+        # token falso y vencido con el correo de A + refresh_token de B: se pregunta por B, que es quien entraría
+        p.evaluate('localStorage.clear()'); s.quien = sesion_b
+        falso = b64u({'alg': 'HS256', 'typ': 'JWT'}) + '.' + b64u({'sub': 'x', 'exp': 1000, 'email': A}) + '.falso'
+        p.goto(R.APP + f'?m=u#access_token={falso}&refresh_token=r-b&expires_in=3600&token_type=bearer'); p.wait_for_timeout(3000)
+        caso('(n9g) correo falsificado en el token: no se muestra', p.get_by_text(f'¿Entrar como {A}?').count() == 0 and de() is None, f'pregunta por B={p.get_by_text(f"¿Entrar como {B}?").count()}')
         p.evaluate('localStorage.clear()'); p.goto(R.APP + '?m=4'); p.get_by_text('Explorar en modo demo').wait_for(timeout=15000)
         s.quien = sesion_b; p.evaluate("sessionStorage.setItem('vg_ida_oauth', String(Date.now()))")   # la pone el botón de Google
         p.goto(R.APP + '?m=5' + hash_); p.locator('header.topbar').wait_for(timeout=15000)

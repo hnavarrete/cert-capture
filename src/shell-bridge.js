@@ -4,17 +4,9 @@
 // Supabase. FUERA del iframe es no-op total → la app standalone (cert.visiongeografica.com) sigue con su
 // login Google normal, sin cambios. Contrato verificado contra @vgsdk/auth@0.4.0 (dist/sso.d.ts).
 import { createSsoGuest } from '@vgsdk/auth/sso'
-import { supabase, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, tomarEnlaceEntrante } from './supabase.js'
+import { supabase, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, tomarEnlaceEntrante, comprobarCredencial } from './supabase.js'
 
 const HANDOFF_PARAM = 'vg_handoff'
-
-// el correo de la cuenta que viene en el token (solo para mostrarlo; quien valida el token es el servidor)
-function correoDelToken(token) {
-  try {
-    const p = String(token).split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
-    return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(p), c => c.charCodeAt(0)))).email || null
-  } catch { return null }
-}
 
 /**
  * Handoff SSO "Abrir aparte": cuando el APK abre cert STANDALONE en el navegador, la URL trae
@@ -49,9 +41,9 @@ export async function entrarPorEnlace(confirmar) {
     const access_token = s?.access_token || s?.session?.access_token
     const refresh_token = s?.refresh_token || s?.session?.refresh_token
     if (!access_token || !refresh_token) return false
-    const correo = correoDelToken(access_token)
-    if (!correo || typeof confirmar !== 'function' || !(await confirmar(correo))) return false
-    const { error } = await supabase.auth.setSession({ access_token, refresh_token })
+    const c = await comprobarCredencial({ access_token, refresh_token })
+    if (!c || typeof confirmar !== 'function' || !(await confirmar(c.correo))) return false
+    const { error } = await supabase.auth.setSession({ access_token: c.access_token, refresh_token: c.refresh_token })
     if (error) { console.warn('[enlace] setSession:', error.message); return false }
     return true
   } catch (e) { console.warn('[enlace] sin entrar (login normal):', e?.message || e); return false }

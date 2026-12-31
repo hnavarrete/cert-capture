@@ -28,21 +28,46 @@ export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_YTi04Ze30LGy1j_KKJ8tyg_6
    sigue sirviendo aunque se abra en otro. */
 const IDA_OAUTH = 'vg_ida_oauth', VIGENCIA_MS = 15 * 60 * 1000
 export function marcarIdaOAuth() { try { sessionStorage.setItem(IDA_OAUTH, String(Date.now())) } catch {} }
-let enlace = null
-try {
-  const p = new URLSearchParams(window.location.hash.slice(1))
-  if (p.get('access_token')) {
-    let ida = 0
-    try { ida = Number(sessionStorage.getItem(IDA_OAUTH)) || 0; sessionStorage.removeItem(IDA_OAUTH) } catch {}   // vale una sola vuelta
-    if (!(Date.now() - ida < VIGENCIA_MS)) {
-      enlace = { access_token: p.get('access_token'), refresh_token: p.get('refresh_token') }
-      window.history.replaceState(window.history.state, document.title, window.location.pathname + window.location.search)
+export function olvidarIdaOAuth() { try { sessionStorage.removeItem(IDA_OAUTH) } catch {} }
+let enlace = null, vieneDeOAuth = false
+if (typeof window !== 'undefined') {
+  // la marca se gasta en CADA carga, traiga credencial o no: la que sobrara de un intento abandonado abriría la puerta
+  let ida = 0
+  try { ida = Number(sessionStorage.getItem(IDA_OAUTH)) || 0 } catch {}
+  olvidarIdaOAuth()
+  window.addEventListener('pageshow', e => { if (e.persisted) olvidarIdaOAuth() })   // «Atrás» desde Google, sin recargar
+  // se lee igual que supabase-js (parseParametersFromURL): primero lo de #, encima lo de ?, y gana el último repetido
+  const url = new URL(window.location.href)
+  const delHash = new URLSearchParams(url.hash.slice(1)), p = {}
+  delHash.forEach((v, k) => { p[k] = v }); url.searchParams.forEach((v, k) => { p[k] = v })
+  if (p.access_token) {
+    vieneDeOAuth = Date.now() - ida < VIGENCIA_MS && !url.searchParams.has('access_token')
+    if (!vieneDeOAuth) {
+      enlace = { access_token: p.access_token, refresh_token: p.refresh_token }
+      for (const k of ['access_token', 'refresh_token', 'provider_token', 'provider_refresh_token', 'expires_in', 'expires_at', 'token_type', 'type']) url.searchParams.delete(k)
+      url.hash = ''
+      window.history.replaceState(window.history.state, document.title, url.pathname + url.search)
     }
   }
-} catch { /* sin window (pruebas en node) */ }
+}
 /** La credencial que llegó en la dirección y espera confirmación (se entrega una sola vez). */
 export function tomarEnlaceEntrante() { const e = enlace; enlace = null; return e }
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true }
+  // lo que venga en la dirección lo adopta la librería SOLO si es la vuelta de Google o Microsoft (ver arriba)
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: vieneDeOAuth }
 })
+
+/* Comprueba con el servidor de QUIÉN es una credencial antes de preguntar «¿Entrar como…?», sin tocar la sesión del
+   navegador. El correo escrito dentro del token no basta: con uno falso y vencido, y un refresh_token de otra cuenta, la
+   pregunta mostraría un correo y se entraría en otro. Devuelve la sesión ya comprobada o null. */
+export async function comprobarCredencial({ access_token, refresh_token }) {
+  const aparte = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'vg-comprobar-enlace' }
+  })
+  const { data, error } = await aparte.auth.setSession({ access_token, refresh_token })
+  if (error || !data?.session) return null
+  const { data: u, error: e2 } = await aparte.auth.getUser(data.session.access_token)   // el correo lo dice el servidor
+  if (e2 || !u?.user?.email) return null
+  return { correo: u.user.email, access_token: data.session.access_token, refresh_token: data.session.refresh_token }
+}

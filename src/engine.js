@@ -73,6 +73,9 @@ const crearTransporte = (db, cuenta) => async function transport({ rows, photos 
      tiene slug: sin finca en la fila, el client_slug salía null y el servidor lo rechazaba. */
   const { data: { session: authSession } } = await supabase.auth.getSession()
   if (!authSession) return { ok: false, skip: true, reason: 'sin sesión', error: { tipo: 'sin_sesion', mensaje: 'sin sesión' } }
+  /* Solo sube el motor de la base en uso. Al volver la señal despiertan todos los que se crearon: sin esto, el de la base
+     común subía una versión mientras se mudaba a la de la cuenta, y la copia se subía otra vez. */
+  if ((cuenta || '') !== activa) return { ok: false, skip: true, reason: 'base sin uso', error: { tipo: 'otra_cuenta', mensaje: 'espera a su cuenta' } }
   // lo de otra cuenta no se sube con esta sesión: espera a que su dueño vuelva a entrar
   const deOtra = { ok: false, skip: true, reason: 'otra cuenta', error: { tipo: 'otra_cuenta', mensaje: 'se guardó con otra cuenta; se respalda cuando esa cuenta entre en este equipo' } }
   if (cuenta && authSession.user?.id !== cuenta) return deOtra

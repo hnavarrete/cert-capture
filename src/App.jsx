@@ -5,7 +5,7 @@ import { rehidratarVersiones, enContexto, visibleParaCuenta } from './eudr-react
 import { buildCertReadyPreviewHtml } from './eudr-react/capture/export-policy.js'
 import { engine, activarCuenta, setCaptureSession, db, traerDelServidor, limpiarRespaldadoDelEquipo, clasificarError, versionesSinFincaValida, pasarAFinca, sinRespaldar } from './engine.js'
 import { RespaldoAviso, IntegridadCadena } from './Respaldo.jsx'
-import { supabase, marcarIdaOAuth } from './supabase.js'
+import { supabase, marcarIdaOAuth, olvidarIdaOAuth } from './supabase.js'
 import { POLIGONO_EJEMPLO } from './eudr-react/poligono-ejemplo.js'
 import { adoptShellSessionIfEmbedded, estamosEmbebidos, entrarPorEnlace } from './shell-bridge.js'
 
@@ -142,7 +142,7 @@ function Login({ onDemo, onAvisoC1 }) {
             provider: 'google',
             options: { redirectTo: window.location.origin + window.location.pathname }
           })
-          if (error) throw new Error(error.message)
+          if (error) { olvidarIdaOAuth(); throw new Error(error.message) }
         }}
         /* 13-oct-2026 · LOGIN único (#16, Henrry: «entramos todos con los mismos métodos»): Google, Microsoft de trabajo
          * y código al correo, sobre la misma cuenta. Microsoft es el proveedor `azure` del proyecto (solo cuentas de
@@ -153,7 +153,7 @@ function Login({ onDemo, onAvisoC1 }) {
             provider: 'azure',
             options: { scopes: 'email', redirectTo: window.location.origin + window.location.pathname }
           })
-          if (error) throw new Error(error.message)
+          if (error) { olvidarIdaOAuth(); throw new Error(error.message) }
         }}
         /* Segundo factor (código de 6 dígitos). Llega con @vgsdk/auth-ui@1.0.0.
          *
