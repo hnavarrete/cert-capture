@@ -332,7 +332,7 @@ export function createCertOfflineEngine({ db, transport, getCompanyId = () => nu
     window.addEventListener('offline', () => emit())
   }
 
-  refreshCounts()
+  refreshCounts().catch(() => {})   // una base que no abre se dice al guardar; aquí no debe romper la carga
 
   return { saveResponse, flush, listResponses, getResponse, getLatestState, getPhotoBlob, verifyResponseChain, onStatus, refreshCounts, statusSnapshot }
 }
@@ -352,7 +352,8 @@ export function visibleParaCuenta(r, { email, company_id } = {}) {
   const propia = r.desde_servidor ? (!!yo && r.traida_por === yo) : (!autor || autor === 'demo@vg.local' || (!!yo && autor === yo))
   if (propia) return true
   const rs = r.client_slug || r.company_id
-  return !!company_id && !!rs && rs === company_id
+  // sin una cuenta de verdad (la demostración), escribir el nombre de una finca no abre lo de nadie
+  return !!yo && yo !== 'demo@vg.local' && !!company_id && !!rs && rs === company_id
 }
 
 export function enContexto(r, { company_id, productor_id, finca_id } = {}) {

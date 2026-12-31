@@ -157,7 +157,7 @@
   }
  ],
  "cierre": "Retoma donde quedó",
- "nota": "En el mismo equipo se retoma siempre, aun sin señal. Con tu cuenta y tu finca elegida, también desde otro teléfono o computadora: al abrir el formulario, la app trae lo que ya está respaldado en el servidor, con sus evidencias. Lo que quedó solo en el otro equipo, sin respaldar, no se puede traer: revisa antes la barra de respaldo.",
+ "nota": "En el mismo equipo se retoma siempre, aun sin señal. Con tu cuenta y tu finca elegida, también desde otro teléfono o computadora: al abrir el formulario, la app trae lo que ya está respaldado en el servidor, con sus evidencias. Lo que quedó solo en el otro equipo, sin respaldar, no se puede traer: revisa antes la barra de respaldo. En un teléfono compartido, cada cuenta guarda aparte: lo que dejaste sin respaldar al salir sigue en ese teléfono, otra cuenta no lo ve en la app, y se respalda cuando vuelves a entrar con la tuya.",
  "musica_estilo": "eudr",
  "limpiar": true,
  "cierre_sub": "cert.visiongeografica.com/ayuda"

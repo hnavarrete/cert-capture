@@ -37,7 +37,7 @@ def sin_finca(pw):
         caso('(h1) cuenta sin finca: se dice y no se intenta', nivel == 'warn' and apagado and not s.payloads and not s.subidas,
              f'barra «{txt}» · campo apagado={apagado} · intentos={len(s.payloads) + len(s.subidas)}')
         # 23-dic-2026: una captura de OTRA cuenta en el mismo teléfono no sale en la copia de esta cuenta
-        p.evaluate("""() => new Promise((ok, mal) => { const q = indexedDB.open('vg-cert-capture'); q.onerror = mal;
+        p.evaluate("""() => new Promise((ok, mal) => { const q = indexedDB.open('vg-cert-capture-00000000-0000-4000-8000-000000000001'); q.onerror = mal;
             q.onsuccess = () => { const t = q.result.transaction('cert_responses', 'readwrite');
               t.objectStore('cert_responses').add({ local_id: 'ajena-1', form_key: 'x', sync_status: 'pending', created_at: new Date().toISOString(),
                 Email_Usuario: 'otra.persona@ejemplo.test', data: {} });
@@ -57,7 +57,7 @@ def sin_finca(pw):
         caso('(h2) copia del equipo completa', len(c['versiones']) == 1 and igual and 'sec_3.fv_smart_03_02.estado' in c['versiones'][0]['data'],
              f'{d.value.suggested_filename} · versiones={len(c["versiones"])} · evidencia idéntica byte a byte={igual}')
         # las dos filas inyectadas se quitan: la de «traída del servidor» cuenta como respaldada y adelantaría la espera de (h3)
-        p.evaluate("""() => new Promise((ok, mal) => { const q = indexedDB.open('vg-cert-capture'); q.onerror = mal;
+        p.evaluate("""() => new Promise((ok, mal) => { const q = indexedDB.open('vg-cert-capture-00000000-0000-4000-8000-000000000001'); q.onerror = mal;
             q.onsuccess = () => { const t = q.result.transaction('cert_responses', 'readwrite'), st = t.objectStore('cert_responses');
               st.openCursor().onsuccess = e => { const c = e.target.result; if (!c) return;
                 if (['ajena-1', 'traida-por-otra'].includes(c.value.local_id)) c.delete(); c.continue() };
@@ -80,7 +80,7 @@ def marcada_con_otra(pw, ajena=False):
         esperar_barra(p, 'no tiene permiso')
         hash1 = s.payloads[-1]['audit_hash']
         if ajena:
-            p.evaluate("""() => new Promise((ok, mal) => { const a = indexedDB.open('vg-cert-capture'); a.onerror = mal; a.onsuccess = () => {
+            p.evaluate("""() => new Promise((ok, mal) => { const a = indexedDB.open('vg-cert-capture-00000000-0000-4000-8000-000000000001'); a.onerror = mal; a.onsuccess = () => {
               const t = a.result.transaction('cert_responses', 'readwrite'), o = t.objectStore('cert_responses'), q = o.getAll()
               q.onsuccess = () => { for (const r of q.result) { r.Email_Usuario = 'otra@persona.test'; o.put(r) } }; t.oncomplete = () => ok() } })""")
         s.fincas = [FINCA]; s.payloads.clear(); s.subidas.clear()
@@ -105,6 +105,38 @@ def marcada_con_otra(pw, ajena=False):
         nav.close()
 
 
+def demo_sin_finca(pw):
+    # 31-dic-2026 (QA): demostración sin elegir finca, luego se entra con una cuenta y se elige la finca
+    s = ConFincas([FINCA])
+    nav, p = abrir(pw, s, sesion=False, slug='', demo=True)
+    try:
+        abrir_formulario(p); guardar_con_evidencia(p); p.wait_for_timeout(1000)
+        p.evaluate(f"s => localStorage.setItem('{R.CLAVE_SESION}', s)", json.dumps(R.sesion_de_prueba()))
+        p.goto(R.APP)
+        p.locator('select#campo-finca').select_option(FINCA)
+        boton = p.locator('.respaldo .respaldo-btn', has_text='Pasar 1'); boton.wait_for(timeout=15000)
+        nivel, txt = barra(p); antes = len(s.payloads)
+        captura(p, 'j-demo-sin-finca.png')
+        p.once('dialog', lambda d: d.accept()); boton.click()
+        esperar_barra(p, '1 respaldada')
+        caso('(j1) lo de la demostración sin finca se pasa y sube', 'sin finca' in txt and antes == 0 and s.payloads[-1]['client_slug'] == FINCA and len(s.subidas) == 1,
+             f'barra «{txt[:90]}» · antes de aceptar={antes} · evidencias={len(s.subidas)}')
+    finally:
+        nav.close()
+
+
+def senal_de_privacidad(pw):
+    nav = pw.chromium.launch(); quien = {}
+    for gpc in (False, True):
+        ctx = nav.new_context(service_workers='block'); vistas = []
+        ctx.route('**/*', lambda r: (vistas.append(r.request.url), r.abort())[1] if 'localhost' not in r.request.url else r.continue_())
+        if gpc: ctx.add_init_script("Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', { get: () => true })")
+        p = ctx.new_page(); p.goto(R.APP); p.wait_for_timeout(1500)
+        quien[gpc] = sum('googletagmanager.com' in u or 'google-analytics.com' in u for u in vistas)
+    nav.close()
+    caso('(k1) con Global Privacy Control no se pide Google Analytics', quien[True] == 0 and quien[False] > 0, f'sin la señal={quien[False]} · con la señal={quien[True]}')
+
+
 prev = subprocess.Popen(f'npx vite preview --port {R.PUERTO} --strictPort', cwd=R.AQUI, shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 try:
     for _ in range(60):
@@ -113,7 +145,7 @@ try:
         except Exception:
             time.sleep(0.5)
     with sync_playwright() as pw:
-        for n, f in (('h', sin_finca), ('i1', marcada_con_otra), ('i2', lambda q: marcada_con_otra(q, True))):
+        for n, f in (('h', sin_finca), ('i1', marcada_con_otra), ('i2', lambda q: marcada_con_otra(q, True)), ('j', demo_sin_finca), ('k', senal_de_privacidad)):
             try:
                 f(pw)
             except Exception as e:

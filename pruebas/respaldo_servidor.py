@@ -22,6 +22,7 @@ SUPA = 'https://fcahhxxzhsfdqqhhdrcl.supabase.co'
 CLAVE_SESION = 'sb-fcahhxxzhsfdqqhhdrcl-auth-token'
 CAPTURAS = os.path.join(AQUI, 'pruebas', 'capturas')
 MUESTRA_PDF = os.path.join(AQUI, 'ayuda-flujos', 'flujos', 'muestras', 'procedimiento-capacitacion.pdf')
+BASE_CUENTA = 'vg-cert-capture-00000000-0000-4000-8000-000000000001'   # desde el 31-dic-2026, una base por cuenta
 FINCA = 'finca-prueba'
 FORM = 'globalgap_fv_smart'
 FV_SMART = 'GLOBAL G.A.P. - IFA Fruta y Verdura (edicion Smart)'

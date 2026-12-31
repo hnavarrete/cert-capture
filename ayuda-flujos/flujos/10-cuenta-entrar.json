@@ -53,7 +53,7 @@
   }
  ],
  "cierre": "Bienvenido a VG Certificaciones",
- "nota": "Si tu cuenta tiene segundo factor, después de la contraseña se pide el código de 6 dígitos (mira «Entrar con segundo factor»).",
+ "nota": "Si tu cuenta tiene segundo factor, después de la contraseña se pide el código de 6 dígitos (mira «Entrar con segundo factor»). Si abres un enlace que ya trae una cuenta (el del correo, o «Abrir aparte» desde VG Suite), la app pregunta «¿Entrar como…?» con el correo. Si no es el tuyo, toca «No, usar otra cuenta».",
  "musica_estilo": "eudr",
  "limpiar": true,
  "cierre_sub": "cert.visiongeografica.com/ayuda"

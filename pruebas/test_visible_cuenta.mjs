@@ -12,6 +12,7 @@ const casos = [
   ['traído del servidor por otra, sin finca elegida', v({ desde_servidor: true, traida_por: otra, company_id: 'f1' }, { email: yo }), false],
   ['traído por otra, sin autor anotado (viejo)', v({ desde_servidor: true, company_id: 'f1' }, { email: yo }), false],
   ['demostración', v({ Email_Usuario: 'demo@vg.local' }, { email: 'demo@vg.local' }), true],
+  ['demostración con la finca de otra cuenta escrita', v({ Email_Usuario: otra, company_id: 'f1' }, { email: 'demo@vg.local', company_id: 'f1' }), false],
   ['sin cuenta: lo de otra cuenta', v({ Email_Usuario: otra }, {}), false],
   ['sin cuenta: lo sin autor', v({}, {}), true],
 ]

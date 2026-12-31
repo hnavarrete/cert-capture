@@ -382,6 +382,9 @@ button.link.demo-link:hover { color: var(--blue-dk); }
 }
 /* button.link es claro porque nació para la cabecera oscura; sobre el blanco del panel va en el azul oscuro de la línea. */
 .qms-cuerpo button.link, .qms-pantalla button.link, .qms-form button.link { color: var(--blue-dk); font-weight: 600; }
+/* 31-dic-2026: lo mismo en toda tarjeta clara («No, usar otra cuenta», «Cambiar de cuenta», «Completar luego», «Salir de
+   todas formas»): salían casi blancos sobre blanco. */
+.card button.link, .card button.link:hover, .sheet .tablero button.link, .sheet .tablero button.link:hover, .qms-cuerpo button.link:hover, .qms-pantalla button.link:hover, .qms-form button.link:hover { color: var(--blue-dk); font-weight: 600; }
 .qms-cuerpo button.link:disabled, .qms-pantalla button.link:disabled { color: var(--muted); opacity: .6; cursor: default; }
 .qms-pantalla { background: var(--card); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
 /* Un correo largo (auditores) empujaba la etiqueta de estado fuera de la tarjeta a 360 px: el texto se parte y la etiqueta no se encoge. */

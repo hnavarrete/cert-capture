@@ -70,7 +70,7 @@ flujo(id='cuenta-entrar', actor='cuenta', actor_txt='Tu cuenta', orden=10,
            'acciones': [{'ver': 'Explorar en modo demo'}], 'ms': 3000},
       ],
       cierre='Bienvenido a VG Certificaciones',
-      nota='Si tu cuenta tiene segundo factor, después de la contraseña se pide el código de 6 dígitos (mira «Entrar con segundo factor»).')
+      nota='Si tu cuenta tiene segundo factor, después de la contraseña se pide el código de 6 dígitos (mira «Entrar con segundo factor»). Si abres un enlace que ya trae una cuenta (el del correo, o «Abrir aparte» desde VG Suite), la app pregunta «¿Entrar como…?» con el correo. Si no es el tuyo, toca «No, usar otra cuenta».')
 
 flujo(id='cuenta-demo', actor='cuenta', actor_txt='Tu cuenta', orden=12,
       titulo='Probar la app en modo demostración',
@@ -293,7 +293,7 @@ flujo(id='productor-retomar', orden=35, **P,
       cierre='Retoma donde quedó',
       nota='En el mismo equipo se retoma siempre, aun sin señal. Con tu cuenta y tu finca elegida, también desde otro '
            'teléfono o computadora: al abrir el formulario, la app trae lo que ya está respaldado en el servidor, con sus '
-           'evidencias. Lo que quedó solo en el otro equipo, sin respaldar, no se puede traer: revisa antes la barra de respaldo.')
+           'evidencias. Lo que quedó solo en el otro equipo, sin respaldar, no se puede traer: revisa antes la barra de respaldo. En un teléfono compartido, cada cuenta guarda aparte: lo que dejaste sin respaldar al salir sigue en ese teléfono, otra cuenta no lo ve en la app, y se respalda cuando vuelves a entrar con la tuya.')
 
 flujo(id='productor-foto', orden=36, **P,
       titulo='Tomar o cargar una foto de evidencia',
