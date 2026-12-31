@@ -83,6 +83,12 @@ export function almacen(demo, cuenta) {
   return bases[nombre].auditorias
 }
 
+/** Cuántas auditorías firmadas esperan señal en la base de esta cuenta. No crea la base si nunca se usó. */
+export async function contarPorEnviar(cuenta) {
+  if (!(await Dexie.exists('vg-cert-qms-' + cuenta))) return 0
+  return almacen(false, cuenta).where('estado_local').equals('por_enviar').count()
+}
+
 /** La v21 (25-oct, unos minutos en el aire) usó una sola base para todas las cuentas. No llegó a tener auditorías reales
  *  (0 en el servidor en todo ese tiempo), así que se borra sin migrar nada. */
 export async function borrarBaseCompartidaV21() { try { await Dexie.delete('vg-cert-qms') } catch { /* sin IndexedDB: nada que borrar */ } }

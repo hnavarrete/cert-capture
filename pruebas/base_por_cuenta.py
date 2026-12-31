@@ -223,6 +223,29 @@ def n8(pw):
         p.context.add_init_script("IDBFactory.prototype.open = function () { throw new DOMException('bloqueado (prueba)', 'InvalidStateError') }")
         entrar(p, R.sesion_de_prueba())
         caso('(n8) sin almacenamiento local la app no se queda en «Cargando…»', p.locator('header.topbar').is_visible(), 'entró')
+        esperar_barra(p, 'No se pudo leer'); _, txt = R.barra(p)
+        p.get_by_role('button', name='Salir', exact=True).click(); p.locator('#salida-titulo').wait_for(timeout=15000)
+        caso('(n8b) si no se puede leer, nunca dice «0 pendientes» y «Salir» pregunta', '0 pendientes' not in txt and 'sin contar' in txt and 'No se pudo leer' in p.locator('#salida-titulo').inner_text(), txt[-120:])
+    finally:
+        nav.close()
+
+
+def n11(pw):
+    # lo que falta por subir, siempre a la vista: aviso fijo al bajar, y las auditorías firmadas también cuentan
+    s = Srv(); nav, p = vacia(pw, s)
+    try:
+        entrar(p, R.sesion_de_prueba()); fijo = p.locator('.por-subir-fijo'); limpio = fijo.count()
+        abrir_formulario(p); p.context.set_offline(True); guardar_con_evidencia(p); esperar_barra(p, '1 pendiente')
+        p.evaluate('window.scrollTo(0, 1e6)'); fijo.wait_for(timeout=15000)
+        uno, alto = fijo.inner_text(), round(fijo.bounding_box()['height'])
+        p.evaluate('''n => new Promise((ok, mal) => { const q = indexedDB.open(n, 10); q.onerror = mal; q.onupgradeneeded = () => q.result.createObjectStore('auditorias', { keyPath: 'id' }).createIndex('estado_local', 'estado_local')
+          q.onsuccess = () => { const t = q.result.transaction('auditorias', 'readwrite'); t.objectStore('auditorias').put({ id: 'x', estado_local: 'por_enviar', fecha_plan: '2026-12-31' }); t.oncomplete = () => { q.result.close(); ok() } } })''', 'vg-cert-qms-' + R.sesion_de_prueba()['user']['id'])
+        p.evaluate("window.dispatchEvent(new Event('online'))"); p.wait_for_function("document.querySelector('.por-subir-fijo')?.innerText.includes('2 por subir')", timeout=15000)
+        p.screenshot(path=f'{R.AQUI}/pruebas/capturas/n11-por-subir.png')
+        fijo.click(); p.wait_for_timeout(500); sin = fijo.count(); _, txt = R.barra(p)
+        p.get_by_role('button', name='Salir', exact=True).click(); p.locator('#salida-titulo').wait_for(timeout=20000); tit = p.locator('#salida-titulo').inner_text()
+        caso('(n11) lo que falta por subir acompaña al bajar y suma las auditorías firmadas', limpio == 0 and '1 por subir' in uno and alto >= 56 and sin == 0 and '1 por enviar' in txt and '1 versión y 1 auditoría firmada' in tit,
+             f'«{uno.strip()}» · alto={alto} · barra «{txt[-70:]}» · salir «{tit}»')
     finally:
         nav.close()
 
@@ -288,7 +311,7 @@ if __name__ == '__main__':
             except Exception:
                 time.sleep(0.5)
         with sync_playwright() as pw:
-            for f in (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10):
+            for f in (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11):
                 try:
                     f(pw)
                 except Exception as e:

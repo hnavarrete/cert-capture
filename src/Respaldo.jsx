@@ -2,9 +2,10 @@
 // escribía en la consola. Este aviso va fijo debajo de la barra superior, sin abrir nada: cuántas versiones están
 // respaldadas en el servidor, cuántas esperan en el equipo y, si algo falla, la causa en lenguaje llano y qué hacer.
 // Y el registro encadenado del formulario, verificado contra el servidor (cert_verificar_cadena).
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Icono } from './eudr-react/CertForm.jsx'
 import { verificarCadena } from './engine.js'
+import { deLaCola } from './porSubir.js'
 
 const WHATSAPP_VG = '593967216547'
 const vers = n => (n === 1 ? 'versión' : 'versiones')
@@ -14,7 +15,14 @@ const vers = n => (n === 1 ? 'versión' : 'versiones')
  * @param {object} p - { status (del motor), conSesion, demo, slug, email }
  * @returns {{ nivel:'ok'|'info'|'warn'|'err', icono, titulo, detalle, accion:null|'login'|'flush'|'finca', whatsapp?:string }}
  */
-export function estadoRespaldo({ status = {}, conSesion, demo, slug, email, sinFincas = false }) {
+export function estadoRespaldo({ status = {}, conSesion, demo, slug, email, sinFincas = false, sinLeer = false, auditorias = 0 }) {
+  if (sinLeer) {
+    return {
+      nivel: 'err', icono: 'report_problem', accion: null,
+      titulo: 'No se pudo leer lo guardado en este equipo',
+      detalle: 'No se sabe si falta algo por respaldar. Cierra las otras pestañas de la app y vuelve a abrirla. No borres los datos del navegador.'
+    }
+  }
   const pend = (status.pending || 0) + (status.failed || 0)
   const ok = status.synced || 0
   const e = status.lastError || null
@@ -81,6 +89,13 @@ export function estadoRespaldo({ status = {}, conSesion, demo, slug, email, sinF
       detalle: 'Se suben solas al servidor, con sus evidencias.'
     }
   }
+  if (auditorias) {
+    return {
+      nivel: 'info', icono: 'hourglass_top', accion: null,
+      titulo: `${auditorias} ${auditorias === 1 ? 'auditoría firmada' : 'auditorías firmadas'} por enviar`,
+      detalle: 'Se envía al abrir «Mis auditorías» con señal. Lo demás está respaldado.'
+    }
+  }
   return {
     nivel: 'ok', icono: 'cloud_done', accion: null,
     titulo: ok ? 'Todo respaldado en el servidor' : 'Listo para respaldar',
@@ -89,11 +104,13 @@ export function estadoRespaldo({ status = {}, conSesion, demo, slug, email, sinF
 }
 
 /** La barra de respaldo, fija debajo de la barra superior. */
-export function RespaldoAviso({ status = {}, conSesion, demo, slug, email, sinFincas, porPasar = 0, onPasar, onFlush, onLogin, onElegirFinca }) {
+export function RespaldoAviso({ status = {}, conSesion, demo, slug, email, sinFincas, porPasar = 0, cola, onPasar, onFlush, onLogin, onElegirFinca }) {
+  const sinLeer = !!cola?.sinLeer, auditorias = cola ? deLaCola(cola, 'auditorias') : 0
+  const caja = useRef(null)
   const [respaldando, setRespaldando] = useState(false)
-  const base = estadoRespaldo({ status, conSesion, demo, slug, email, sinFincas })
+  const base = estadoRespaldo({ status, conSesion, demo, slug, email, sinFincas, sinLeer, auditorias })
   // el rechazo no es por el permiso de esta finca: es que lo guardado lleva la marca de otra (21-dic-2026)
-  const s = porPasar && slug && (base.nivel === 'err' || base.accion === 'finca') && !status.offline
+  const s = !sinLeer && porPasar && slug && (base.nivel === 'err' || base.accion === 'finca') && !status.offline
     ? { nivel: 'warn', icono: 'report_problem', accion: null,
         titulo: `${porPasar} ${vers(porPasar)} ${porPasar === 1 ? 'se guardó' : 'se guardaron'} con otra finca o sin finca`,
         detalle: `Si ${porPasar === 1 ? 'es' : 'son'} de «${slug}», ${porPasar === 1 ? 'pásala' : 'pásalas'} a esta finca y se ${porPasar === 1 ? 'respalda' : 'respaldan'} en el servidor.` }
@@ -105,16 +122,18 @@ export function RespaldoAviso({ status = {}, conSesion, demo, slug, email, sinFi
     setRespaldando(true)
     try { await onFlush() } catch {} finally { setRespaldando(false) }
   }
-  return (
-    <div className={'respaldo ' + s.nivel} role={s.nivel === 'err' || s.nivel === 'warn' ? 'alert' : 'status'} aria-live="polite" data-respaldo={s.nivel}>
+  return (<>
+    {conSesion ? <PorSubirFijo cola={cola} caja={caja} /> : null}
+    <div ref={caja} className={'respaldo ' + s.nivel} role={s.nivel === 'err' || s.nivel === 'warn' ? 'alert' : 'status'} aria-live="polite" data-respaldo={s.nivel}>
       <Icono n={s.icono} className="respaldo-ic" />
       <div className="respaldo-txt">
         <strong>{s.titulo}</strong>
         <span>{s.detalle}</span>
       </div>
       <div className="respaldo-cifras" aria-label="Estado del respaldo">
-        <span className="cifra ok" title="Versiones respaldadas en el servidor">{ok} {ok === 1 ? 'respaldada' : 'respaldadas'}</span>
-        <span className={'cifra ' + (pend ? 'pend' : 'cero')} title="Versiones que esperan en este equipo">{pend} {pend === 1 ? 'pendiente' : 'pendientes'}</span>
+        <span className="cifra ok" title="Versiones respaldadas en el servidor">{sinLeer ? '—' : ok} {ok === 1 && !sinLeer ? 'respaldada' : 'respaldadas'}</span>
+        <span className={'cifra ' + (pend || sinLeer ? 'pend' : 'cero')} title="Versiones que esperan en este equipo">{sinLeer ? 'sin contar' : `${pend} ${pend === 1 ? 'pendiente' : 'pendientes'}`}</span>
+        {auditorias ? <span className="cifra pend" title="Auditorías internas firmadas que esperan señal">{auditorias} por enviar</span> : null}
       </div>
       <div className="respaldo-acc">
         {s.accion === 'login' ? <button type="button" className="respaldo-btn" onClick={onLogin}>Iniciar sesión</button> : null}
@@ -133,6 +152,24 @@ export function RespaldoAviso({ status = {}, conSesion, demo, slug, email, sinFi
         ) : null}
       </div>
     </div>
+  </>)
+}
+
+/** Lo que falta por subir, siempre a la vista: aparece cuando la barra queda fuera de la pantalla al bajar por el formulario. */
+function PorSubirFijo({ cola, caja }) {
+  const [barraVisible, setBarraVisible] = useState(true)
+  useEffect(() => {
+    if (!caja.current || typeof IntersectionObserver === 'undefined') return
+    const o = new IntersectionObserver(([e]) => setBarraVisible(e.isIntersecting))
+    o.observe(caja.current)
+    return () => o.disconnect()
+  }, [caja])
+  if (barraVisible || !cola || !(cola.sinLeer || cola.total)) return null
+  return (
+    <button type="button" className={'por-subir-fijo' + (cola.sinLeer ? ' err' : '')} onClick={() => caja.current?.scrollIntoView({ block: 'center' })}
+      aria-label={(cola.sinLeer ? 'No se pudo leer lo guardado' : `${cola.total} por subir`) + ': ver el respaldo'}>
+      <Icono n={cola.sinLeer ? 'report_problem' : 'cloud_upload'} />{cola.sinLeer ? 'Sin leer' : `${cola.total} por subir`}
+    </button>
   )
 }
 

@@ -3,7 +3,8 @@ import { CertForm, useCertCapture, readFormFromContainer, progresoDe } from './e
 import { Icono } from './eudr-react/CertForm.jsx'
 import { rehidratarVersiones, enContexto, visibleParaCuenta } from './eudr-react/capture/cert-offline-engine.js'
 import { buildCertReadyPreviewHtml } from './eudr-react/capture/export-policy.js'
-import { engine, activarCuenta, setCaptureSession, db, traerDelServidor, limpiarRespaldadoDelEquipo, clasificarError, versionesSinFincaValida, pasarAFinca, sinRespaldar } from './engine.js'
+import { engine, activarCuenta, setCaptureSession, db, traerDelServidor, limpiarRespaldadoDelEquipo, clasificarError, versionesSinFincaValida, pasarAFinca } from './engine.js'
+import { porSubir, usePorSubir, enPalabras } from './porSubir.js'
 import { RespaldoAviso, IntegridadCadena } from './Respaldo.jsx'
 import { supabase, marcarIdaOAuth, olvidarIdaOAuth } from './supabase.js'
 import { POLIGONO_EJEMPLO } from './eudr-react/poligono-ejemplo.js'
@@ -114,12 +115,12 @@ function groupByCert(schemas) {
   return g
 }
 
-function SyncBadge({ status }) {
+function SyncBadge({ status, sinLeer }) {
   const { pending = 0, failed = 0, synced = 0, offline } = status || {}
   return (
     <div className={'badge ' + (offline ? 'off' : 'on')}>
       <span className="pulse" />{offline ? 'sin conexión' : 'en línea'}
-      <small>· {pending} pend · {failed} fall · {synced} sync</small>
+      <small>{sinLeer ? '· sin leer lo guardado' : `· ${pending} pend · ${failed} fall · ${synced} sync`}</small>
     </div>
   )
 }
@@ -448,6 +449,7 @@ export default function App() {
   const [ready, setReady] = useState(false)
   const [entrada, setEntrada] = useState(null) // { correo, responder }: enlace «Abrir aparte» que pide confirmar la cuenta
   const { status, flush } = useCertCapture(engine)
+  const cola = usePorSubir(user?.id)
   const effEmail = user?.email || (demo ? 'demo@vg.local' : null)
 
   // contexto piloto (en producción viene del tenant + visor)
@@ -601,8 +603,9 @@ export default function App() {
     if (!confirmado) {
       setSalida('saliendo')
       try { await Promise.race([flush(), new Promise(r => setTimeout(r, 8000))]) } catch {}
-      const n = await sinRespaldar().catch(() => 0)
-      if (n) { setSalida({ pendientes: n }); return }
+      // si no se pudo contar, tampoco se sale en silencio (antes un fallo de lectura contaba como cero)
+      const { seguro, estado } = await porSubir.puedeSalir()
+      if (!seguro) { setSalida({ pendientes: estado.total ?? '?', cola: estado }); return }
     }
     setSalida('saliendo')
     try { await limpiarRespaldadoDelEquipo() } catch { /* no impide salir */ }
@@ -740,10 +743,10 @@ export default function App() {
     <div className="overlay" onClick={() => setSalida(null)}>
       <div className="sheet" onClick={e => e.stopPropagation()} role="alertdialog" aria-labelledby="salida-titulo">
         <div className="sheet-head">
-          <strong id="salida-titulo"><Icono n="warning" />Quedan {salida.pendientes} {salida.pendientes === 1 ? 'versión' : 'versiones'} sin respaldar</strong>
+          <strong id="salida-titulo"><Icono n="warning" />{salida.cola.total === null ? 'No se pudo leer lo guardado en este equipo' : `${salida.cola.total === 1 ? 'Queda' : 'Quedan'} ${enPalabras(salida.cola)} sin respaldar`}</strong>
         </div>
         <div className="tablero">
-          <p>Están guardadas solo en este equipo y todavía no llegaron al servidor.</p>
+          <p>{salida.cola.total === null ? 'No se sabe si falta algo por respaldar.' : 'Están solo en este equipo y todavía no llegaron al servidor.'}</p>
           <p className="muted">Si sales ahora, no se borran: se quedan en este teléfono y se respaldan cuando vuelvas a
             entrar con esta misma cuenta. Otra cuenta que entre aquí no las ve en la app. Lo que ya está respaldado, la finca elegida y el perfil
             pendiente sí se borran de este equipo.</p>
@@ -833,7 +836,7 @@ export default function App() {
         {(demo && !user) || (gruposQms || []).length ? <button className="link" onClick={() => setGrupo(true)}><Icono n="hub" />Mi grupo</button> : null}
         {(demo && !user) || hayAuditorias ? <button className="link" onClick={() => setMisAud(true)}><Icono n="fact_check" />Mis auditorías</button> : null}
         <a className="link" href="ayuda/" title="Ayuda en video: cada flujo en un video corto y su paso a paso"><Icono n="help" />Ayuda</a>
-        <SyncBadge status={status} />
+        <SyncBadge status={status} sinLeer={cola.sinLeer} />
         {!EMBEBIDO ? (
           <button className="link" disabled={salida === 'saliendo'} onClick={() => salir()}>{salida === 'saliendo' ? 'Saliendo…' : 'Salir'}</button>
         ) : null}
@@ -843,7 +846,7 @@ export default function App() {
       {!caps.esLector ? (
         <RespaldoAviso
           status={status} conSesion={!!user} demo={demo && !user} slug={slug} email={user?.email}
-          sinFincas={sinFincas} porPasar={porPasar} onPasar={pasar}
+          sinFincas={sinFincas} porPasar={porPasar} onPasar={pasar} cola={cola}
           onFlush={flush}
           onLogin={() => { setDemo(false); if (user) supabase.auth.signOut() }}
           onElegirFinca={() => { const el = document.getElementById('campo-finca'); if (el) { el.scrollIntoView({ block: 'center' }); el.focus() } }}
@@ -956,7 +959,7 @@ export default function App() {
       ) : null}
 
       {grupo ? <Grupo demo={demo && !user} email={effEmail} onClose={() => setGrupo(false)} /> : null}
-      {misAud ? <MisAuditorias api={apiQms(demo && !user)} demo={demo && !user} cuenta={user?.id} onClose={() => setMisAud(false)} /> : null}
+      {misAud ? <MisAuditorias api={apiQms(demo && !user)} demo={demo && !user} cuenta={user?.id} onClose={() => { setMisAud(false); porSubir.avisar() }} /> : null}
 
       {hojaSalida}
 

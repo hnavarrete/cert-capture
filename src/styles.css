@@ -313,6 +313,11 @@ button.link.demo-link:hover { color: var(--blue-dk); }
 .respaldo.warn .respaldo-ic { color: var(--warn); }
 .respaldo.err { background: var(--err-bg); border-color: #fecaca; color: var(--err-ink); position: sticky; top: 6px; z-index: 5; box-shadow: var(--shadow); }
 .respaldo.err .respaldo-ic { color: var(--err); }
+/* lo que falta por subir, cuando la barra queda fuera de la pantalla */
+.por-subir-fijo { position: fixed; z-index: 6; top: calc(8px + env(safe-area-inset-top, 0px)); right: 8px; min-height: 56px; padding: 0 16px;
+  display: inline-flex; align-items: center; gap: 8px; border: 1px solid #f6dca0; border-radius: 28px; background: var(--warn-bg); color: var(--warn-ink);
+  font: inherit; font-size: 15px; font-weight: 700; box-shadow: var(--shadow); cursor: pointer; }
+.por-subir-fijo.err { background: var(--err-bg); border-color: #fecaca; color: var(--err-ink); }
 @media (max-width: 520px) {
   .respaldo { grid-template-columns: auto 1fr; }
   .respaldo-cifras { grid-column: 2; justify-content: flex-start; }
