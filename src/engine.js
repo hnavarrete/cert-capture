@@ -74,7 +74,8 @@ const crearTransporte = (db, cuenta) => async function transport({ rows, photos 
   const { data: { session: authSession } } = await supabase.auth.getSession()
   if (!authSession) return { ok: false, skip: true, reason: 'sin sesión', error: { tipo: 'sin_sesion', mensaje: 'sin sesión' } }
   /* Solo sube el motor de la base en uso. Al volver la señal despiertan todos los que se crearon: sin esto, el de la base
-     común subía una versión mientras se mudaba a la de la cuenta, y la copia se subía otra vez. */
+     común subía lo mismo que ya se había copiado a la de la cuenta. (Si coincide con la mudanza, el servidor no duplica:
+     reconoce el local_id.) */
   if ((cuenta || '') !== activa) return { ok: false, skip: true, reason: 'base sin uso', error: { tipo: 'otra_cuenta', mensaje: 'espera a su cuenta' } }
   // lo de otra cuenta no se sube con esta sesión: espera a que su dueño vuelva a entrar
   const deOtra = { ok: false, skip: true, reason: 'otra cuenta', error: { tipo: 'otra_cuenta', mensaje: 'se guardó con otra cuenta; se respalda cuando esa cuenta entre en este equipo' } }
@@ -511,7 +512,9 @@ export async function copiaDelEquipo(email) {
   const partes = ['{"formato":"vg-cert-copia/1","creada":' + JSON.stringify(new Date().toISOString())
     + ',"versiones":' + JSON.stringify(filas) + ',"evidencias":[']
   for (const [b, id] of ids) {
-    const guardada = await b.cert_photos.get(id)
+    let guardada = await b.cert_photos.get(id)
+    // si aquí solo está la ficha (vino del servidor) y otra base tiene el archivo, la copia lleva el archivo
+    if (guardada && !guardada.blob) for (const otra of bases) { const g = await otra.cert_photos.get(id); if (g?.blob) { guardada = g; break } }
     if (!guardada) continue
     const { blob, ...ficha } = guardada
     let archivo = null
