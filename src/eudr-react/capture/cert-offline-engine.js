@@ -332,7 +332,7 @@ export function createCertOfflineEngine({ db, transport, getCompanyId = () => nu
     window.addEventListener('offline', () => emit())
   }
 
-  refreshCounts()
+  refreshCounts().catch(() => {})   // una base que no abre se dice al guardar; aquí no debe romper la carga
 
   return { saveResponse, flush, listResponses, getResponse, getLatestState, getPhotoBlob, verifyResponseChain, onStatus, refreshCounts, statusSnapshot }
 }

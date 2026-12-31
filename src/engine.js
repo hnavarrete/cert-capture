@@ -15,12 +15,20 @@ export function setCaptureSession({ slug, email }) {
 }
 export function getCaptureSession() { return { ...session } }
 
-const db = new Dexie('vg-cert-capture')
-db.version(1).stores({
-  cert_responses: '++_idb_id,local_id,form_key,sync_status,created_at',
-  cert_photos: 'photo_id,local_id',
-  cert_sync_queue: 'queue_id,local_id'
-})
+/* 🔴 UNA BASE LOCAL POR CUENTA (31-dic-2026). Antes todas las cuentas de un teléfono compartían `vg-cert-capture`.
+   Ahora cada una tiene la suya, `vg-cert-capture-<user.id>`, y la común queda para la demostración y para lo que
+   todavía no reclama su dueño. Cada base tiene su propio motor y su propio transporte (crearMotor): un respaldo que
+   quedó a medias al cambiar de cuenta termina de anotar en SU base, nunca en la de quien entró después. */
+const BASE_COMUN = 'vg-cert-capture'
+function abrirBase(nombre) {
+  const d = new Dexie(nombre)
+  d.version(1).stores({
+    cert_responses: '++_idb_id,local_id,form_key,sync_status,created_at',
+    cert_photos: 'photo_id,local_id',
+    cert_sync_queue: 'queue_id,local_id'
+  })
+  return d
+}
 
 const BUCKET = 'cert-evidencias'
 // El linaje de versiones (de qué versión parte cada guardado) viaja dentro de `data` con esta clave: la tabla del
@@ -57,7 +65,7 @@ function extDe(mime) {
 }
 
 // transport: sube cada fila a la RPC public.cert_upsert_response (upsert por local_id + sellado server-side).
-async function transport({ rows, photos }) {
+const crearTransporte = (db, cuenta) => async function transport({ rows, photos }) {
   // sin sesión autenticada (p. ej. modo demo) no se intenta el RPC: el dato queda en IDB (no se
   // pierde, R2) y se sincroniza cuando el usuario inicie sesión con acceso a la finca.
   /* 🔴 6-oct-2026: aquí antes decía `const { data: { session } } = …`, que TAPABA la variable de módulo
@@ -65,6 +73,10 @@ async function transport({ rows, photos }) {
      tiene slug: sin finca en la fila, el client_slug salía null y el servidor lo rechazaba. */
   const { data: { session: authSession } } = await supabase.auth.getSession()
   if (!authSession) return { ok: false, skip: true, reason: 'sin sesión', error: { tipo: 'sin_sesion', mensaje: 'sin sesión' } }
+  // lo de otra cuenta no se sube con esta sesión: espera a que su dueño vuelva a entrar
+  const deOtra = { ok: false, skip: true, reason: 'otra cuenta', error: { tipo: 'otra_cuenta', mensaje: 'se guardó con otra cuenta; se respalda cuando esa cuenta entre en este equipo' } }
+  if (cuenta && authSession.user?.id !== cuenta) return deOtra
+  if (!cuenta && rows.some(r => !visibleParaCuenta(r, { email: authSession.user?.email, company_id: null }))) return deOtra
   const serverIds = {}
   for (const row of rows) {
     /* 23-dic-2026 (revisión de seguridad): la finca de la sesión solo se le pone a una fila de la misma cuenta.
@@ -151,9 +163,9 @@ async function transport({ rows, photos }) {
   return { ok: true, serverIds }
 }
 
-const base = createCertOfflineEngine({
+const crearMotor = (db, cuenta) => createCertOfflineEngine({
   db,
-  transport,
+  transport: crearTransporte(db, cuenta),
   getCompanyId: () => session.slug,        // se persiste como company_id; el transport lo usa como client_slug
   getUser: () => ({ email: session.email }),
   // Capa 1 antifraude: evalúa plausibilidad OFFLINE al guardar (no bloquea; marca el nivel de riesgo)
@@ -161,6 +173,99 @@ const base = createCertOfflineEngine({
     try { return evaluateRules(buildAntifraudeCtxEUDR(record)) } catch { return null }
   }
 })
+
+const motores = new Map()   // cuenta ('' = la común) → { db, base }
+function motorDe(cuenta) {
+  if (!motores.has(cuenta)) {
+    const d = abrirBase(cuenta ? `${BASE_COMUN}-${cuenta}` : BASE_COMUN)
+    motores.set(cuenta, { db: d, base: crearMotor(d, cuenta || null) })
+  }
+  return motores.get(cuenta)
+}
+
+// `db` y `base` son SIEMPRE los de la cuenta activa. Se exporta `db` como enlace vivo: quien la importa ve el cambio.
+let activa = ''
+let { db, base } = motorDe('')
+const oyentes = new Set()
+let soltarEstado = base.onStatus(s => oyentes.forEach(fn => { try { fn(s) } catch {} }))
+
+let turnoCuenta = 0
+/**
+ * Pone en uso la base local de una cuenta (sin cuenta: la común). Se llama ANTES de mostrar la app a esa cuenta.
+ * Primero trae de la base común lo que es suyo. Si eso falla, la cuenta entra igual y se reintenta al respaldar:
+ * lo que no se pudo traer sigue intacto en la común.
+ */
+export async function activarCuenta(user) {
+  const mio = ++turnoCuenta
+  let cuenta = user?.id || ''
+  if (cuenta === activa) return
+  let m = motorDe(cuenta)
+  if (cuenta) {
+    try { await m.db.open(); await traerDeLaComun(m, user.email) }
+    catch (e) {   // sin su base se trabaja en la común (nunca en la de la cuenta anterior): guardar no se impide (R1)
+      console.warn('[base local] no se pudo abrir la de la cuenta:', e?.message || e)
+      cuenta = ''; m = motorDe('')
+    }
+  }
+  if (mio !== turnoCuenta) return   // mientras tanto entró o salió otra cuenta: manda la última
+  activa = cuenta
+  db = m.db; base = m.base
+  soltarEstado()
+  soltarEstado = base.onStatus(s => oyentes.forEach(fn => { try { fn(s) } catch {} }))
+  await base.refreshCounts()
+}
+
+let faltaTraer = null   // { m, email } si la última mudanza no terminó
+async function traerDeLaComun(m, email) {
+  try { const n = await mudarALaCuenta(motorDe('').db, m.db, email); faltaTraer = null; return n }
+  catch (e) { faltaTraer = { m, email }; console.warn('[base local] lo de la base común se traerá después:', e?.message || e); return 0 }
+}
+
+/**
+ * Pasa de la base común a la de la cuenta lo que es de ella: lo que guardó, lo que trajo del servidor y, como hasta
+ * ahora, lo de la demostración y lo que no tiene autor («inicia sesión para respaldar»). Lo de otra cuenta se queda
+ * donde está hasta que esa cuenta entre.
+ *
+ * 🔴 Copia, comprueba y solo entonces borra (R1). IndexedDB no tiene transacciones entre dos bases: si se corta a la
+ * mitad, la próxima vez encuentra lo ya copiado por su local_id, no lo duplica y termina de borrar.
+ * @returns {Promise<number>} versiones que salieron de la base común.
+ */
+export async function mudarALaCuenta(origen, destino, email) {
+  const correo = String(email || '').toLowerCase()
+  if (!correo) return 0
+  const todas = await origen.cert_responses.toArray()
+  const mias = todas.filter(r => r.local_id && visibleParaCuenta(r, { email: correo, company_id: null }))
+  if (!mias.length) return 0
+  const locales = new Set(mias.map(r => r.local_id))
+  const refs = r => (r.fotos || []).map(f => f && f.photo_id).filter(Boolean)
+  // evidencias: las propias de esas versiones y las que heredan de otra versión. Primero solo las claves, y de una
+  // en una después: juntar todos los archivos en memoria podría cerrar la app en un teléfono modesto.
+  const idsFotos = [...new Set([...mias.flatMap(refs), ...await origen.cert_photos.where('local_id').anyOf([...locales]).primaryKeys()])]
+  for (const id of idsFotos) {
+    const p = await origen.cert_photos.get(id)
+    if (!p) continue
+    await destino.transaction('rw', destino.cert_photos, async () => { if (!(await destino.cert_photos.get(id))) await destino.cert_photos.add(p) })
+    const q = await destino.cert_photos.get(id)
+    if (p.blob && q?.blob?.size !== p.blob.size) throw new Error('una evidencia no se copió completa')
+  }
+  const cola = (await origen.cert_sync_queue.toArray()).filter(q => locales.has(q.local_id))
+  await destino.transaction('rw', destino.cert_responses, destino.cert_sync_queue, async () => {
+    for (const { _idb_id, ...r } of mias) if (!(await destino.cert_responses.where('local_id').equals(r.local_id).first())) await destino.cert_responses.add(r)
+    if (cola.length) await destino.cert_sync_queue.bulkPut(cola)
+  })
+  const llegaron = await destino.cert_responses.where('local_id').anyOf([...locales]).count()
+  if (llegaron < locales.size) throw new Error('no llegaron todas las versiones')
+  await origen.transaction('rw', origen.cert_responses, origen.cert_photos, origen.cert_sync_queue, async () => {
+    await origen.cert_responses.bulkDelete(mias.map(r => r._idb_id))
+    const quedan = await origen.cert_responses.toArray()
+    const enUso = new Set(quedan.flatMap(refs)), vivas = new Set(quedan.map(r => r.local_id))
+    const sobran = []
+    for (const id of idsFotos) { const p = await origen.cert_photos.get(id); if (p && !enUso.has(id) && !vivas.has(p.local_id)) sobran.push(id) }
+    await origen.cert_photos.bulkDelete(sobran)
+    await origen.cert_sync_queue.bulkDelete(cola.map(q => q.queue_id))
+  })
+  return mias.length
+}
 
 // promesa con tope de tiempo: sin señal o con red lenta, la app no se queda esperando al servidor
 function conTope(promesa, ms) {
@@ -188,14 +293,15 @@ export async function traerDelServidor(form_key = null) {
   const c = await contexto()
   if (!c.slug) return { ok: false, motivo: c.motivo }
   const quien = String(session.email || '').toLowerCase() || null   // se fija antes de pedir (no después)
+  const { db: local, base: motor } = motores.get(activa)            // y la base también: si cambia la cuenta, no se mezcla
   const { data, error } = await supabase.rpc('cert_mis_respuestas', { p_client_slug: c.slug, p_form_key: form_key || null })
   if (error) return { ok: false, error: clasificarError(error) }
   // si mientras tanto cambió la cuenta o la finca, lo traído no se guarda: sería de otra sesión
-  if ((String(session.email || '').toLowerCase() || null) !== quien || session.slug !== c.slug) return { ok: false, motivo: 'cambio_de_cuenta' }
+  if ((String(session.email || '').toLowerCase() || null) !== quien || session.slug !== c.slug || local !== db) return { ok: false, motivo: 'cambio_de_cuenta' }
   let nuevas = 0
   for (const r of (Array.isArray(data) ? data : [])) {
     if (!r || !r.local_id) continue
-    if (await db.cert_responses.where('local_id').equals(r.local_id).first()) continue   // ya está en este equipo
+    if (await local.cert_responses.where('local_id').equals(r.local_id).first()) continue   // ya está en este equipo
     const d = { ...(r.data || {}) }
     const version_de = d[CLAVE_VERSION_DE] || null
     delete d[CLAVE_VERSION_DE]
@@ -203,8 +309,8 @@ export async function traerDelServidor(form_key = null) {
     for (const f of (Array.isArray(r.fotos) ? r.fotos : [])) {
       if (!f || !f.photo_id) continue
       fotos.push({ field: f.field, photo_id: f.photo_id })
-      if (!(await db.cert_photos.get(f.photo_id))) {
-        await db.cert_photos.put({
+      if (!(await local.cert_photos.get(f.photo_id))) {
+        await local.cert_photos.put({
           photo_id: f.photo_id, local_id: r.local_id, field: f.field, blob: null, mime: f.mime || null,
           name: f.name || null, path: f.path || null, bucket: f.bucket || BUCKET, sha256: f.sha256 || null,
           sync_status: 'synced', remota: true
@@ -212,7 +318,7 @@ export async function traerDelServidor(form_key = null) {
       }
     }
     const ts = Date.parse(r.timestamp_creacion || r.created_at) || Date.now()
-    await db.cert_responses.put({
+    await local.cert_responses.put({
       local_id: r.local_id, form_key: r.form_key, certificacion: r.certificacion || null,
       company_id: r.client_slug, productor_id: r.producer_id || null, finca_id: r.finca_id || null,
       data: d, fotos, version_de, geom: null, Email_Usuario: null,
@@ -223,7 +329,7 @@ export async function traerDelServidor(form_key = null) {
     })
     nuevas++
   }
-  if (nuevas) await base.refreshCounts()
+  if (nuevas) await motor.refreshCounts()
   return { ok: true, nuevas, total: Array.isArray(data) ? data.length : 0 }
 }
 
@@ -267,6 +373,7 @@ export async function urlEvidencia(photo_id) {
  * @returns {Promise<{ borradas: number, evidencias: number, quedan: number }>}
  */
 export async function limpiarRespaldadoDelEquipo() {
+  const { db, base } = motores.get(activa)   // fija para toda la limpieza
   const r = await db.transaction('rw', db.cert_responses, db.cert_photos, db.cert_sync_queue, async () => {
     const todas = await db.cert_responses.toArray()
     const quedan = todas.filter(x => x.sync_status !== 'synced')
@@ -311,6 +418,7 @@ export async function versionesSinFincaValida(fincas, email) {
  */
 export async function pasarAFinca(destino, fincas, email) {
   if (!destino || !(fincas || []).includes(destino)) return 0
+  const { db, base } = motores.get(activa)
   const filas = await versionesSinFincaValida(fincas, email)
   await db.transaction('rw', db.cert_responses, async () => {
     for (const r of filas) {
@@ -340,6 +448,7 @@ const enBase64 = blob => new Promise((res, rej) => {
    Sin cuenta (o en la demostración), solo lo de la demostración y lo que no tiene autor. */
 export async function copiaDelEquipo(email) {
   const correo = String(email || '').toLowerCase()
+  const { db } = motores.get(activa)
   // lo traído del servidor ya está respaldado: entra solo en la copia de la cuenta que lo trajo
   const propia = r => visibleParaCuenta(r, { email: correo, company_id: null })   // sin finca: solo lo propio
   const filas = (await db.cert_responses.toArray()).filter(propia)
@@ -358,16 +467,22 @@ export async function copiaDelEquipo(email) {
   return { blob: new Blob(partes, { type: 'application/json' }), versiones: filas.length, evidencias, ilegibles }
 }
 
-/* PENDIENTE (13-oct-2026): separar la base local por cuenta (`vg-cert-capture-<user.id>`). No se hizo aquí porque
-   el motor y la base se crean una sola vez al cargar el módulo (y la app, el tablero y la bóveda importan `db`
-   directo): habría que recrearlos al cambiar de cuenta y migrar lo pendiente de la base común sin perder nada.
-   Mientras tanto, lo pendiente que quede al salir lo puede ver (y respaldar, si tiene acceso a esa finca) la
-   próxima cuenta que entre en este equipo; por eso «Salir» avisa antes. */
-
 /* El motor que usa la app. Al abrir un formulario (getLatestState), antes de leer el equipo trae del servidor lo
    que falte, con un tope de 6 s: sin señal o con el servidor lento, se abre con lo que hay en el equipo. */
 export const engine = {
-  ...base,
+  // cada llamada va al motor de la cuenta activa EN ESE MOMENTO: no se copian sus funciones una sola vez
+  saveResponse: a => base.saveResponse(a),
+  async flush() {
+    if (faltaTraer && faltaTraer.m.db === db) { await traerDeLaComun(faltaTraer.m, faltaTraer.email); await base.refreshCounts() }
+    return base.flush()
+  },
+  listResponses: k => base.listResponses(k),
+  getResponse: id => base.getResponse(id),
+  getPhotoBlob: id => base.getPhotoBlob(id),
+  verifyResponseChain: k => base.verifyResponseChain(k),
+  refreshCounts: () => base.refreshCounts(),
+  statusSnapshot: () => base.statusSnapshot(),
+  onStatus(fn) { oyentes.add(fn); fn(base.statusSnapshot()); return () => oyentes.delete(fn) },
   async getLatestState(form_key, ctx) {
     try { await conTope(traerDelServidor(form_key), 6000) } catch { /* nunca bloquea abrir el formulario */ }
     return base.getLatestState(form_key, ctx)

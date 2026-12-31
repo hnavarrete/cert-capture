@@ -8,6 +8,14 @@ import { supabase, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase.js'
 
 const HANDOFF_PARAM = 'vg_handoff'
 
+// el correo de la cuenta que viene en el token (solo para mostrarlo; quien valida el token es el servidor)
+function correoDelToken(token) {
+  try {
+    const p = String(token).split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
+    return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(p), c => c.charCodeAt(0)))).email || null
+  } catch { return null }
+}
+
 /**
  * Handoff SSO "Abrir aparte": cuando el APK abre cert STANDALONE en el navegador, la URL trae
  * `?vg_handoff=<code>` (code opaco one-time; el JWT JAMÁS va en la URL). Lo canjea por una sesión
@@ -15,8 +23,14 @@ const HANDOFF_PARAM = 'vg_handoff'
  * (from-01-to-05-…-DESBLOQUEO-handoff-inline; espejo de consumeSsoHandoff de #06 commit 7da0ad6).
  * NUNCA lanza: ante error degrada al login normal (cero regresión). Single-use: limpia la URL siempre.
  * Devuelve true si adoptó una sesión por handoff.
+ *
+ * 🔴 ENTRADA FORZADA (31-dic-2026). Cualquier cuenta puede generar un código suyo y mandar el enlace: quien lo
+ * abría entraba a la cuenta DEL OTRO sin darse cuenta, y lo que levantara se guardaba allí. Ahora, igual que Campo,
+ * Agroclima y AgriOps: con una sesión ya abierta el código se descarta sin gastarlo; sin sesión, se pregunta
+ * «¿Entrar como <correo>?» ANTES de adoptarla.
+ * @param {(correo: string) => Promise<boolean>} confirmar - pregunta a la persona; sin respuesta afirmativa no se entra.
  */
-export async function consumeHandoffIfPresent() {
+export async function consumeHandoffIfPresent(confirmar) {
   try {
     if (typeof window === 'undefined') return false
     const url = new URL(window.location.href)
@@ -25,6 +39,8 @@ export async function consumeHandoffIfPresent() {
     // limpia el code de la URL SIEMPRE (single-use, anti-leak), pase lo que pase con el canje
     url.searchParams.delete(HANDOFF_PARAM)
     try { window.history.replaceState({}, document.title, url.toString()) } catch {}
+    const { data: previa } = await supabase.auth.getSession()
+    if (previa?.session) return false   // ya hay una cuenta en este navegador: no se cambia por un enlace
     const resp = await fetch(`${SUPABASE_URL}/functions/v1/sso-handoff-exchange`, {
       method: 'POST',
       headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'content-type': 'text/plain' },
@@ -35,6 +51,8 @@ export async function consumeHandoffIfPresent() {
     const access_token = s?.access_token || s?.session?.access_token
     const refresh_token = s?.refresh_token || s?.session?.refresh_token
     if (access_token && refresh_token) {
+      const correo = correoDelToken(access_token)
+      if (!correo || typeof confirmar !== 'function' || !(await confirmar(correo))) return false
       const { error } = await supabase.auth.setSession({ access_token, refresh_token })
       if (error) { console.warn('[handoff] setSession:', error.message); return false }
       return true

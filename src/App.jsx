@@ -3,7 +3,7 @@ import { CertForm, useCertCapture, readFormFromContainer, progresoDe } from './e
 import { Icono } from './eudr-react/CertForm.jsx'
 import { rehidratarVersiones, enContexto, visibleParaCuenta } from './eudr-react/capture/cert-offline-engine.js'
 import { buildCertReadyPreviewHtml } from './eudr-react/capture/export-policy.js'
-import { engine, setCaptureSession, db, traerDelServidor, limpiarRespaldadoDelEquipo, clasificarError, versionesSinFincaValida, pasarAFinca } from './engine.js'
+import { engine, activarCuenta, setCaptureSession, db, traerDelServidor, limpiarRespaldadoDelEquipo, clasificarError, versionesSinFincaValida, pasarAFinca } from './engine.js'
 import { RespaldoAviso, IntegridadCadena } from './Respaldo.jsx'
 import { supabase } from './supabase.js'
 import { POLIGONO_EJEMPLO } from './eudr-react/poligono-ejemplo.js'
@@ -434,6 +434,7 @@ export default function App() {
   const [demo, setDemo] = useState(() => { try { return new URLSearchParams(window.location.search).has('demo') } catch { return false } })
   const [avisoC1, setAvisoC1] = useState(null)   // C1: contrasena en filtraciones. Avisa, no bloquea.
   const [ready, setReady] = useState(false)
+  const [entrada, setEntrada] = useState(null) // { correo, responder }: enlace «Abrir aparte» que pide confirmar la cuenta
   const { status, flush } = useCertCapture(engine)
   const effEmail = user?.email || (demo ? 'demo@vg.local' : null)
 
@@ -471,13 +472,20 @@ export default function App() {
       const mio = ++turno
       const falta = await faltaSegundoFactor(session).catch(() => !!session)
       if (!mounted || mio !== turno) return
+      // la base local de ESTA cuenta queda en uso antes de pintar la app; sin sesión (o sin segundo factor), la común
+      await activarCuenta(falta ? null : session?.user)
+      if (!mounted || mio !== turno) return
       setSesionUser(session?.user || null)
       setAal(falta ? 'falta' : 'ok')
     }
     ;(async () => {
       // Handoff SSO "Abrir aparte": si el APK abrió cert standalone con ?vg_handoff=<code>, canjea el
       // code por sesión ANTES de leerla → no re-login. Si no hay code o falla, es no-op (login normal).
-      try { await consumeHandoffIfPresent() } catch { /* nunca bloquea */ }
+      try {
+        await consumeHandoffIfPresent(correo => new Promise(res => {
+          if (mounted) setEntrada({ correo, responder: v => { setEntrada(null); res(v) } }); else res(false)
+        }))
+      } catch { /* nunca bloquea */ }
       // Si estamos embebidos en el shell del APK, adopta la sesión del shell (postMessage) ANTES de leerla.
       // Fuera del iframe es no-op → la app standalone sigue igual (login Google normal).
       try { await adoptShellSessionIfEmbedded() } catch { /* nunca bloquea */ }
@@ -496,6 +504,7 @@ export default function App() {
   async function revisarNivel() {
     const { data } = await supabase.auth.getSession()
     const falta = await faltaSegundoFactor(data.session).catch(() => !!data.session)
+    await activarCuenta(falta ? null : data.session?.user)
     setSesionUser(data.session?.user || null)
     setAal(falta ? 'falta' : 'ok')
   }
@@ -719,8 +728,8 @@ export default function App() {
         </div>
         <div className="tablero">
           <p>Están guardadas solo en este equipo y todavía no llegaron al servidor.</p>
-          <p className="muted">Si sale ahora, no se borran: se quedan en este teléfono hasta que se respalden, y
-            quien use el equipo después podría verlas. Lo que ya está respaldado, la finca elegida y el perfil
+          <p className="muted">Si sales ahora, no se borran: se quedan en este teléfono y se respaldan cuando vuelvas a
+            entrar con esta misma cuenta. Otra cuenta que entre aquí no las ve en la app. Lo que ya está respaldado, la finca elegida y el perfil
             pendiente sí se borran de este equipo.</p>
           <div className="export-bar">
             <button type="button" className="primary" onClick={() => { setSalida(null); flush() }}>
@@ -732,6 +741,15 @@ export default function App() {
     </div>
   ) : null
 
+  if (entrada) return (
+    <div className="wrap"><div className="card login">
+      <h1>¿Entrar como {entrada.correo}?</h1>
+      <p className="muted">Este enlace abre Certificaciones con esa cuenta y lo que levantes se guardará en ella. Si no
+        es la tuya, no entres.</p>
+      <button type="button" className="google" onClick={() => entrada.responder(true)}>Sí, es mi cuenta</button>
+      <button type="button" className="link" style={{ marginTop: 10 }} onClick={() => entrada.responder(false)}>No, usar otra cuenta</button>
+    </div></div>
+  )
   if (!ready) return <div className="wrap"><div className="card">Cargando…</div></div>
   // Sesión abierta sin el segundo factor: ni la app ni ninguna llamada con sesión hasta verificar el código.
   // Embebido, «Usar otra cuenta» no cierra la sesión (es la del shell): recarga el módulo, igual que SinAcceso.

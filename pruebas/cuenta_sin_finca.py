@@ -37,7 +37,7 @@ def sin_finca(pw):
         caso('(h1) cuenta sin finca: se dice y no se intenta', nivel == 'warn' and apagado and not s.payloads and not s.subidas,
              f'barra «{txt}» · campo apagado={apagado} · intentos={len(s.payloads) + len(s.subidas)}')
         # 23-dic-2026: una captura de OTRA cuenta en el mismo teléfono no sale en la copia de esta cuenta
-        p.evaluate("""() => new Promise((ok, mal) => { const q = indexedDB.open('vg-cert-capture'); q.onerror = mal;
+        p.evaluate("""() => new Promise((ok, mal) => { const q = indexedDB.open('vg-cert-capture-00000000-0000-4000-8000-000000000001'); q.onerror = mal;
             q.onsuccess = () => { const t = q.result.transaction('cert_responses', 'readwrite');
               t.objectStore('cert_responses').add({ local_id: 'ajena-1', form_key: 'x', sync_status: 'pending', created_at: new Date().toISOString(),
                 Email_Usuario: 'otra.persona@ejemplo.test', data: {} });
@@ -57,7 +57,7 @@ def sin_finca(pw):
         caso('(h2) copia del equipo completa', len(c['versiones']) == 1 and igual and 'sec_3.fv_smart_03_02.estado' in c['versiones'][0]['data'],
              f'{d.value.suggested_filename} · versiones={len(c["versiones"])} · evidencia idéntica byte a byte={igual}')
         # las dos filas inyectadas se quitan: la de «traída del servidor» cuenta como respaldada y adelantaría la espera de (h3)
-        p.evaluate("""() => new Promise((ok, mal) => { const q = indexedDB.open('vg-cert-capture'); q.onerror = mal;
+        p.evaluate("""() => new Promise((ok, mal) => { const q = indexedDB.open('vg-cert-capture-00000000-0000-4000-8000-000000000001'); q.onerror = mal;
             q.onsuccess = () => { const t = q.result.transaction('cert_responses', 'readwrite'), st = t.objectStore('cert_responses');
               st.openCursor().onsuccess = e => { const c = e.target.result; if (!c) return;
                 if (['ajena-1', 'traida-por-otra'].includes(c.value.local_id)) c.delete(); c.continue() };
@@ -80,7 +80,7 @@ def marcada_con_otra(pw, ajena=False):
         esperar_barra(p, 'no tiene permiso')
         hash1 = s.payloads[-1]['audit_hash']
         if ajena:
-            p.evaluate("""() => new Promise((ok, mal) => { const a = indexedDB.open('vg-cert-capture'); a.onerror = mal; a.onsuccess = () => {
+            p.evaluate("""() => new Promise((ok, mal) => { const a = indexedDB.open('vg-cert-capture-00000000-0000-4000-8000-000000000001'); a.onerror = mal; a.onsuccess = () => {
               const t = a.result.transaction('cert_responses', 'readwrite'), o = t.objectStore('cert_responses'), q = o.getAll()
               q.onsuccess = () => { for (const r of q.result) { r.Email_Usuario = 'otra@persona.test'; o.put(r) } }; t.oncomplete = () => ok() } })""")
         s.fincas = [FINCA]; s.payloads.clear(); s.subidas.clear()

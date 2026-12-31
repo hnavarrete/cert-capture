@@ -92,12 +92,12 @@ def abrir_con(pw, servidor, ses):
 
 
 def contar_idb(p, almacen='cert_responses', filtro=None):
-    return p.evaluate("""([almacen, filtro]) => new Promise(res => {
-      const r = indexedDB.open('vg-cert-capture')
+    return p.evaluate("""([almacen, filtro, base]) => new Promise(res => {
+      const r = indexedDB.open(base)
       r.onsuccess = () => { const tx = r.result.transaction(almacen); const q = tx.objectStore(almacen).getAll()
         q.onsuccess = () => res(q.result.filter(x => !filtro || x.sync_status === filtro).length) }
       r.onerror = () => res(-1)
-    })""", [almacen, filtro])
+    })""", [almacen, filtro, rs.BASE_CUENTA])
 
 
 def claves_vg(p):
