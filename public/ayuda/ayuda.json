@@ -1,7 +1,7 @@
 {
  "producto": "VG Certificaciones™",
- "version": 19,
- "actualizado": "miércoles 23 de diciembre de 2026, 17:59",
+ "version": 20,
+ "actualizado": "jueves 31 de diciembre de 2026, 14:28",
  "generado_por": "kit_video.py (vg-agriops/docs/ayuda-video)",
  "base": "",
  "actores": [
@@ -396,7 +396,7 @@
    ],
    "probar": "https://cert.visiongeografica.com/?demo=1",
    "segundos": 42,
-   "nota": "En la demostración nada se sube al servidor: la barra se queda en amarillo con «Modo demo». Con una cuenta con acceso a la finca, la barra se pone en verde («Todo respaldado en el servidor») cuando no queda nada pendiente, y en el formulario aparece «Registro encadenado: íntegro (N versiones)»: un registro encadenado propio, verificable contra sí mismo.",
+   "nota": "En la demostración nada se sube al servidor: la barra se queda en amarillo con «Modo demo». Con una cuenta con acceso a la finca, la barra se pone en verde («Todo respaldado en el servidor») cuando no queda nada pendiente, y en el formulario aparece «Registro encadenado: íntegro (N versiones)»: un registro encadenado propio, verificable contra sí mismo. Al bajar por el formulario, si falta algo, un aviso fijo arriba a la derecha dice cuántas cosas quedan por subir; al tocarlo vuelve a la barra. También cuenta las auditorías internas firmadas que esperan señal. Si la app no puede leer lo guardado en el equipo, lo dice y no muestra un cero.",
    "video": "https://cert-videos.visiongeografica.com/productor-respaldo.mp4?v=202612231803",
    "portada": "https://cert-videos.visiongeografica.com/productor-respaldo.jpg?v=202612231803",
    "video_redes": "https://cert-videos.visiongeografica.com/redes/productor-respaldo-redes.mp4?v=202612231803"

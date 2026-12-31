@@ -402,7 +402,8 @@ flujo(id='productor-respaldo', orden=43, **P,
       nota='En la demostración nada se sube al servidor: la barra se queda en amarillo con «Modo demo». Con una cuenta con '
            'acceso a la finca, la barra se pone en verde («Todo respaldado en el servidor») cuando no queda nada pendiente, y '
            'en el formulario aparece «Registro encadenado: íntegro (N versiones)»: un registro encadenado propio, '
-           'verificable contra sí mismo.')
+           'verificable contra sí mismo.'
+             ' Al bajar por el formulario, si falta algo, un aviso fijo arriba a la derecha dice cuántas cosas quedan por subir; al tocarlo vuelve a la barra. También cuenta las auditorías internas firmadas que esperan señal. Si la app no puede leer lo guardado en el equipo, lo dice y no muestra un cero.')
 
 flujo(id='productor-sincronizar', orden=44, solo_texto=True, actor='productor', url=DEMO, probar=PUBLICA + '/',
       titulo='Respaldar en el servidor con tu cuenta y retomar desde otro equipo',
