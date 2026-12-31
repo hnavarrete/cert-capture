@@ -3,11 +3,11 @@ import { CertForm, useCertCapture, readFormFromContainer, progresoDe } from './e
 import { Icono } from './eudr-react/CertForm.jsx'
 import { rehidratarVersiones, enContexto, visibleParaCuenta } from './eudr-react/capture/cert-offline-engine.js'
 import { buildCertReadyPreviewHtml } from './eudr-react/capture/export-policy.js'
-import { engine, activarCuenta, setCaptureSession, db, traerDelServidor, limpiarRespaldadoDelEquipo, clasificarError, versionesSinFincaValida, pasarAFinca } from './engine.js'
+import { engine, activarCuenta, setCaptureSession, db, traerDelServidor, limpiarRespaldadoDelEquipo, clasificarError, versionesSinFincaValida, pasarAFinca, sinRespaldar } from './engine.js'
 import { RespaldoAviso, IntegridadCadena } from './Respaldo.jsx'
-import { supabase } from './supabase.js'
+import { supabase, marcarIdaOAuth } from './supabase.js'
 import { POLIGONO_EJEMPLO } from './eudr-react/poligono-ejemplo.js'
-import { adoptShellSessionIfEmbedded, estamosEmbebidos, consumeHandoffIfPresent } from './shell-bridge.js'
+import { adoptShellSessionIfEmbedded, estamosEmbebidos, entrarPorEnlace } from './shell-bridge.js'
 
 // ¿corremos embebidos en el shell del APK? (iframe). Gatea el comportamiento que NO aplica embebido:
 // el shell es dueño de la sesión y de la navegación → no cerramos sesión ni mostramos login propio.
@@ -137,6 +137,7 @@ function Login({ onDemo, onAvisoC1 }) {
       <VGLogin
         branding={{ tenantName: 'VG Certificaciones™' }}
         onGoogle={async () => {
+          marcarIdaOAuth()
           const { error } = await supabase.auth.signInWithOAuth({
             provider: 'google',
             options: { redirectTo: window.location.origin + window.location.pathname }
@@ -147,6 +148,7 @@ function Login({ onDemo, onAvisoC1 }) {
          * y código al correo, sobre la misma cuenta. Microsoft es el proveedor `azure` del proyecto (solo cuentas de
          * organización); una cuenta personal entra por el código al correo. */
         onMicrosoft={async () => {
+          marcarIdaOAuth()
           const { error } = await supabase.auth.signInWithOAuth({
             provider: 'azure',
             options: { scopes: 'email', redirectTo: window.location.origin + window.location.pathname }
@@ -235,7 +237,17 @@ function SinAcceso({ email, onSalir }) {
 }
 
 const CLAVE_PERFIL_PENDIENTE = 'vg_perfil_pendiente'
-const leerPerfilPendiente = () => { try { return JSON.parse(localStorage.getItem(CLAVE_PERFIL_PENDIENTE) || 'null') } catch { return null } }
+/* Lleva la cédula: es de la cuenta que lo escribió (31-dic-2026). El de otra cuenta, o uno viejo sin cuenta anotada, no se
+   registra a nombre de quien entra ahora ni se le muestra: se quita del equipo y esa persona lo vuelve a llenar. */
+const leerPerfilPendiente = (correo) => {
+  try {
+    const p = JSON.parse(localStorage.getItem(CLAVE_PERFIL_PENDIENTE) || 'null')
+    if (!p) return null
+    if (correo && String(p.cuenta || '').toLowerCase() === String(correo).toLowerCase()) return p
+    borrarPerfilPendiente()
+  } catch {}
+  return null
+}
 const borrarPerfilPendiente = () => { try { localStorage.removeItem(CLAVE_PERFIL_PENDIENTE) } catch {} }
 
 function mensajePerfil(codigo) {
@@ -301,7 +313,7 @@ function MiPerfilGate({ email, onListo, onOmitir, inicial = null, avisoInicial =
     if (r.ok) { borrarPerfilPendiente(); onListo(true); return }
     if (r.red) {
       // sin señal: se guarda en el dispositivo y se deja avanzar (R1: no bloquear). Se registra al volver la señal.
-      try { localStorage.setItem(CLAVE_PERFIL_PENDIENTE, JSON.stringify(d)) } catch {}
+      try { localStorage.setItem(CLAVE_PERFIL_PENDIENTE, JSON.stringify({ ...d, cuenta: email })) } catch {}
       setMsg('Sin señal: guardamos tu perfil en este dispositivo; se registrará la próxima vez que abras la app con señal.')
       setTimeout(() => onListo(true), 1600)
       return
@@ -467,7 +479,9 @@ export default function App() {
     /* El nivel se calcula ANTES de entregar el usuario: si se fijara primero, la app alcanzaría a pintarse con
        la sesión aal1. Cada cambio lleva su turno y solo el último se aplica. No se pasa por «Cargando…» en cada
        renovación del token: eso desmontaría el formulario y perdería lo escrito sin guardar. */
-    let turno = 0
+    let turno = 0, aplicado = 0, arrancado = false
+    // «Cargando…» se quita cuando terminó el arranque Y quedó aplicada la última sesión, no una anterior
+    const listo = () => { if (mounted && arrancado && aplicado === turno) setReady(true) }
     async function aplicarSesion(session) {
       const mio = ++turno
       const falta = await faltaSegundoFactor(session).catch(() => !!session)
@@ -477,12 +491,13 @@ export default function App() {
       if (!mounted || mio !== turno) return
       setSesionUser(session?.user || null)
       setAal(falta ? 'falta' : 'ok')
+      aplicado = mio; listo()
     }
     ;(async () => {
       // Handoff SSO "Abrir aparte": si el APK abrió cert standalone con ?vg_handoff=<code>, canjea el
       // code por sesión ANTES de leerla → no re-login. Si no hay code o falla, es no-op (login normal).
       try {
-        await consumeHandoffIfPresent(correo => new Promise(res => {
+        await entrarPorEnlace(correo => new Promise(res => {
           if (mounted) setEntrada({ correo, responder: v => { setEntrada(null); res(v) } }); else res(false)
         }))
       } catch { /* nunca bloquea */ }
@@ -490,8 +505,8 @@ export default function App() {
       // Fuera del iframe es no-op → la app standalone sigue igual (login Google normal).
       try { await adoptShellSessionIfEmbedded() } catch { /* nunca bloquea */ }
       const { data } = await supabase.auth.getSession()
+      arrancado = true
       await aplicarSesion(data.session)
-      if (mounted) setReady(true)
     })()
     /* Se difiere con setTimeout: en versiones anteriores de supabase-js, llamar a sus métodos DENTRO de este aviso
        podía trabarse (el aviso corría con el candado de la sesión tomado). La 2.108 instalada dice que ya es seguro;
@@ -586,7 +601,7 @@ export default function App() {
     if (!confirmado) {
       setSalida('saliendo')
       try { await Promise.race([flush(), new Promise(r => setTimeout(r, 8000))]) } catch {}
-      const n = await db.cert_responses.where('sync_status').anyOf('pending', 'failed').count().catch(() => 0)
+      const n = await sinRespaldar().catch(() => 0)
       if (n) { setSalida({ pendientes: n }); return }
     }
     setSalida('saliendo')
@@ -616,6 +631,7 @@ export default function App() {
   // la señal» y nada lo leía). Si el servidor lo rechaza, el formulario vuelve con el motivo y lo ya escrito.
   const [perfilInicial, setPerfilInicial] = useState(null) // { datos, aviso } para precargar el formulario
   useEffect(() => {
+    setPerfilInicial(null)   // lo que escribió otra cuenta no se le muestra a esta
     if (!user) { setPerfil('checking'); return }
     let on = true
     supabase.rpc('get_my_profile').then(async ({ data, error }) => {
@@ -623,7 +639,7 @@ export default function App() {
       if (error) { setPerfil('ok'); return } // RPC no disponible todavía → dormido, no molesta en producción
       const p = Array.isArray(data) ? data[0] : data
       const tiene = !!(p && (p.has_profile || p.profile_completo)) // contrato canónico get_my_profile (B2)
-      const pend = leerPerfilPendiente()
+      const pend = leerPerfilPendiente(user.email)
       if (tiene) { if (pend) borrarPerfilPendiente(); setPerfil('ok'); return }
       if (!pend) { setPerfil('necesita'); return }
       const r = await registrarPerfil(pend)
@@ -878,7 +894,7 @@ export default function App() {
           ) : null}
           {user && slug ? <IntegridadCadena formKey={formKey} refrescar={status.synced} /> : null}
           <CertForm
-            key={[formKey, slug, productor, finca].join('|')}
+            key={[user?.id || '', formKey, slug, productor, finca].join('|')}
             schema={schema}
             engine={engine}
             readonly={caps.esLector}

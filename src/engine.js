@@ -77,6 +77,9 @@ const crearTransporte = (db, cuenta) => async function transport({ rows, photos 
   const deOtra = { ok: false, skip: true, reason: 'otra cuenta', error: { tipo: 'otra_cuenta', mensaje: 'se guardó con otra cuenta; se respalda cuando esa cuenta entre en este equipo' } }
   if (cuenta && authSession.user?.id !== cuenta) return deOtra
   if (!cuenta && rows.some(r => !visibleParaCuenta(r, { email: authSession.user?.email, company_id: null }))) return deOtra
+  /* La subida entera usa la credencial de la cuenta que se acaba de comprobar. supabase-js pondría en cada petición la
+     sesión del momento: si alguien cambiara de cuenta entre una evidencia y la siguiente, se subiría a nombre de otra. */
+  const credencial = `Bearer ${authSession.access_token}`
   const serverIds = {}
   for (const row of rows) {
     /* 23-dic-2026 (revisión de seguridad): la finca de la sesión solo se le pone a una fila de la misma cuenta.
@@ -131,7 +134,7 @@ const crearTransporte = (db, cuenta) => async function transport({ rows, photos 
          este mismo respaldo llegó (y se cortó antes de la respuesta). La huella permite comprobar que es el mismo. */
       if (porSubir) {
         const { error: upErr } = await supabase.storage.from(BUCKET)
-          .upload(path, p.blob, { upsert: false, contentType: mime })
+          .upload(path, p.blob, { upsert: false, contentType: mime, headers: { Authorization: credencial } })
         if (upErr && !yaExiste(upErr)) return { ok: false, error: clasificarError(upErr) }
       }
       fotoRefs.push({ field: p.field, path, photo_id: p.photo_id, bucket: BUCKET, name: p.name || null, mime, sha256 })
@@ -156,7 +159,7 @@ const crearTransporte = (db, cuenta) => async function transport({ rows, photos 
       audit_hash: row.audit_hash || null,
       prev_hash: row.prev_hash || null
     }
-    const { data: id, error } = await supabase.rpc('cert_upsert_response', { p: payload })
+    const { data: id, error } = await supabase.rpc('cert_upsert_response', { p: payload }).setHeader('Authorization', credencial)
     if (error) return { ok: false, error: clasificarError(error) }
     serverIds[row.local_id] = id
   }
@@ -187,7 +190,16 @@ function motorDe(cuenta) {
 let activa = ''
 let { db, base } = motorDe('')
 const oyentes = new Set()
-let soltarEstado = base.onStatus(s => oyentes.forEach(fn => { try { fn(s) } catch {} }))
+let faltaTraer = null   // { m, email, n }: versiones de la cuenta que siguen en la base común porque la mudanza falló
+/* Lo que no se pudo traer se CUENTA como pendiente y se dice: sin esto, la barra diría «todo respaldado» y «Salir» no
+   avisaría. Con pendientes a la vista, la app reintenta sola cada 90 s y al tocar «Respaldar ahora». */
+function conLoQueFalta(s) {
+  if (!faltaTraer || faltaTraer.m.db !== db || !faltaTraer.n) return s
+  return { ...s, pending: s.pending + faltaTraer.n, total: s.total + faltaTraer.n,
+    lastError: { tipo: 'otro', mensaje: 'no se pudieron preparar todas las versiones de este equipo; puede faltar espacio libre' } }
+}
+const avisar = s => { const t = conLoQueFalta(s); oyentes.forEach(fn => { try { fn(t) } catch {} }) }
+let soltarEstado = base.onStatus(avisar)
 
 let turnoCuenta = 0
 /**
@@ -211,14 +223,35 @@ export async function activarCuenta(user) {
   activa = cuenta
   db = m.db; base = m.base
   soltarEstado()
-  soltarEstado = base.onStatus(s => oyentes.forEach(fn => { try { fn(s) } catch {} }))
-  await base.refreshCounts()
+  soltarEstado = base.onStatus(avisar)
+  try { await base.refreshCounts() } catch (e) { console.warn('[base local] no responde:', e?.message || e) }   // nunca impide entrar
 }
 
-let faltaTraer = null   // { m, email } si la última mudanza no terminó
-async function traerDeLaComun(m, email) {
-  try { const n = await mudarALaCuenta(motorDe('').db, m.db, email); faltaTraer = null; return n }
-  catch (e) { faltaTraer = { m, email }; console.warn('[base local] lo de la base común se traerá después:', e?.message || e); return 0 }
+const propiasDe = async (d, correo) => (await d.cert_responses.toArray()).filter(r => r.local_id && visibleParaCuenta(r, { email: correo, company_id: null }))
+let trayendo = null   // una mudanza a la vez: «Respaldar ahora» y la vuelta de la señal pueden coincidir
+function traerDeLaComun(m, email) {
+  const previa = trayendo || Promise.resolve()
+  const esta = previa.then(() => traer(m, email)).finally(() => { if (trayendo === esta) trayendo = null })
+  return (trayendo = esta)
+}
+async function traer(m, email) {
+  const comun = motorDe('').db
+  try { await mudarALaCuenta(comun, m.db, email); faltaTraer = null }
+  catch (e) {
+    console.warn('[base local] lo de la base común se traerá después:', e?.message || e)
+    let n = 0
+    try {   // solo las que ni están respaldadas ni alcanzaron a copiarse
+      const ya = new Set((await m.db.cert_responses.toArray()).map(r => r.local_id))
+      n = (await propiasDe(comun, String(email || '').toLowerCase())).filter(r => r.sync_status !== 'synced' && !ya.has(r.local_id)).length
+    } catch {}
+    faltaTraer = { m, email, n }
+  }
+}
+
+/** Cuántas versiones de esta cuenta siguen sin respaldar en el equipo, también las que esperan en la base común. */
+export async function sinRespaldar() {
+  const n = await db.cert_responses.where('sync_status').anyOf('pending', 'failed').count()
+  return n + (faltaTraer && faltaTraer.m.db === db ? faltaTraer.n : 0)
 }
 
 /**
@@ -233,8 +266,7 @@ async function traerDeLaComun(m, email) {
 export async function mudarALaCuenta(origen, destino, email) {
   const correo = String(email || '').toLowerCase()
   if (!correo) return 0
-  const todas = await origen.cert_responses.toArray()
-  const mias = todas.filter(r => r.local_id && visibleParaCuenta(r, { email: correo, company_id: null }))
+  const mias = await propiasDe(origen, correo)
   if (!mias.length) return 0
   const locales = new Set(mias.map(r => r.local_id))
   const refs = r => (r.fotos || []).map(f => f && f.photo_id).filter(Boolean)
@@ -244,14 +276,24 @@ export async function mudarALaCuenta(origen, destino, email) {
   for (const id of idsFotos) {
     const p = await origen.cert_photos.get(id)
     if (!p) continue
-    await destino.transaction('rw', destino.cert_photos, async () => { if (!(await destino.cert_photos.get(id))) await destino.cert_photos.add(p) })
+    await destino.transaction('rw', destino.cert_photos, async () => {
+      // la que vino del servidor es solo una referencia (sin archivo): si aquí está el archivo, vale el archivo
+      const ya = await destino.cert_photos.get(id)
+      if (!ya || (!ya.blob && p.blob)) await destino.cert_photos.put(p)
+    })
     const q = await destino.cert_photos.get(id)
     if (p.blob && q?.blob?.size !== p.blob.size) throw new Error('una evidencia no se copió completa')
   }
   const cola = (await origen.cert_sync_queue.toArray()).filter(q => locales.has(q.local_id))
   await destino.transaction('rw', destino.cert_responses, destino.cert_sync_queue, async () => {
-    for (const { _idb_id, ...r } of mias) if (!(await destino.cert_responses.where('local_id').equals(r.local_id).first())) await destino.cert_responses.add(r)
-    if (cola.length) await destino.cert_sync_queue.bulkPut(cola)
+    const nuevas = new Set()
+    for (const { _idb_id, ...r } of mias) {
+      if (await destino.cert_responses.where('local_id').equals(r.local_id).first()) continue
+      await destino.cert_responses.add(r); nuevas.add(r.local_id)
+    }
+    // la cola viaja con su versión: la de una que ya estaba no se repone (pudo haberse subido entretanto)
+    const suya = cola.filter(q => nuevas.has(q.local_id))
+    if (suya.length) await destino.cert_sync_queue.bulkPut(suya)
   })
   const llegaron = await destino.cert_responses.where('local_id').anyOf([...locales]).count()
   if (llegaron < locales.size) throw new Error('no llegaron todas las versiones')
@@ -449,16 +491,26 @@ const enBase64 = blob => new Promise((res, rej) => {
 export async function copiaDelEquipo(email) {
   const correo = String(email || '').toLowerCase()
   const { db } = motores.get(activa)
+  // si algo de esta cuenta no se pudo traer de la base común, la copia lo lleva igual
+  const bases = faltaTraer && faltaTraer.m.db === db ? [db, motorDe('').db] : [db]
   // lo traído del servidor ya está respaldado: entra solo en la copia de la cuenta que lo trajo
   const propia = r => visibleParaCuenta(r, { email: correo, company_id: null })   // sin finca: solo lo propio
-  const filas = (await db.cert_responses.toArray()).filter(propia)
-  const locales = filas.map(r => r.local_id).filter(Boolean)
-  const ids = locales.length ? await db.cert_photos.where('local_id').anyOf(locales).primaryKeys() : []
+  const filas = [], ids = [], vistas = new Set(), fotos = new Set()
+  for (const b of bases) {
+    const suyas = (await b.cert_responses.toArray()).filter(r => propia(r) && !vistas.has(r.local_id))
+    for (const r of suyas) { filas.push(r); vistas.add(r.local_id) }
+    const locales = suyas.map(r => r.local_id).filter(Boolean)
+    const claves = [...(locales.length ? await b.cert_photos.where('local_id').anyOf(locales).primaryKeys() : []),
+      ...suyas.flatMap(r => (r.fotos || []).map(f => f && f.photo_id)).filter(Boolean)]   // + las heredadas de otra versión
+    for (const id of claves) if (!fotos.has(id)) { fotos.add(id); ids.push([b, id]) }
+  }
   let evidencias = 0, ilegibles = 0
   const partes = ['{"formato":"vg-cert-copia/1","creada":' + JSON.stringify(new Date().toISOString())
     + ',"versiones":' + JSON.stringify(filas) + ',"evidencias":[']
-  for (const id of ids) {
-    const { blob, ...ficha } = await db.cert_photos.get(id)
+  for (const [b, id] of ids) {
+    const guardada = await b.cert_photos.get(id)
+    if (!guardada) continue
+    const { blob, ...ficha } = guardada
     let archivo = null
     if (blob) { try { archivo = await enBase64(blob); evidencias++ } catch { ilegibles++ } }
     partes.push((partes.length > 1 ? ',' : '') + JSON.stringify({ ...ficha, archivo }))
@@ -481,8 +533,8 @@ export const engine = {
   getPhotoBlob: id => base.getPhotoBlob(id),
   verifyResponseChain: k => base.verifyResponseChain(k),
   refreshCounts: () => base.refreshCounts(),
-  statusSnapshot: () => base.statusSnapshot(),
-  onStatus(fn) { oyentes.add(fn); fn(base.statusSnapshot()); return () => oyentes.delete(fn) },
+  statusSnapshot: () => conLoQueFalta(base.statusSnapshot()),
+  onStatus(fn) { oyentes.add(fn); fn(conLoQueFalta(base.statusSnapshot())); return () => oyentes.delete(fn) },
   async getLatestState(form_key, ctx) {
     try { await conTope(traerDelServidor(form_key), 6000) } catch { /* nunca bloquea abrir el formulario */ }
     return base.getLatestState(form_key, ctx)

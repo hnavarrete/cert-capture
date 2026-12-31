@@ -19,6 +19,30 @@ export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_YTi04Ze30LGy1j_KKJ8tyg_6
    - Embebido en el APK y «Abrir aparte» (shell-bridge.js) entran con setSession y no pasan por aquí: no cambian,
      pero se prueban igual.
    Cuando se haga: agregar `flowType: 'pkce'` abajo, desplegar y probar los tres caminos en un teléfono real. */
+
+/* 🔴 CREDENCIAL EN LA DIRECCIÓN (31-dic-2026, revisión de seguridad). Con el flujo implícito, supabase-js adopta lo que
+   venga en #access_token=… sin preguntar, y REEMPLAZA la sesión abierta: un enlace armado con la credencial de otra
+   persona dejaba a quien lo tocara dentro de esa cuenta. Se aparta ANTES de crear el cliente. Solo pasa directo la
+   vuelta de Google o Microsoft que empezó en esta misma pestaña; lo demás (el enlace del correo) espera a que la
+   persona confirme la cuenta (entrarPorEnlace, en shell-bridge.js). No depende del navegador: el enlace del correo
+   sigue sirviendo aunque se abra en otro. */
+const IDA_OAUTH = 'vg_ida_oauth', VIGENCIA_MS = 15 * 60 * 1000
+export function marcarIdaOAuth() { try { sessionStorage.setItem(IDA_OAUTH, String(Date.now())) } catch {} }
+let enlace = null
+try {
+  const p = new URLSearchParams(window.location.hash.slice(1))
+  if (p.get('access_token')) {
+    let ida = 0
+    try { ida = Number(sessionStorage.getItem(IDA_OAUTH)) || 0; sessionStorage.removeItem(IDA_OAUTH) } catch {}   // vale una sola vuelta
+    if (!(Date.now() - ida < VIGENCIA_MS)) {
+      enlace = { access_token: p.get('access_token'), refresh_token: p.get('refresh_token') }
+      window.history.replaceState(window.history.state, document.title, window.location.pathname + window.location.search)
+    }
+  }
+} catch { /* sin window (pruebas en node) */ }
+/** La credencial que llegó en la dirección y espera confirmación (se entrega una sola vez). */
+export function tomarEnlaceEntrante() { const e = enlace; enlace = null; return e }
+
 export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: { persistSession: true, autoRefreshToken: true }
 })

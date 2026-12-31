@@ -2,7 +2,9 @@
 Todo Supabase se intercepta; las cuentas son inventadas y nada sale a la red real.
 Casos: (n1) la base común se reparte: lo propio y lo de la demostración pasan, lo ajeno se queda · (n2) mudanza cortada
 a la mitad: no duplica ni pierde · (n3) B no ve ni sube lo pendiente de A; A vuelve y se respalda · (n4) en la base
-común no se sube lo ajeno · (n5) enlace con código: pregunta antes de entrar; con sesión abierta no lo gasta.
+común no se sube lo ajeno · (n5) enlace con código: pregunta antes de entrar; con sesión abierta no lo gasta ·
+(n6, n7) mudanza con ficha sin archivo o sin espacio · (n8) sin almacenamiento · (n9) credencial en la dirección ·
+(n10) el perfil guardado sin señal es de la cuenta que lo escribió.
 Uso: npx vite build && py pruebas/base_por_cuenta.py"""
 import json, subprocess, sys, time, urllib.request
 from playwright.sync_api import sync_playwright
@@ -25,7 +27,7 @@ def sesion_b():
 
 class Srv(Servidor):
     def __init__(self, *a, **k):
-        super().__init__(*a, **k); self.canjes = 0; self.quien = R.sesion_de_prueba
+        super().__init__(*a, **k); self.canjes = 0; self.sin_perfil = False; self.registrados = []; self.quien = R.sesion_de_prueba
 
     def atender(self, route):
         u = route.request.url
@@ -34,6 +36,10 @@ class Srv(Servidor):
             s = sesion_b()
             return route.fulfill(status=200, content_type='application/json', headers={'access-control-allow-origin': '*'},
                                  body=json.dumps({'access_token': s['access_token'], 'refresh_token': 'r-b'}))
+        if self.sin_perfil and u.split('?')[0].endswith(('/rpc/get_my_profile', '/rpc/ensure_producer_self', '/rpc/upsert_my_profile')):
+            if u.endswith('upsert_my_profile'):
+                self.registrados.append(json.loads(route.request.post_data)['p_numero_documento'])
+            return route.fulfill(status=200, content_type='application/json', body='{"ok": true, "has_profile": false}')
         if '/auth/v1/logout' in u:
             return route.fulfill(status=204, body='')
         if '/auth/v1/user' in u:
@@ -169,6 +175,91 @@ def n5(pw):
         nav.close()
 
 
+def n6(pw):
+    s = Srv(); nav, p = vacia(pw, s)
+    try:
+        # la cuenta ya tiene la ficha de la evidencia sin archivo (así llega del servidor); el archivo está en la común
+        borrar_base(p, COMUN); p.evaluate(SEMBRAR, [COMUN, FILAS[:1], FOTOS[:1]]); p.evaluate(SEMBRAR, [BASE_CUENTA, [], []])
+        p.evaluate("""b => new Promise(ok => { const q = indexedDB.open(b); q.onsuccess = () => { const d = q.result, t = d.transaction('cert_photos', 'readwrite')
+          t.objectStore('cert_photos').put({ photo_id: 'fa1', local_id: 'a-1', field: 'e', blob: null, sync_status: 'synced' }); t.oncomplete = () => { d.close(); ok() } } })""", BASE_CUENTA)
+        entrar(p, R.sesion_de_prueba()); esperar_barra(p, '1 respaldada')
+        c, a = p.evaluate(LEER, COMUN), p.evaluate(LEER, BASE_CUENTA)
+        caso('(n6) la ficha sin archivo no traba la mudanza', c['v'] == [] and a['v'] == ['a-1'] and a['f'] == ['fa1:12'] and len(s.payloads) == 1, f'común={c} · cuenta={a}')
+    finally:
+        nav.close()
+
+
+def n7(pw):
+    s = Srv(); nav, p = vacia(pw, s)
+    try:
+        borrar_base(p, COMUN); p.evaluate(SEMBRAR, [COMUN, FILAS, FOTOS])
+        # equipo lleno: la base de la cuenta abre, pero no deja guardar evidencias
+        p.context.add_init_script("""(() => { for (const m of ['add', 'put']) { const o = IDBObjectStore.prototype[m]; IDBObjectStore.prototype[m] = function (...a) {
+          if (this.name === 'cert_photos' && /^vg-cert-capture-/.test(this.transaction.db.name) && !window.__hayEspacio) throw new DOMException('lleno (prueba)', 'QuotaExceededError')
+          return o.apply(this, a) } } })()""")
+        entrar(p, R.sesion_de_prueba()); esperar_barra(p, '3 pendientes')
+        dice = R.barra(p)[1]
+        p.get_by_role('button', name='Salir').click(); p.get_by_text('sin respaldar').first.wait_for(timeout=20000)
+        avisa = p.get_by_role('button', name='Salir de todas formas').is_visible()
+        caso('(n7) equipo lleno: lo que no se pudo traer se cuenta y «Salir» avisa', avisa and not s.payloads and len(p.evaluate(LEER, COMUN)['v']) == 4, f'barra «{dice[-90:]}»')
+        p.evaluate('window.__hayEspacio = true'); p.keyboard.press('Escape')
+        for n in ('Cancelar', 'Quedarme', 'Seguir aquí', 'Volver'):
+            if p.get_by_role('button', name=n).count(): p.get_by_role('button', name=n).first.click(); break
+        p.evaluate("window.dispatchEvent(new Event('online'))"); esperar_barra(p, '3 respaldadas')
+        caso('(n7b) con espacio se trae y se respalda sin recargar', sorted(x['local_id'] for x in s.payloads) == ['a-1', 'a-2', 'demo-1'] and p.evaluate(LEER, COMUN)['v'] == ['b-1'], f'subidas={len(s.payloads)}')
+    finally:
+        nav.close()
+
+
+def n8(pw):
+    s = Srv(); nav, p = vacia(pw, s)
+    try:
+        p.context.add_init_script("IDBFactory.prototype.open = function () { throw new DOMException('bloqueado (prueba)', 'InvalidStateError') }")
+        entrar(p, R.sesion_de_prueba())
+        caso('(n8) sin almacenamiento local la app no se queda en «Cargando…»', p.locator('header.topbar').is_visible(), 'entró')
+    finally:
+        nav.close()
+
+
+def n9(pw):
+    s = Srv(); s.quien = sesion_b; nav, p = vacia(pw, s)
+    de = lambda: p.evaluate(f"JSON.parse(localStorage.getItem('{R.CLAVE_SESION}') || 'null')?.user?.email || null")
+    b = sesion_b(); hash_ = f"#access_token={b['access_token']}&refresh_token=r-b&expires_in=3600&expires_at={b['expires_at']}&token_type=bearer&type=magiclink"
+    try:
+        p.goto(R.APP + '?m=1' + hash_); p.get_by_text(f'¿Entrar como {B}?').wait_for(timeout=15000)
+        limpia, antes = 'access_token' not in p.url, de()
+        p.get_by_role('button', name='No, usar otra cuenta').click(); p.get_by_text('Explorar en modo demo').wait_for(timeout=15000)
+        caso('(n9) credencial en la dirección: pregunta, y con «No» no entra', limpia and antes is None and de() is None, f'limpia={limpia} · antes={antes} · después={de()}')
+        p.goto(R.APP + '?m=2' + hash_); p.get_by_role('button', name='Sí, es mi cuenta').click(); p.locator('header.topbar').wait_for(timeout=15000)
+        caso('(n9b) el enlace del correo, confirmado, entra', de() == B, f'{de()}')
+        s.quien = R.sesion_de_prueba; entrar(p, R.sesion_de_prueba())
+        p.goto(R.APP + '?m=3' + hash_); p.locator('header.topbar').wait_for(timeout=15000); p.wait_for_timeout(1500)
+        caso('(n9c) con una cuenta abierta el enlace no la reemplaza', de() == A and 'access_token' not in p.url, f'{de()}')
+        p.evaluate('localStorage.clear()'); p.goto(R.APP + '?m=4'); p.get_by_text('Explorar en modo demo').wait_for(timeout=15000)
+        s.quien = sesion_b; p.evaluate("sessionStorage.setItem('vg_ida_oauth', String(Date.now()))")   # la pone el botón de Google
+        p.goto(R.APP + '?m=5' + hash_); p.locator('header.topbar').wait_for(timeout=15000)
+        caso('(n9d) la vuelta de Google entra directo y la marca vale una vez', de() == B and p.evaluate("sessionStorage.getItem('vg_ida_oauth')") is None, f'{de()}')
+    finally:
+        nav.close()
+
+
+def n10(pw):
+    s = Srv(); s.sin_perfil = True; nav, p = vacia(pw, s)
+    pend = {'tipo': 'cedula', 'ident': '0000000000', 'nombre': 'N', 'apellido': 'A', 'cargo': '', 'telefono': '', 'consent': True}
+    try:
+        for cuenta, debe in ((B, []), (None, []), (A, ['0000000000'])):
+            s.registrados.clear()
+            p.evaluate("([d, k, v]) => { localStorage.setItem('vg_perfil_pendiente', JSON.stringify(d)); localStorage.setItem(k, v); localStorage.setItem('vg_slug', 'f') }",
+                       [{**pend, **({'cuenta': cuenta} if cuenta else {})}, R.CLAVE_SESION, json.dumps(R.sesion_de_prueba())])
+            p.goto(R.APP); p.wait_for_timeout(3500)
+            hay = p.evaluate("!!localStorage.getItem('vg_perfil_pendiente')"); formulario = p.get_by_text('Tu perfil de productor').count() > 0
+            escrito = p.locator('input').evaluate_all("l => l.some(i => i.value === '0000000000')")
+            caso(f'(n10) perfil guardado por {cuenta or "nadie anotado"}: se registra solo si es de esta cuenta',
+                 s.registrados == debe and not hay and formulario == (not debe) and not escrito, f'registrados={len(s.registrados)} · queda={hay} · formulario vacío={formulario and not escrito}')
+    finally:
+        nav.close()
+
+
 if __name__ == '__main__':
     prev = subprocess.Popen(f'npx vite preview --port {R.PUERTO} --strictPort', cwd=R.AQUI, shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
@@ -178,7 +269,7 @@ if __name__ == '__main__':
             except Exception:
                 time.sleep(0.5)
         with sync_playwright() as pw:
-            for f in (n1, n2, n3, n4, n5):
+            for f in (n1, n2, n3, n4, n5, n6, n7, n8, n9, n10):
                 try:
                     f(pw)
                 except Exception as e:

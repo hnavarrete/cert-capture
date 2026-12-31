@@ -4,7 +4,7 @@
 // Supabase. FUERA del iframe es no-op total → la app standalone (cert.visiongeografica.com) sigue con su
 // login Google normal, sin cambios. Contrato verificado contra @vgsdk/auth@0.4.0 (dist/sso.d.ts).
 import { createSsoGuest } from '@vgsdk/auth/sso'
-import { supabase, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase.js'
+import { supabase, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, tomarEnlaceEntrante } from './supabase.js'
 
 const HANDOFF_PARAM = 'vg_handoff'
 
@@ -30,35 +30,41 @@ function correoDelToken(token) {
  * «¿Entrar como <correo>?» ANTES de adoptarla.
  * @param {(correo: string) => Promise<boolean>} confirmar - pregunta a la persona; sin respuesta afirmativa no se entra.
  */
-export async function consumeHandoffIfPresent(confirmar) {
+export async function entrarPorEnlace(confirmar) {
   try {
     if (typeof window === 'undefined') return false
+    const delCorreo = tomarEnlaceEntrante()   // #access_token=… (enlace del correo), ya apartado de la dirección
     const url = new URL(window.location.href)
     const code = url.searchParams.get(HANDOFF_PARAM)
-    if (!code) return false
+    if (!code && !delCorreo) return false
     // limpia el code de la URL SIEMPRE (single-use, anti-leak), pase lo que pase con el canje
-    url.searchParams.delete(HANDOFF_PARAM)
-    try { window.history.replaceState({}, document.title, url.toString()) } catch {}
+    if (code) {
+      url.searchParams.delete(HANDOFF_PARAM)
+      try { window.history.replaceState({}, document.title, url.toString()) } catch {}
+    }
+    if (estamosEmbebidos()) return false   // dentro de la app la sesión solo llega del shell
     const { data: previa } = await supabase.auth.getSession()
     if (previa?.session) return false   // ya hay una cuenta en este navegador: no se cambia por un enlace
-    const resp = await fetch(`${SUPABASE_URL}/functions/v1/sso-handoff-exchange`, {
-      method: 'POST',
-      headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'content-type': 'text/plain' },
-      body: code
-    })
-    if (!resp.ok) { console.warn('[handoff] exchange', resp.status, '→ login normal'); return false }
-    const s = await resp.json()
+    const s = delCorreo || await canjear(code)
     const access_token = s?.access_token || s?.session?.access_token
     const refresh_token = s?.refresh_token || s?.session?.refresh_token
-    if (access_token && refresh_token) {
-      const correo = correoDelToken(access_token)
-      if (!correo || typeof confirmar !== 'function' || !(await confirmar(correo))) return false
-      const { error } = await supabase.auth.setSession({ access_token, refresh_token })
-      if (error) { console.warn('[handoff] setSession:', error.message); return false }
-      return true
-    }
-    return false
-  } catch (e) { console.warn('[handoff] sin canje (login normal):', e?.message || e); return false }
+    if (!access_token || !refresh_token) return false
+    const correo = correoDelToken(access_token)
+    if (!correo || typeof confirmar !== 'function' || !(await confirmar(correo))) return false
+    const { error } = await supabase.auth.setSession({ access_token, refresh_token })
+    if (error) { console.warn('[enlace] setSession:', error.message); return false }
+    return true
+  } catch (e) { console.warn('[enlace] sin entrar (login normal):', e?.message || e); return false }
+}
+
+async function canjear(code) {
+  const resp = await fetch(`${SUPABASE_URL}/functions/v1/sso-handoff-exchange`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'content-type': 'text/plain' },
+    body: code
+  })
+  if (!resp.ok) { console.warn('[handoff] exchange', resp.status, '→ login normal'); return null }
+  return resp.json()
 }
 
 // Orígenes de shell aceptados (whitelist que valida el guest). PROD + staging + local.
