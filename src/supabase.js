@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import { salirDeEsteEquipo } from '@vgsdk/auth'
 
 // URL + publishable key del proyecto ERP (corp-erp-geo-ia). La publishable key es PÚBLICA por diseño
 // (va en el cliente); el acceso real lo controla RLS (fn_user_has_client_access) + el JWT del usuario.
@@ -57,6 +58,19 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   // lo que venga en la dirección lo adopta la librería SOLO si es la vuelta de Google o Microsoft (ver arriba)
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: vieneDeOAuth }
 })
+
+/* SALIR DE ESTE EQUIPO (31-dic-2026, encargo de #11). `supabase.auth.signOut()` a secas cierra la cuenta en TODOS los
+   equipos y productos de la persona —lo anotado sin señal en su teléfono dejaba de subir—, y sin señal no cerraba ni este.
+   Aquí se borra primero la sesión del equipo y después se avisa al servidor, 3 s como máximo. Si no se pudo borrar, se
+   quita a mano y se recarga, para que no quede nada en memoria. */
+export async function salirDelEquipo() {
+  try { await salirDeEsteEquipo(supabase); return } catch { /* sigue a mano */ }
+  try {
+    localStorage.removeItem(supabase.auth.storageKey)
+    localStorage.removeItem(supabase.auth.storageKey + '-code-verifier')
+  } catch {}
+  window.location.reload()
+}
 
 /* 🔴 LA LLAVE DE UNA CUENTA, NO LA DEL MOMENTO (31-dic-2026; el fallo lo encontró #18 en Forestal). supabase-js le pone a
    cada petición la sesión que haya en ese instante. Si alguien sale y entra otra persona con un envío en camino, lo que

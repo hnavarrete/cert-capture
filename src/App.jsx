@@ -6,7 +6,7 @@ import { buildCertReadyPreviewHtml } from './eudr-react/capture/export-policy.js
 import { engine, activarCuenta, setCaptureSession, db, traerDelServidor, limpiarRespaldadoDelEquipo, clasificarError, versionesSinFincaValida, pasarAFinca } from './engine.js'
 import { porSubir, usePorSubir, enPalabras } from './porSubir.js'
 import { RespaldoAviso, IntegridadCadena } from './Respaldo.jsx'
-import { supabase, marcarIdaOAuth, olvidarIdaOAuth, llaveDe, conLlave } from './supabase.js'
+import { supabase, marcarIdaOAuth, olvidarIdaOAuth, llaveDe, conLlave, salirDelEquipo } from './supabase.js'
 import { POLIGONO_EJEMPLO } from './eudr-react/poligono-ejemplo.js'
 import { adoptShellSessionIfEmbedded, estamosEmbebidos, entrarPorEnlace } from './shell-bridge.js'
 
@@ -617,18 +617,8 @@ export default function App() {
       for (const k of Object.keys(localStorage)) if (k.startsWith('vg_')) localStorage.removeItem(k)
     } catch {}
     setSlug(''); setProductor(''); setFinca(''); setFormKey('')
-    const { error } = await supabase.auth.signOut()
-    if (error) {
-      /* Sin señal, supabase-js no puede avisar al servidor y DEJA la sesión puesta (devuelve el error sin borrarla).
-         Se quita del equipo a mano y se recarga: en este teléfono ya no queda sesión. */
-      try {
-        localStorage.removeItem(supabase.auth.storageKey)
-        localStorage.removeItem(supabase.auth.storageKey + '-code-verifier')
-      } catch {}
-      window.location.reload()
-      return
-    }
-    setSalida(null); setDemo(false)
+    setSalida(null); setDemo(false)   // antes de la espera: el aviso al servidor puede tardar 3 s y ya se ve el ingreso
+    await salirDelEquipo()   // solo este equipo, con o sin señal (ver supabase.js)
   }
 
 
@@ -778,7 +768,7 @@ export default function App() {
   // Embebido, «Usar otra cuenta» no cierra la sesión (es la del shell): recarga el módulo, igual que SinAcceso.
   if (sesionUser && aal === 'falta') return (
     <DesafioSegundoFactor email={sesionUser.email} onVerificado={revisarNivel}
-      onOtraCuenta={() => EMBEBIDO ? window.location.reload() : supabase.auth.signOut()} />
+      onOtraCuenta={() => EMBEBIDO ? window.location.reload() : salirDelEquipo()} />
   )
   // Embebido en el shell SIN sesión adoptada: NO mostramos el login Google (el OAuth de Google no corre
   // dentro de un iframe). El shell es dueño de la sesión → ofrecemos reintentar/reabrir el módulo.
@@ -852,7 +842,7 @@ export default function App() {
           status={status} conSesion={!!user} demo={demo && !user} slug={slug} email={user?.email}
           sinFincas={sinFincas} porPasar={porPasar} onPasar={pasar} cola={cola}
           onFlush={flush}
-          onLogin={() => { setDemo(false); if (user) supabase.auth.signOut() }}
+          onLogin={() => { setDemo(false); if (user && !EMBEBIDO) salirDelEquipo() }}
           onElegirFinca={() => { const el = document.getElementById('campo-finca'); if (el) { el.scrollIntoView({ block: 'center' }); el.focus() } }}
         />
       ) : null}
