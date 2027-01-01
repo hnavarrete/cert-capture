@@ -3,7 +3,7 @@
 // El servidor es la fuente de verdad (funciones cert_qms_* de la migración 20261023000000); la pantalla solo ofrece lo
 // que el nivel permite. En modo demo trabaja con una asociación sintética en memoria que aplica las MISMAS reglas.
 import React, { useEffect, useMemo, useState } from 'react'
-import { supabase } from './supabase.js'
+import { supabase, llaveDe, conLlave } from './supabase.js'
 import { Icono } from './eudr-react/CertForm.jsx'
 import { CronogramaGrupo } from './AuditoriaInterna.jsx'
 import { Incumplimientos } from './Incumplimientos.jsx'
@@ -45,6 +45,17 @@ function apiServidor() {
     if (error) throw new Error(error.message || 'No se pudo completar')
     return data
   }
+  // lo que se guarda en el equipo es de UNA cuenta: se pide y se envía con su llave, no con la sesión del momento
+  const rpcDe = async (cuenta, fn, args) => {
+    const llave = await llaveDe(cuenta)
+    // `espera`: no es un rechazo. Sin sesión, o con el servidor caído, lo firmado queda guardado y se reintenta solo.
+    const espera = (m) => Object.assign(new Error(m), { tipo: 'espera' })
+    if (!llave) throw espera('No se pudo renovar la sesión. Lo guardado sigue en este equipo.')
+    const { data, error, status } = await conLlave(fn, args, llave)
+    if (error && (status === 401 || status >= 500)) throw espera('El servidor no responde. Lo guardado sigue en este equipo.')
+    if (error) throw new Error(error.message || 'No se pudo completar')
+    return data
+  }
   return {
     misGrupos: () => rpc('cert_qms_mis_grupos'),
     miembros: (slug) => rpc('cert_qms_miembros', { p_slug: slug }),
@@ -58,8 +69,8 @@ function apiServidor() {
     cronograma: (slug) => rpc('cert_qms_cronograma', { p_slug: slug }),
     planificar: (slug, miembro, fecha, inspector) => rpc('cert_qms_planificar', { p_slug: slug, p_miembro: miembro, p_fecha: fecha, p_inspector: inspector }),
     cancelar: (id, motivo) => rpc('cert_qms_cancelar_inspeccion', { p_id: id, p_motivo: motivo }),
-    misInspecciones: () => rpc('cert_qms_mis_inspecciones'),
-    enviar: (p) => rpc('cert_qms_enviar_inspeccion', { p }),
+    misInspecciones: (cuenta) => rpcDe(cuenta, 'cert_qms_mis_inspecciones'),
+    enviar: (p, cuenta) => rpcDe(cuenta, 'cert_qms_enviar_inspeccion', { p }),
     informe: (id) => rpc('cert_qms_informe', { p_id: id }).then(f => (f || [])[0] || null),
     decidir: (id, decision, nombre, comentario) => rpc('cert_qms_decidir', { p_id: id, p_decision: decision, p_nombre: nombre, p_comentario: comentario || null }),
     // parte 3a: incumplimientos y sanciones (migración 20261026000000)

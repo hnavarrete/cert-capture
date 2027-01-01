@@ -324,7 +324,9 @@ async function contexto() {
   if (!enLinea()) return { motivo: 'sin_red' }
   const { data: { session: authSession } } = await supabase.auth.getSession()
   if (!authSession) return { motivo: 'sin_sesion' }
-  return { slug: session.slug }
+  // la sesión guardada puede ser ya de otra persona (otra pestaña, o alguien que acaba de entrar)
+  if (activa && authSession.user?.id !== activa) return { motivo: 'cambio_de_cuenta' }
+  return { slug: session.slug, llave: `Bearer ${authSession.access_token}` }
 }
 
 /**
@@ -340,7 +342,7 @@ export async function traerDelServidor(form_key = null) {
   if (!c.slug) return { ok: false, motivo: c.motivo }
   const quien = String(session.email || '').toLowerCase() || null   // se fija antes de pedir (no después)
   const { db: local, base: motor } = motores.get(activa)            // y la base también: si cambia la cuenta, no se mezcla
-  const { data, error } = await supabase.rpc('cert_mis_respuestas', { p_client_slug: c.slug, p_form_key: form_key || null })
+  const { data, error } = await supabase.rpc('cert_mis_respuestas', { p_client_slug: c.slug, p_form_key: form_key || null }).setHeader('Authorization', c.llave)
   if (error) return { ok: false, error: clasificarError(error) }
   // si mientras tanto cambió la cuenta o la finca, lo traído no se guarda: sería de otra sesión
   if ((String(session.email || '').toLowerCase() || null) !== quien || session.slug !== c.slug || local !== db) return { ok: false, motivo: 'cambio_de_cuenta' }

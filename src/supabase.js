@@ -58,6 +58,22 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: vieneDeOAuth }
 })
 
+/* 🔴 LA LLAVE DE UNA CUENTA, NO LA DEL MOMENTO (31-dic-2026; el fallo lo encontró #18 en Forestal). supabase-js le pone a
+   cada petición la sesión que haya en ese instante. Si alguien sale y entra otra persona con un envío en camino, lo que
+   seguía de la primera salía con la llave de la segunda: la cédula de una quedaba en el perfil de la otra. Lo que se
+   guardó a nombre de una cuenta pide su llave aquí y la fija en la petición (`conLlave`).
+   Devuelve null si no hay sesión, y lanza `otra_cuenta` si la sesión abierta es de otra persona. */
+export async function llaveDe(cuenta) {
+  const { data: { session } } = await supabase.auth.getSession()
+  if (!session) return null
+  if (!cuenta || session.user?.id !== cuenta) throw Object.assign(new Error('La sesión abierta es de otra cuenta. Esto espera a que vuelva a entrar quien lo guardó.'), { tipo: 'otra_cuenta' })
+  return `Bearer ${session.access_token}`
+}
+export const conLlave = (fn, args, llave) => {
+  const q = supabase.rpc(fn, args)
+  return llave ? q.setHeader('Authorization', llave) : q
+}
+
 /* Comprueba con el servidor de QUIÉN es una credencial antes de preguntar «¿Entrar como…?», sin tocar la sesión del
    navegador. El correo escrito dentro del token no basta: con uno falso y vencido, y un refresh_token de otra cuenta, la
    pregunta mostraría un correo y se entraría en otro. Devuelve la sesión ya comprobada o null. */

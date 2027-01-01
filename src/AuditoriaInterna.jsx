@@ -289,6 +289,7 @@ export function MisAuditorias({ api, demo, cuenta, onClose }) {
   const enviar = async (silencioso) => {
     const r = await enviarPendientes(api, demo, cuenta); await leer()
     if (r.enviadas) setMsg({ t: r.enviadas === 1 ? 'Informe enviado.' : `${r.enviadas} informes enviados.`, cls: 'ok' })
+    else if (r.espera && !silencioso) setMsg({ t: r.espera, cls: 'err' })
     else if (r.sinRed && !silencioso) setMsg({ t: 'Sin señal: los informes firmados siguen guardados en este equipo y se envían solos al volver la señal.', cls: 'err' })
   }
   const actualizar = async () => {

@@ -98,7 +98,7 @@ const SIETE_DIAS = 7 * 864e5
  *  Lo ya enviado queda en el equipo 7 días, como constancia, y después se quita: el original vive en el servidor. */
 export async function descargar(api, demo, cuenta) {
   const tabla = almacen(demo, cuenta)
-  const asignadas = await api.misInspecciones()
+  const asignadas = await api.misInspecciones(cuenta)   // con la llave de ESTA cuenta: lo de otra no entra en su base
   const ids = new Set(asignadas.map(a => a.id))
   let nuevas = 0
   for (const a of asignadas) {
@@ -123,11 +123,13 @@ export async function enviarPendientes(api, demo, cuenta) {
   const r = { enviadas: 0, sinRed: false, errores: 0 }
   for (const b of await tabla.where('estado_local').equals('por_enviar').toArray()) {
     try {
-      const cumplimiento = await api.enviar(payload(b))
+      const cumplimiento = await api.enviar(payload(b), cuenta)
       await tabla.update(b.id, { estado_local: 'enviada', cumplimiento, enviada_en: new Date().toISOString(), error: null })
       r.enviadas++
     } catch (e) {
       if (esRed(e)) { r.sinRed = true; break }
+      if (e?.tipo === 'espera') { r.espera = e.message; continue }   // no es un rechazo: se reintenta, y no frena a los demás
+      if (e?.tipo === 'otra_cuenta') break   // entró otra persona: lo firmado espera a su dueño, sin marcarlo con error
       await tabla.update(b.id, { error: String(e?.message || e) }); r.errores++
     }
   }

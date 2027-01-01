@@ -6,7 +6,7 @@ import { buildCertReadyPreviewHtml } from './eudr-react/capture/export-policy.js
 import { engine, activarCuenta, setCaptureSession, db, traerDelServidor, limpiarRespaldadoDelEquipo, clasificarError, versionesSinFincaValida, pasarAFinca } from './engine.js'
 import { porSubir, usePorSubir, enPalabras } from './porSubir.js'
 import { RespaldoAviso, IntegridadCadena } from './Respaldo.jsx'
-import { supabase, marcarIdaOAuth, olvidarIdaOAuth } from './supabase.js'
+import { supabase, marcarIdaOAuth, olvidarIdaOAuth, llaveDe, conLlave } from './supabase.js'
 import { POLIGONO_EJEMPLO } from './eudr-react/poligono-ejemplo.js'
 import { adoptShellSessionIfEmbedded, estamosEmbebidos, entrarPorEnlace } from './shell-bridge.js'
 
@@ -268,30 +268,34 @@ function mensajePerfil(codigo) {
  * PostgREST elige con esos nombres— exige p_cargo y, si falta, CONTESTA {ok:false, error:'campos_obligatorios'}
  * sin error ni excepción. Solo se miraba `error`: el perfil se daba por guardado y no se guardaba nunca. Tampoco
  * se miraba el resultado de ensure_producer_self. Ahora se miran los dos, y se manda p_cargo.
+ * 🔴 31-dic-2026: son DOS llamadas. Las dos van con la llave de `cuenta` (llaveDe): si entre una y otra entraba otra
+ * persona en el mismo equipo, la cédula de la primera se escribía en el perfil de la segunda.
  * @returns {Promise<{ ok: true } | { red: true } | { error: string }>} red = sin señal (se guarda en el equipo)
  */
-async function registrarPerfil(d) {
+async function registrarPerfil(d, cuenta) {
   const fallo = (err) => (clasificarError(err).tipo === 'sin_red' ? { red: true } : { error: mensajePerfil(err && (err.message || err.code)) })
   try {
-    const r1 = await supabase.rpc('ensure_producer_self', { p_display_name: (d.nombre + ' ' + d.apellido).trim(), p_tenant_slug_origin: 'eudr' })
+    const llave = await llaveDe(cuenta)
+    if (!llave) return { red: true }   // no se pudo renovar la sesión: queda guardado en el equipo y se reintenta
+    const r1 = await conLlave('ensure_producer_self', { p_display_name: (d.nombre + ' ' + d.apellido).trim(), p_tenant_slug_origin: 'eudr' }, llave)
     if (r1.error) return fallo(r1.error)
     if (r1.data && r1.data.ok === false) return { error: mensajePerfil(r1.data.error) }
-    const r2 = await supabase.rpc('upsert_my_profile', {
+    const r2 = await conLlave('upsert_my_profile', {
       p_nombre: d.nombre, p_apellido: d.apellido, p_cargo: d.cargo,
       p_tipo_documento: d.tipo, p_numero_documento: d.ident,
       p_telefono: d.telefono || null
-    })
+    }, llave)
     if (r2.error) return fallo(r2.error)
     if (r2.data && r2.data.ok === false) return { error: mensajePerfil(r2.data.error) }
     return { ok: true }
-  } catch (e) { return fallo(e) }
+  } catch (e) { return e?.tipo === 'otra_cuenta' ? { error: e.message } : fallo(e) }
 }
 
 // Gate "Mi perfil" — identidad Capa 0 del productor (onboarding F1). La identificación (cédula/RUC/
 // pasaporte) es el ancla única anti-duplicados que hace las certificaciones tuyas y auditables.
 // R1-safe: "Completar luego" nunca bloquea. R2: SOLO sin señal se guarda en el equipo y se avanza; se registra
 // la próxima vez que la app abra con señal. Si el servidor RECHAZA el perfil, se dice y no se da por guardado.
-function MiPerfilGate({ email, onListo, onOmitir, inicial = null, avisoInicial = null }) {
+function MiPerfilGate({ email, cuenta, onListo, onOmitir, inicial = null, avisoInicial = null }) {
   const [tipo, setTipo] = useState(inicial?.tipo || 'cedula')
   const [ident, setIdent] = useState(inicial?.ident || '')
   const [nombre, setNombre] = useState(inicial?.nombre || '')
@@ -309,7 +313,7 @@ function MiPerfilGate({ email, onListo, onOmitir, inicial = null, avisoInicial =
     if (!consent) { setMsg('Necesitamos tu autorización para guardar tus datos.'); return }
     setBusy(true); setMsg(null)
     const d = { tipo, ident: ident.trim(), nombre: nombre.trim(), apellido: apellido.trim(), cargo: cargo.trim(), telefono: telefono.trim(), consent }
-    const r = await registrarPerfil(d)
+    const r = await registrarPerfil(d, cuenta)
     setBusy(false)
     if (r.ok) { borrarPerfilPendiente(); onListo(true); return }
     if (r.red) {
@@ -645,7 +649,7 @@ export default function App() {
       const pend = leerPerfilPendiente(user.email)
       if (tiene) { if (pend) borrarPerfilPendiente(); setPerfil('ok'); return }
       if (!pend) { setPerfil('necesita'); return }
-      const r = await registrarPerfil(pend)
+      const r = await registrarPerfil(pend, user.id)
       if (!on) return
       if (r.ok) { borrarPerfilPendiente(); setPerfil('ok'); return }
       if (r.red) { setPerfil('ok'); return }   // sigue sin señal: se reintenta la próxima vez
@@ -814,7 +818,7 @@ export default function App() {
   )
   if (user && accesoEudr === false) return <>{hojaSalida}<SinAcceso email={user.email} onSalir={() => EMBEBIDO ? window.location.reload() : salir()} /></>
   if (user && accesoEudr && perfil === 'necesita')
-    return <MiPerfilGate email={user.email} inicial={perfilInicial?.datos} avisoInicial={perfilInicial?.aviso}
+    return <MiPerfilGate key={user.id} email={user.email} cuenta={user.id} inicial={perfilInicial?.datos} avisoInicial={perfilInicial?.aviso}
       onListo={() => setPerfil('ok')} onOmitir={() => setPerfil('omitido')} />
 
   return (
@@ -959,7 +963,7 @@ export default function App() {
       ) : null}
 
       {grupo ? <Grupo demo={demo && !user} email={effEmail} onClose={() => setGrupo(false)} /> : null}
-      {misAud ? <MisAuditorias api={apiQms(demo && !user)} demo={demo && !user} cuenta={user?.id} onClose={() => { setMisAud(false); porSubir.avisar() }} /> : null}
+      {misAud ? <MisAuditorias key={user?.id || 'demo'} api={apiQms(demo && !user)} demo={demo && !user} cuenta={user?.id} onClose={() => { setMisAud(false); porSubir.avisar() }} /> : null}
 
       {hojaSalida}
 
