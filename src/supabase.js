@@ -47,7 +47,8 @@ if (typeof window !== 'undefined') {
       enlace = { access_token: p.access_token, refresh_token: p.refresh_token }
       for (const k of ['access_token', 'refresh_token', 'provider_token', 'provider_refresh_token', 'expires_in', 'expires_at', 'token_type', 'type']) url.searchParams.delete(k)
       url.hash = ''
-      window.history.replaceState(window.history.state, document.title, url.pathname + url.search)
+      // la dirección ENTERA: solo la ruta falla si empieza con `//`, y la app quedaba en blanco (#14, 1-ene-2027)
+      try { window.history.replaceState(window.history.state, document.title, url.toString()) } catch {}
     }
   }
 }

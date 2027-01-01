@@ -109,9 +109,17 @@ with sync_playwright() as pw:
     probar(pw, '(s3) el servidor no contesta', 'mudo')
     probar(pw, '(s4) sesión vencida y sin señal', 'corte', vencida=True)
     probar(pw, '(s5) el aviso tarde no saca a quien entró después', 'mudo', entra_b=True)
-n = 5
+def ruta_doble(pw, nombre):
+    nav = pw.chromium.launch(); p = nav.new_context(service_workers='block').new_page(); err = []; p.on('pageerror', lambda e: err.append(str(e)[:80]))
+    p.route(lambda u: not u.startswith(URL), lambda route: route.fulfill(status=401, headers=JS, content_type='application/json', body='{}'))
+    p.goto(URL + '/#access_token=x.y.z&refresh_token=r'); p.wait_for_timeout(3000)
+    ve = p.locator('input[type=email]').count(); caso(nombre, ve == 1 and not err and 'access_token' not in p.url, f'ingreso visible={ve} · errores={err}'); nav.close()
+
+
+n = 6
+with sync_playwright() as pw: ruta_doble(pw, '(s9) la ruta con doble barra no deja la app en blanco')
 if not CERT:
-    n = 8
+    n = 9
     with sync_playwright() as pw:
         por_enlace(pw, '(s6) enlace con credencial: pregunta antes de entrar', confirma=True, espera=P.B)
         por_enlace(pw, '(s7) enlace ajeno con sesión abierta: se queda la que había', previa=R.sesion_de_prueba(), espera=P.A)
